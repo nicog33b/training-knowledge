@@ -1,0 +1,59 @@
+questions:
+  - q: ¿Por qué el CSS en el head bloquea el renderizado y un script con defer no?
+    kind: por-que
+    a: El navegador necesita **todo el CSS** que aplica para construir el CSSOM antes de pintar; si pintara antes, mostraría la página sin estilos y luego saltaría. Un `<script defer>` se descarga en paralelo y se ejecuta **al terminar el parseo**, así que no detiene la construcción del DOM. Un script normal sí la detiene, porque podría modificar el documento.
+    uses: []
+  - q: ¿Qué pasa si animas la propiedad left de un elemento en lugar de transform?
+    kind: que-pasa-si
+    a: "Cambiar `left` obliga al navegador a recalcular **layout y paint** en cada fotograma, en el hilo principal: la animación puede ir a saltos, sobre todo en móviles. `transform` y `opacity` solo afectan a la **composición**, que la GPU resuelve sin tocar el layout, así que la animación es fluida."
+    uses: []
+  - q: "Compara Cache-Control: max-age=31536000, immutable con Cache-Control: no-cache."
+    kind: comparar
+    a: "`max-age=31536000, immutable` permite reutilizar el archivo un año **sin preguntar**: se usa en archivos con **hash en el nombre**, porque si cambian cambia la URL. `no-cache` permite guardar la respuesta pero obliga a **revalidar** con el servidor antes de usarla (responde `304` si no cambió): es lo adecuado para el HTML, que debe apuntar siempre a la versión nueva."
+    uses: []
+  - q: Un compañero dice que puede ocultar una clave de API poniéndola en el JavaScript minificado. ¿Qué le respondes?
+    kind: error-comun
+    a: "Que todo lo que llega al navegador es **público**: cualquiera puede ver el JavaScript (minificado o no), las peticiones en Network y la respuesta. La clave debe vivir en el **servidor**, que hace la llamada en nombre del usuario o emite credenciales temporales y limitadas. Minificar solo reduce el tamaño, no protege nada."
+    uses: []
+  - q: ¿En qué fases se va el tiempo de una petición y cómo lo ves?
+    kind: aplicar
+    a: "En DevTools → Network, la pestaña **Timing** de cada petición separa: cola, **DNS**, conexión y **TLS**, espera hasta el primer byte (**TTFB**, tiempo del servidor más la red) y descarga del contenido. Si domina el TTFB, mira el servidor o la caché; si domina la descarga, el tamaño; si hay muchas conexiones nuevas, la latencia."
+    uses: []
+  - q: "¿Por qué el fragmento #reseñas de una URL no sirve para que el servidor sepa qué mostrar?"
+    kind: por-que
+    a: "Porque el **fragmento nunca se envía al servidor**: el navegador lo usa solo en el cliente para saltar a un ancla o lo lee JavaScript con `location.hash`. Si el servidor necesita el dato (filtros, página), debe ir en la **ruta** o en la **query** (`?seccion=resenas`)."
+    uses: []
+sims:
+  - id: que-fase-dispara
+    title: ¿Qué fases del renderizado dispara este cambio?
+    type: clasificar
+    prompt: Clasifica cada cambio según el trabajo más caro que provoca en el navegador.
+    categories:
+      - id: layout
+        label: Layout + paint + composición
+      - id: paint
+        label: Solo paint + composición
+      - id: composicion
+        label: Solo composición
+    items:
+      - text: Cambiar el width de una tarjeta
+        category: layout
+        why: El tamaño de una caja obliga a recalcular posiciones de ella y de sus vecinas.
+      - text: Cambiar el color de fondo
+        category: paint
+        why: No cambia la geometría, solo hay que repintar píxeles.
+      - text: Animar transform translateY
+        category: composicion
+        why: Mueve la capa ya pintada; la GPU la recoloca.
+      - text: Añadir un elemento nuevo a una lista
+        category: layout
+        why: Cambia el árbol y la geometría de lo que hay alrededor.
+      - text: Cambiar opacity
+        category: composicion
+        why: La opacidad se aplica al componer capas.
+      - text: Cambiar box-shadow
+        category: paint
+        why: La sombra no mueve cajas, pero hay que volver a pintarla.
+      - text: Cambiar el font-size de un párrafo
+        category: layout
+        why: El texto ocupa otro espacio y desplaza lo que le sigue.

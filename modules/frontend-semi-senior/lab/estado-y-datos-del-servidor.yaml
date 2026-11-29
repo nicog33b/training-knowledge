@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: "Reinventas mal una caché: sin deduplicación, sin saber si está obsoleta, con carreras entre peticiones y sin invalidación. Una librería como TanStack Query o SWR (o los datos del framework) resuelve todo eso."
     uses: []
+  - q: ¿Qué pasa si la clave de consulta es ['pedidos'] pero la petición depende del filtro?
+    kind: que-pasa-si
+    a: "Todos los filtros comparten **la misma entrada de caché**: al cambiar de filtro se muestran los pedidos del filtro anterior y la librería no sabe que debe pedir otros. La **clave** debe incluir todo lo que cambia el resultado: `['pedidos', filtro]`. Así cada combinación tiene su caché, y volver a un filtro ya visto es instantáneo."
+    uses: []
+  - q: Compara isPending e isFetching en TanStack Query.
+    kind: comparar
+    a: "`isPending` significa que **todavía no hay datos** para esa clave: primera carga, muestra un esqueleto. `isFetching` indica que hay una petición en curso, también cuando ya hay datos y se está **revalidando** en segundo plano: muestra un indicador discreto sin ocultar lo que se ve. Confundirlos hace parpadear la interfaz."
+    uses: []
 sims: []

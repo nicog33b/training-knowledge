@@ -1,33 +1,82 @@
 ---
 title: Build, bundling y módulos
 summary: "Qué hace el bundler (Vite, esbuild, Rollup): módulos ES, tree shaking,
-  code splitting, carga diferida y medir el peso del bundle."
-order: 6
-section: datos-y-calidad
+  code splitting, carga diferida, variables de entorno y medir el peso del
+  bundle."
+order: 12
+section: calidad
 status: done
 requires: []
 ---
 
 ## Build, bundling y módulos
 
-El navegador entiende HTML, CSS y JavaScript. Todo lo demás (TypeScript, JSX, imports de paquetes, CSS modules) pasa por una **herramienta de build** antes de llegar al usuario.
+El navegador entiende HTML, CSS y JavaScript. Todo lo demás (TypeScript, JSX, imports de paquetes, CSS Modules, imágenes importadas desde JS) pasa por una **herramienta de build** antes de llegar al usuario. Entender qué hace te permite diagnosticar por qué la app pesa 2 MB o por qué en producción falla lo que en desarrollo iba bien.
 
 ### Qué hace un bundler
-- **Transforma**: TypeScript y JSX a JavaScript, sintaxis moderna a la que soportan tus navegadores objetivo.
-- **Resuelve módulos**: sigue los `import` desde el punto de entrada y construye el **grafo de dependencias**.
-- **Empaqueta** en archivos (*bundles*) y los **minifica**, con nombres con hash para cachearlos para siempre.
-- En desarrollo, sirve los módulos rápido con recarga en caliente. **Vite** usa módulos ES nativos en desarrollo y Rollup/esbuild para producción.
+1. **Resuelve módulos**: sigue los `import` desde el punto de entrada y construye el **grafo de dependencias**.
+2. **Transforma**: TypeScript y JSX a JavaScript; sintaxis moderna a la que soportan tus navegadores objetivo (definidos con *browserslist* o `build.target`).
+3. **Empaqueta** en archivos (*bundles* o *chunks*) y los **minifica**.
+4. Pone **hash en los nombres** (`index-3f9a1c.js`) para cachearlos para siempre: si cambia el contenido, cambia el nombre.
+5. Procesa CSS, imágenes y fuentes (optimiza, copia, genera URLs).
+En desarrollo, **Vite** sirve los módulos casi sin transformar (módulos ES nativos) con recarga en caliente; para producción genera un build optimizado. Herramientas como **esbuild** y **SWC** (escritas en Go y Rust) hacen la transformación decenas de veces más rápido que las de JavaScript, y Vite está migrando su empaquetado a **Rolldown** (Rust).
 
 ### Módulos ES y tree shaking
-Con `import`/`export` estáticos, el bundler sabe qué se usa. El **tree shaking** elimina exports que nadie importa. Para que funcione: paquetes con módulos ES, sin efectos secundarios al importar, e imports concretos (`import { debounce } from 'lodash-es'` en vez de todo lodash).
+Con `import`/`export` **estáticos**, el bundler sabe qué se usa sin ejecutar el código. El **tree shaking** elimina los exports que nadie importa.
+Para que funcione:
+- Paquetes publicados como **módulos ES** (no CommonJS con `require`).
+- Sin **efectos secundarios** al importar (el paquete lo declara con `"sideEffects": false`).
+- Imports concretos: `import { debounce } from 'lodash-es'` en lugar de `import _ from 'lodash'`.
+- Cuidado con los archivos *barrel* (`index.ts` que reexporta todo): pueden arrastrar módulos enteros y ralentizar el desarrollo.
 
 ### Code splitting
-No mandes toda la app en el primer archivo. Con **import dinámico** (`import('./Editor')`) o la carga por rutas del framework, el bundler crea **chunks** que se cargan cuando se necesitan: la página inicial descarga y ejecuta menos JavaScript.
+No mandes toda la app en el primer archivo:
+```tsx
+const Editor = lazy(() => import('./Editor'));          // chunk aparte
+<Suspense fallback={<EsqueletoEditor />}><Editor /></Suspense>
+
+boton.onclick = async () => {
+  const { exportarPdf } = await import('./exportar-pdf'); // se descarga al usarlo
+  exportarPdf(datos);
+};
+```
+- El bundler crea un **chunk** por cada `import()` dinámico y uno por ruta si el router lo soporta.
+- Divide por **rutas** primero (lo más rentable), luego por **funciones pesadas poco usadas** (editores, gráficos, exportar).
+- Las dependencias comunes a varios chunks se extraen a un chunk compartido (*vendor*).
+- No partas en mil trozos diminutos: cada uno es una petición y un nivel más de espera.
+- Precarga lo que es probable (`<link rel="modulepreload">`, prefetch al pasar el ratón).
+
+### Variables de entorno
+```ts
+const api = import.meta.env.VITE_API_URL;   // Vite: solo las que empiezan por VITE_
+```
+Las variables se **incrustan en el bundle** al compilar: **todo lo que llega al cliente es público**. Nunca pongas secretos en variables expuestas (`VITE_`, `NEXT_PUBLIC_`). Si cambian por entorno sin recompilar, sirve un `config.json` en ejecución.
 
 ### Medir el peso
-- Analizadores de bundle (treemap) para ver qué ocupa más: a menudo una sola dependencia enorme (fechas, iconos, gráficos).
-- **Presupuestos** de tamaño en CI que fallen si el bundle crece más de lo acordado.
-- Recuerda: el costo no es solo descargar, es **parsear y ejecutar** JavaScript en móviles lentos, lo que afecta a **INP** y LCP.
+- **Analizador de bundle** (`rollup-plugin-visualizer`, `vite-bundle-visualizer`): un *treemap* muestra qué ocupa más. Casi siempre aparece una dependencia enorme (fechas con todos los idiomas, iconos completos, gráficos, polyfills innecesarios).
+- Mira el tamaño **comprimido** (gzip o brotli), que es lo que viaja, pero recuerda que el navegador **parsea y ejecuta** el tamaño descomprimido.
+- **Presupuestos** en CI que fallen si un chunk crece más de lo acordado (la herramienta "Presupuesto de JavaScript para INP y LCP" del curso ayuda a fijarlos).
+- El coste no es solo descargar: en un móvil de gama media, ejecutar 1 MB de JavaScript puede bloquear el hilo principal durante segundos, lo que empeora **INP** y **LCP**.
+
+### Reducir peso: lista de comprobación
+1. ¿Hay una alternativa nativa? (`Intl` en lugar de librerías de fechas o números para formatear, `structuredClone`, `fetch`).
+2. ¿Importo solo lo que uso? (iconos uno a uno).
+3. ¿Esta dependencia debería cargarse solo en la ruta que la usa?
+4. ¿Estoy enviando polyfills para navegadores que ya no soporto?
+5. ¿Hay dos versiones de la misma librería en el bundle (por dependencias)?
 
 ### Source maps
-Permiten ver el código original al depurar o en los informes de errores. Súbelos a tu herramienta de errores; decide si los publicas.
+Relacionan el código minificado con el original, para depurar y para que las herramientas de errores muestren tu línea real. Genéralos en producción y **súbelos a tu herramienta de errores**; decide si los publicas (exponen tu código fuente, aunque el JS ya es público).
+
+### Desarrollo y producción no son lo mismo
+En desarrollo no hay minificación, el código se sirve por módulos y React incluye avisos extra. Por eso **prueba el build de producción** (`vite build && vite preview`) antes de dar algo por bueno: errores de rutas, variables de entorno o código que solo falla minificado aparecen ahí.
+
+### Errores comunes
+- Importar librerías enteras por una función.
+- Secretos en variables de entorno del cliente.
+- Un solo bundle de 2 MB para toda la app.
+- No mirar nunca el analizador de bundle.
+- Medir solo el tamaño comprimido y olvidar el coste de ejecución.
+
+### En resumen
+**El bundler resuelve, transforma, empaqueta y pone hash. Módulos ES + imports concretos = tree shaking; `import()` dinámico = code splitting por rutas y funciones pesadas; mide con el analizador y protege el peso con presupuestos en CI.**

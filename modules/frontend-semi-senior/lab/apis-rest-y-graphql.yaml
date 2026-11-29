@@ -1,0 +1,26 @@
+questions:
+  - q: Compara paginación por offset y por cursor para un feed de actividad.
+    kind: comparar
+    a: "Con **offset** (`?page=3`), si entran elementos nuevos mientras navegas, los bloques se desplazan y **repites o te saltas** elementos; además es lenta en tablas grandes. Con **cursor** (`?after=…`), el servidor continúa justo después del último visto: estable con datos que cambian y eficiente. Para un feed o scroll infinito, cursor; para saltar a la página 7, offset."
+    uses: []
+  - q: ¿Qué pasa si tratas una respuesta 200 de GraphQL como éxito sin mirar errors?
+    kind: que-pasa-si
+    a: "GraphQL suele responder **200 aunque algo falle**: los errores llegan en el array `errors`, y `data` puede venir parcial o con campos a `null`. Si no lo compruebas, la interfaz muestra huecos o datos incompletos sin avisar. Revisa siempre `errors` y decide qué es fatal y qué se puede mostrar parcialmente."
+    uses: []
+  - q: ¿Para qué sirven ETag y la respuesta 304?
+    kind: por-que
+    a: El servidor envía un **ETag** (huella del contenido). En la siguiente petición el navegador manda `If-None-Match` con esa huella; si no cambió, el servidor responde **304 Not Modified** sin cuerpo y el navegador usa su copia. Ahorra ancho de banda y trabajo, manteniendo los datos frescos.
+    uses: []
+  - q: ¿Cómo evitas que un cambio en el backend rompa el frontend en silencio?
+    kind: aplicar
+    a: "Generando **tipos desde el contrato** (OpenAPI con openapi-typescript u Orval, GraphQL Codegen, o tRPC en un monorepo TypeScript): si el backend cambia un campo, tu build falla. Y en las fronteras críticas, **validar** la respuesta en ejecución con un esquema, porque los tipos describen lo que debería llegar, no lo que llega."
+    uses: []
+  - q: ¿Por qué conviene una capa de API en lugar de fetch repartido por los componentes?
+    kind: por-que
+    a: Centraliza URL base, cabeceras, autenticación, reintentos, traducción de errores, validación y cancelación. Los componentes llaman a `api.pedidos.listar(filtro)` sin saber de HTTP. Cambiar de REST a GraphQL, añadir una cabecera o mockear en tests toca **un solo sitio** en vez de cien.
+    uses: []
+  - q: "Error común: cachear en la CDN la respuesta de /api/mi-perfil."
+    kind: error-comun
+    a: "Si la respuesta no lleva `Cache-Control: private` (o `no-store`), una CDN compartida puede **servir el perfil de una persona a otra**: una fuga de datos grave. Las respuestas que dependen del usuario deben marcarse como privadas; la CDN es para contenido igual para todos o variado explícitamente con `Vary`."
+    uses: []
+sims: []

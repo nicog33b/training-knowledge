@@ -5,6 +5,7 @@ summary: "Escribe un Architecture Decision Record de una página: contexto,
 builder: plantilla
 topics:
   - decisiones-y-adr
+  - migraciones-y-deuda
 fields:
   - id: numero
     label: Número

@@ -1,0 +1,26 @@
+questions:
+  - q: ¿Qué problema resuelve PKCE en el flujo Authorization Code?
+    kind: por-que
+    a: Si alguien **intercepta el código** de autorización (por una redirección a una app maliciosa o un registro de URLs), podría canjearlo por tokens. Con **PKCE**, la app envía al principio el hash de un secreto aleatorio y, al canjear el código, presenta el secreto original. Sin él, el código interceptado no sirve.
+    uses: []
+  - q: Compara guardar los tokens OAuth en el navegador con un BFF.
+    kind: comparar
+    a: "En el **navegador**, cualquier XSS puede leer o usar los tokens y los refresh tokens quedan expuestos. Con un **BFF**, el servidor del frontend hace el flujo OIDC, guarda y rota los tokens y el navegador solo tiene una cookie de sesión `HttpOnly`: un XSS no puede robarlos. A cambio, el BFF es una pieza más que operar."
+    uses: []
+  - q: ¿Qué ventaja tiene una CSP con nonce y strict-dynamic sobre una lista de dominios permitidos?
+    kind: por-que
+    a: Las listas de dominios se saltan si algún dominio permitido sirve contenido controlable (un CDN público, un endpoint JSONP). Con un **nonce** aleatorio por respuesta, solo se ejecutan los scripts que tú marcaste; uno inyectado no conoce el nonce. **strict-dynamic** deja que esos scripts carguen otros, lo que la hace práctica con bundlers.
+    uses: []
+  - q: ¿Qué hace Trusted Types y por qué ayuda a escala?
+    kind: aplicar
+    a: Con `require-trusted-types-for 'script'` en la CSP, el navegador **rechaza** asignar strings a sumideros peligrosos (`innerHTML`, `eval`, `script.src`) salvo que pasen por una **política** que tú defines, por ejemplo con DOMPurify. El XSS basado en DOM se detecta por diseño y todo el código que inserta HTML queda concentrado en un único sitio revisable.
+    uses: []
+  - q: Un paquete popular de npm publica una versión maliciosa. ¿Qué defensas limitan el daño?
+    kind: aplicar
+    a: "**Lockfile** e instalación congelada en la CI (no se instala la versión nueva sin un PR), retraso antes de adoptar versiones recién publicadas, scripts de instalación limitados, secretos de CI con mínimo privilegio y corta vida, alertas de análisis de dependencias y un **SBOM** para saber en minutos qué releases incluyen esa versión."
+    uses: []
+  - q: "Error común: mantener 'unsafe-inline' en la CSP de forma temporal."
+    kind: error-comun
+    a: '`unsafe-inline` permite ejecutar **cualquier script en línea**, que es justo lo que inyecta un XSS: la CSP deja de proteger contra el ataque principal. Lo "temporal" suele quedarse años. Migra a **nonces** o hashes, despliega en Report-Only para encontrar lo que se rompería y elimina la excepción con fecha.'
+    uses: []
+sims: []

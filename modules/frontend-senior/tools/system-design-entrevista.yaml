@@ -1,0 +1,36 @@
+id: system-design-entrevista
+title: Checklist de system design frontend
+summary: Lo que una respuesta completa de system design debe cubrir, en orden.
+builder: checklist
+topics:
+  - system-design-frontend
+  - system-design-casos-resueltos
+groups:
+  - title: Requisitos
+    items:
+      - text: Pregunté requisitos funcionales y dejé claro qué queda fuera de alcance.
+        why: Diseñar sin requisitos es adivinar.
+      - text: Pregunté por rendimiento, dispositivos, offline, accesibilidad, i18n y
+          escala.
+        why: Los no funcionales deciden la arquitectura.
+  - title: Diseño
+    items:
+      - text: Elegí dónde se renderiza y justifiqué por qué.
+        why: CSR, SSR o streaming según el tipo de página.
+      - text: Definí el modelo de datos, normalizado por id si se comparte.
+        why: Un cambio se refleja en todas partes.
+      - text: Diseñé la API con paginación por cursor, errores e idempotencia.
+        why: Contrato robusto.
+      - text: Elegí el canal de tiempo real más simple que sirve.
+        why: Menos infraestructura y fallos.
+  - title: Profundizar
+    items:
+      - text: "Rendimiento: virtualización, imágenes, code splitting, debounce y
+          cancelación."
+        why: Dispositivos de gama media.
+      - text: "Accesibilidad: patrón APG, foco y anuncios."
+        why: Suele faltar y se nota.
+      - text: "Fallos y seguridad: red lenta o caída, vacíos, conflictos, XSS."
+        why: El sistema real falla.
+      - text: Dije qué mediría en producción y qué mejoraría con más tiempo.
+        why: Cierre de senior.

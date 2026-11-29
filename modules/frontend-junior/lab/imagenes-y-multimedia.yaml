@@ -1,0 +1,26 @@
+questions:
+  - q: ¿Por qué no se pone loading="lazy" en la imagen principal de la página?
+    kind: por-que
+    a: 'Porque la imagen principal está **en la primera pantalla** y suele ser el elemento del **LCP**. Con `lazy`, el navegador espera a calcular el layout para decidir si descargarla, y la retrasa. A esa imagen se le da lo contrario: `fetchpriority="high"`. `lazy` es para las imágenes que quedan **debajo**, fuera de la vista inicial.'
+    uses: []
+  - q: ¿Qué pasa si una imagen no tiene width y height ni aspect-ratio?
+    kind: que-pasa-si
+    a: "El navegador no sabe cuánto espacio reservar hasta descargarla: primero pinta el texto y, al llegar la imagen, **empuja** el contenido hacia abajo. Eso es un salto de diseño que empeora **CLS** y hace que la gente pulse donde no quería. Con las dimensiones (y `height: auto` en CSS) se reserva el hueco correcto."
+    uses: []
+  - q: Compara alt="" con no poner el atributo alt.
+    kind: comparar
+    a: '`alt=""` le dice al lector de pantalla que la imagen es **decorativa** y debe ignorarla. Sin el atributo, el lector no sabe nada y puede leer el **nombre del archivo** ("IMG 2384 punto jpg"). Las imágenes informativas necesitan un alt que describa su función; las decorativas, alt vacío, nunca ausente.'
+    uses: []
+  - q: Tienes una foto que ocupa todo el ancho en móvil y la mitad en escritorio. ¿Cómo la sirves?
+    kind: aplicar
+    a: 'Con `srcset` listando varias versiones por ancho (`foto-400.jpg 400w, foto-800.jpg 800w, foto-1600.jpg 1600w`) y `sizes="(min-width: 60rem) 50vw, 100vw"`. El navegador combina el ancho que ocupará con la densidad de la pantalla y descarga la versión justa. Añade `width`/`height`, un formato moderno con `<picture>` y un alt útil.'
+    uses: []
+  - q: "¿Qué hace font-display: swap y qué problema evita?"
+    kind: por-que
+    a: Muestra el texto **de inmediato** con una fuente del sistema y lo cambia a la fuente web cuando termina de descargarse. Evita el **texto invisible** mientras carga la fuente, que en redes lentas deja la página sin contenido legible durante segundos. A cambio puede haber un pequeño cambio de aspecto al llegar la fuente.
+    uses: []
+  - q: Un vídeo de fondo empieza solo con sonido. ¿Qué está mal?
+    kind: error-comun
+    a: El **sonido automático** interfiere con los lectores de pantalla, sorprende y molesta. Un vídeo decorativo debe ir `muted` (con `autoplay muted loop playsinline`), tener un botón para **pausarlo** y no transmitir información esencial. Si el vídeo tiene contenido, necesita controles y **subtítulos** con `<track kind="captions">`.
+    uses: []
+sims: []

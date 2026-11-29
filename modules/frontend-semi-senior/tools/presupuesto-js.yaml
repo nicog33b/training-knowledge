@@ -6,6 +6,7 @@ builder: calculadora
 topics:
   - build-y-bundling
   - core-web-vitals
+  - rendimiento-en-react
 inputs:
   - id: kb
     label: JavaScript inicial (comprimido)

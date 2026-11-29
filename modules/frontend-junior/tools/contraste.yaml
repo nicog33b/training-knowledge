@@ -5,6 +5,7 @@ summary: Introduce la luminancia relativa aproximada de texto y fondo (0 =
 builder: calculadora
 topics:
   - accesibilidad-basica
+  - css-moderno
 inputs:
   - id: l_texto
     label: Luminancia relativa del texto

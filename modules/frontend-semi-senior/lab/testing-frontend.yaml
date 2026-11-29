@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: "Acabas probando que tu código llama a tus mocks, no que las piezas funcionan juntas: todo verde y la integración rota. Simula los **límites externos** (la red con MSW) y deja reales tus componentes y módulos."
     uses: []
+  - q: ¿Por qué mockear tu propio hook usePedidos hace el test menos útil que simular la red con MSW?
+    kind: comparar
+    a: "Si mockeas el hook, el test no ejecuta la capa de datos real: la integración del componente con su hook, su caché y la API puede estar **rota y el test pasa**. Con **MSW** solo la respuesta de red es falsa; todo tu código corre de verdad. Además, los mismos handlers sirven en desarrollo y Storybook."
+    uses: []
+  - q: Un test falla una de cada diez veces en la CI. ¿Qué haces?
+    kind: aplicar
+    a: "No lo ignores ni lo reintentes en bucle: un test **inestable** enseña al equipo a desconfiar de la CI. Búscale la causa (esperas fijas en lugar de `findBy`, datos compartidos entre tests, dependencia del orden, hora o red real). Si no se arregla pronto, ponlo en cuarentena con una tarea y un responsable, nunca en silencio."
+    uses: []
 sims: []

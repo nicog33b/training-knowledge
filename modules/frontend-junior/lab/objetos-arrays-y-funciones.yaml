@@ -1,0 +1,26 @@
+questions:
+  - q: ¿Por qué en React no debes usar push para añadir un elemento al estado?
+    kind: por-que
+    a: "`push` **muta** el array existente: la referencia sigue siendo la misma, y React decide si algo cambió comparando referencias. Puede no volver a renderizar, y además rompe la previsibilidad (otros componentes ven el cambio a medias). Crea un array nuevo: `setLista([...lista, nuevo])` o `setLista((l) => [...l, nuevo])`."
+    uses: []
+  - q: ¿Qué devuelve [10, 9, 1].sort() y cómo lo ordenas bien?
+    kind: error-comun
+    a: "Devuelve `[1, 10, 9]`, porque `sort()` sin comparador **convierte a texto** y ordena alfabéticamente. Además muta el array original. Para números: `lista.toSorted((a, b) => a - b)`, que devuelve un array nuevo; para textos con acentos, `(a, b) => a.localeCompare(b, 'es')`."
+    uses: []
+  - q: Compara map, filter y reduce con un ejemplo de carrito.
+    kind: comparar
+    a: "`map` **transforma** cada elemento y devuelve un array del mismo largo (`items.map(i => i.precio * i.cantidad)`). `filter` **se queda** con los que cumplen (`items.filter(i => i.cantidad > 0)`). `reduce` **acumula** en un solo valor (`items.reduce((s, i) => s + i.precio * i.cantidad, 0)` da el total). Se encadenan sin mutar nada."
+    uses: []
+  - q: ¿Qué pasa al pasar obj.metodo como callback a addEventListener si el método usa this?
+    kind: que-pasa-si
+    a: "Se **pierde el `this`**: el método se llama suelto (o con `this` apuntando al elemento del evento), no como `obj.metodo()`, así que `this.algo` es `undefined` o el valor equivocado. Se arregla envolviéndolo en una flecha (`() => obj.metodo()`), con `obj.metodo.bind(obj)` o definiéndolo como función flecha en una propiedad."
+    uses: []
+  - q: Desestructura id, nombre y el resto de un objeto usuario, con nombre por defecto 'Anónimo'.
+    kind: aplicar
+    a: "`const { id, nombre = 'Anónimo', ...resto } = usuario;`. La **desestructuración** extrae propiedades por nombre; el `= 'Anónimo'` se aplica solo si `nombre` es `undefined`; y el **rest** `...resto` recoge en un objeto nuevo todas las demás propiedades. Es el patrón habitual para separar props propias de las que se pasan a un elemento."
+    uses: []
+  - q: ¿Por qué abusar de optional chaining (a?.b?.c?.d) puede esconder bugs?
+    kind: error-comun
+    a: "Porque convierte en `undefined` silencioso datos que **deberían existir**: si la API cambió y `usuario.direccion` ya no llega, la interfaz muestra un hueco en vez de fallar claro. Usa `?.` para lo que de verdad es **opcional** y valida la forma de los datos en la entrada (por ejemplo con un esquema) para detectar los cambios."
+    uses: []
+sims: []

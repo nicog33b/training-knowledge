@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: Lo popular puede no encajar con tu equipo, escala o restricciones. Define **criterios** antes de mirar opciones (rendimiento, curva de aprendizaje, mantenimiento, costo operativo, reversibilidad), haz un prototipo y documenta la decisión.
     uses: []
+  - q: ¿Por qué no se edita un ADR antiguo cuando cambia la decisión?
+    kind: por-que
+    a: "Porque el valor del ADR es la **historia**: qué se decidió, con qué contexto y por qué. Si lo reescribes, pierdes el razonamiento que alguien necesitará para entender código o datos de esa época. Se escribe un ADR **nuevo** que explica el cambio y se marca el anterior como reemplazado, enlazando ambos."
+    uses: []
+  - q: Compara un RFC y un ADR.
+    kind: comparar
+    a: "El **RFC** se escribe **antes** de decidir, para recoger opiniones: problema, propuesta, alternativas, preguntas abiertas y plazo de comentarios; útil cuando afecta a varios equipos. El **ADR** registra la decisión **ya tomada** con su contexto, alternativas y consecuencias. Un RFC cerrado suele resumirse en un ADR."
+    uses: []
 sims: []

@@ -1,0 +1,26 @@
+questions:
+  - q: ¿Por qué validar con mode onTouched y no en cada tecla desde el principio?
+    kind: por-que
+    a: 'Validar en cada tecla marca error mientras la persona **aún está escribiendo** ("correo inválido" tras teclear la primera letra): es hostil y genera ruido para el lector de pantalla. `onTouched` valida cuando el campo **pierde el foco** y, a partir de ahí, en cada cambio, para que el error desaparezca en cuanto se corrige.'
+    uses: []
+  - q: El servidor responde 422 con errores por campo. ¿Cómo los muestras?
+    kind: aplicar
+    a: 'Recorres el objeto de errores y llamas a `setError(campo, { message })` para cada uno: cada mensaje aparece junto a su campo, con `aria-invalid` y conectado por `aria-describedby`. Los errores generales van en un mensaje con `role="alert"` arriba del formulario. Luego mueves el **foco** al primer campo con error y conservas todo lo escrito.'
+    uses: []
+  - q: Compara un formulario controlado con useState y uno con React Hook Form.
+    kind: comparar
+    a: "Con `useState` por campo, cada tecla **re-renderiza** el formulario entero y tienes que programar validación, campos tocados y envío. **React Hook Form** registra inputs no controlados con refs: casi no re-renderiza, integra un esquema (zod) y gestiona errores, estado de envío y foco. Para formularios pequeños bastan `useState` o `FormData`; para grandes, la librería."
+    uses: []
+  - q: ¿Qué pasa si el envío falla por red y el formulario se resetea?
+    kind: que-pasa-si
+    a: La persona **pierde todo lo que escribió** y probablemente abandona. Ante un error hay que conservar los valores, volver a habilitar el botón, mostrar qué pasó y cómo seguir ("No pudimos guardar. Revisa tu conexión y vuelve a intentarlo"). En formularios largos, guarda además un borrador local.
+    uses: []
+  - q: ¿Qué aporta useActionState de React 19 a un formulario?
+    kind: por-que
+    a: Gestiona en un solo hook el **resultado** de la acción (por ejemplo, el error devuelto) y el estado **pendiente** mientras se ejecuta, sin escribir `useState` para cada cosa. Con `<form action={accion}>` y Server Actions, el formulario puede funcionar incluso antes de que cargue el JavaScript, como mejora progresiva.
+    uses: []
+  - q: "Error común: el botón de Enviar se puede pulsar dos veces y se crean dos pedidos."
+    kind: error-comun
+    a: 'Falta proteger el **estado de envío**: deshabilita el botón (o ignora clics) mientras la petición está en curso y muestra "Enviando…". Pero el cliente no basta: el servidor debería aceptar una **clave de idempotencia** para reconocer el mismo pedido enviado dos veces por un doble clic o un reintento.'
+    uses: []
+sims: []

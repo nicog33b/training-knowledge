@@ -1,0 +1,26 @@
+questions:
+  - q: ¿Por qué 'construir una vez y desplegar muchas' en lugar de recompilar para cada entorno?
+    kind: por-que
+    a: "Si recompilas para producción, lo que llega no es **exactamente** lo que se probó en staging: otra resolución de dependencias, otra variable, otro resultado. Con un **artefacto inmutable** construido una vez, lo probado es lo desplegado, y el rollback es volver a un artefacto conocido. La configuración por entorno se inyecta al desplegar o se lee en ejecución."
+    uses: []
+  - q: ¿En qué orden publicas los archivos de un despliegue estático y por qué?
+    kind: aplicar
+    a: "Primero los archivos con **hash** (JS, CSS, imágenes) con caché de un año e `immutable`; al final el **HTML** que apunta a ellos, con `no-cache`. Si publicaras el HTML antes, apuntaría a archivos que aún no existen. Y no borras los archivos viejos enseguida: los usuarios con la versión anterior abierta todavía los piden."
+    uses: []
+  - q: ¿Qué pasa si mueves el renderizado al edge y cada página hace cinco consultas a una base de datos en otro continente?
+    kind: que-pasa-si
+    a: "La página se vuelve **más lenta**: ganas unos milisegundos cerca del usuario pero cada consulta cruza el océano, y cinco viajes en serie suman cientos de milisegundos de TTFB. El edge conviene para lo que no necesita datos lejanos (redirecciones, A/B, geolocalización) o con datos replicados cerca; el resto, cerca de la base de datos."
+    uses: []
+  - q: Explica el patrón expand and contract para cambiar un campo de la API sin romper a usuarios con la versión vieja.
+    kind: por-que
+    a: "**Expandir**: el servidor acepta y devuelve el campo viejo y el nuevo. Luego se despliega el **cliente** que usa el nuevo. Cuando ya no quedan clientes viejos (o tras un plazo), se **contrae**: el servidor deja de admitir el campo antiguo. En ningún momento una versión del cliente habla con un servidor que no la entiende."
+    uses: []
+  - q: Compara las métricas DORA de frecuencia de despliegue y tasa de fallos en cambios.
+    kind: comparar
+    a: "La **frecuencia de despliegue** mide la velocidad: cuántas veces llegan cambios a producción. La **tasa de fallos en cambios** mide la estabilidad: qué parte de esos despliegues provoca incidentes. Deben mejorar juntas: desplegar más a costa de romper más no es progreso; los equipos de alto rendimiento consiguen ambas con cambios pequeños y bien protegidos."
+    uses: []
+  - q: "Error común: el rollback está documentado pero nunca se ha probado."
+    kind: error-comun
+    a: "En el incidente descubres que falta un permiso, que la versión anterior ya no está disponible o que una migración de datos no es reversible, justo cuando más prisa hay. El rollback debe ser **un botón ensayado**: practícalo periódicamente, conserva artefactos anteriores y haz las migraciones compatibles con la versión previa."
+    uses: []
+sims: []

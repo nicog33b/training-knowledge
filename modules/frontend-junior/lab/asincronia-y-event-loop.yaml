@@ -23,6 +23,14 @@ questions:
     kind: error-comun
     a: "Una promesa rechazada sin `catch` (o sin `try/catch` alrededor del `await`) deja la interfaz en un estado roto sin avisar: spinner eterno o datos a medias. Maneja siempre el error y muestra un estado de error con opción de reintentar."
     uses: []
+  - q: ¿Qué pasa si usas ids.forEach(async (id) => await guardar(id)) y luego muestras 'Guardado'?
+    kind: que-pasa-si
+    a: '`forEach` **no espera** a funciones async: lanza todas las llamadas y continúa en el acto, así que "Guardado" aparece **antes** de que terminen y los errores quedan sin manejar. Usa `await Promise.all(ids.map(guardar))` si pueden ir en paralelo, o `for (const id of ids) await guardar(id)` si deben ir en orden.'
+    uses: []
+  - q: Explica la condición de carrera de un buscador y dos formas de evitarla.
+    kind: aplicar
+    a: Si cada tecla lanza una búsqueda, la respuesta de "re" puede llegar **después** que la de "react" y pisar los resultados correctos. Se evita **cancelando** la petición anterior con `AbortController`, o guardando un contador de la última petición e **ignorando** respuestas viejas. El debounce reduce peticiones pero, por sí solo, no garantiza el orden.
+    uses: []
 sims:
   - id: tarea-o-microtarea
     title: ¿Tarea o microtarea?

@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: "Un script de terceros se ejecuta con los **mismos privilegios** que tu código: puede leer formularios, cookies no HttpOnly y el DOM. Si el proveedor es comprometido, tú también. Minimiza terceros, usa SRI cuando sea posible y restringe con CSP."
     uses: []
+  - q: ¿Por qué <a href={usuario.web}> puede ser un XSS aunque React escape el texto?
+    kind: por-que
+    a: "React escapa el **contenido**, pero no impide que el valor de `href` sea `javascript:robar()`: al hacer clic se ejecuta ese código en tu página. Valida el **esquema** de cualquier URL que venga de usuarios (solo `https:` o `http:`, por ejemplo construyendo `new URL()` y comprobando `protocol`) antes de usarla en `href` o `src`."
+    uses: []
+  - q: ¿Por qué desplegar la CSP primero en modo Report-Only?
+    kind: aplicar
+    a: Una CSP estricta bloquea todo lo no permitido, incluidos scripts propios en línea, analítica o widgets que no recordabas. Con **Content-Security-Policy-Report-Only** el navegador **no bloquea**, solo envía informes de lo que habría bloqueado. Así ajustas la política (nonces, dominios) sin romper producción y luego la activas.
+    uses: []
 sims: []

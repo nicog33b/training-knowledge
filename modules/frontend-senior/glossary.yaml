@@ -25,12 +25,6 @@
   definition: Páginas estáticas que se regeneran periódicamente o bajo demanda
     para mantenerse frescas.
   see: []
-- term: Hidratación
-  aliases:
-    - hidratar
-  definition: Ejecutar en el navegador los componentes de un HTML renderizado en
-    servidor para conectarles eventos y estado.
-  see: []
 - term: Streaming SSR
   aliases:
     - streaming de HTML
@@ -43,24 +37,6 @@
   definition: Página mayormente estática en la que solo se hidratan los
     componentes interactivos.
   see: []
-- term: Server Components
-  aliases:
-    - React Server Components
-    - RSC
-  definition: Componentes que se ejecutan solo en el servidor y no envían su
-    JavaScript al cliente.
-  see: []
-- term: TTFB
-  aliases:
-    - Time To First Byte
-  definition: Tiempo hasta que llega el primer byte de la respuesta del servidor.
-  see: []
-- term: CDN
-  aliases:
-    - red de distribución de contenidos
-  definition: Red de servidores repartidos geográficamente que sirve contenido
-    desde el punto más cercano al usuario.
-  see: []
 - term: Monolito modular
   aliases: []
   definition: Una sola aplicación desplegable organizada en módulos con límites y
@@ -71,26 +47,6 @@
     - microfrontend
   definition: Dividir una aplicación frontend en partes desplegables por separado
     por equipos distintos.
-  see: []
-- term: Design system
-  aliases:
-    - design systems
-    - sistema de diseño
-  definition: Conjunto de tokens, componentes, patrones y documentación que hace
-    consistente la interfaz de un producto.
-  see: []
-- term: Tokens de diseño
-  aliases:
-    - token de diseño
-    - design tokens
-  definition: Decisiones de diseño con nombre (color, espaciado, tipografía)
-    usadas como fuente común por diseño y código.
-  see: []
-- term: Versionado semántico
-  aliases:
-    - semver
-  definition: "Esquema MAYOR.MENOR.PARCHE: cambios incompatibles suben MAYOR,
-    nuevas funciones MENOR y correcciones PARCHE."
   see: []
 - term: Codemod
   aliases:
@@ -108,17 +64,6 @@
   aliases:
     - Real User Monitoring
   definition: Medición del rendimiento y los errores en los navegadores de usuarios reales.
-  see: []
-- term: stale-while-revalidate
-  aliases: []
-  definition: "Estrategia de caché: servir la versión guardada mientras se pide
-    una nueva en segundo plano."
-  see: []
-- term: Error boundary
-  aliases:
-    - error boundaries
-  definition: Componente que captura errores de sus hijos al renderizar y muestra
-    una alternativa en lugar de romper toda la página.
   see: []
 - term: Breadcrumbs
   aliases: []
@@ -156,35 +101,367 @@
   definition: Investigación o prototipo acotado en el tiempo para reducir una
     incógnita antes de estimar o decidir.
   see: []
-- term: Virtualización
-  aliases:
-    - lista virtualizada
-    - virtualizar
-  definition: Renderizar solo los elementos visibles de una lista larga para
-    ahorrar DOM y trabajo.
-  see: []
-- term: Paginación por cursor
-  aliases:
-    - cursor
-  definition: Paginar con un marcador del último elemento visto en lugar de un
-    número de página; estable ante inserciones.
-  see: []
-- term: SSE
-  aliases:
-    - Server-Sent Events
-  definition: Canal HTTP en el que el servidor envía eventos al cliente de forma
-    continua (una sola dirección).
-  see: []
-- term: WebSocket
-  aliases:
-    - WebSockets
-  definition: Conexión persistente y bidireccional entre navegador y servidor para
-    tiempo real.
-  see: []
 - term: Normalizar
   aliases:
     - normalizados
     - datos normalizados
   definition: Guardar entidades una sola vez por id y referenciarlas, en lugar de
     duplicarlas anidadas.
+  see: []
+- term: Hidratación selectiva
+  aliases: []
+  definition: Hidratar la página por partes (con Suspense), priorizando la zona
+    donde el usuario interactúa.
+  see: []
+- term: Resumabilidad
+  aliases:
+    - resumable
+  definition: Técnica en la que el cliente retoma el estado serializado por el
+    servidor sin volver a ejecutar los componentes (Qwik).
+  see: []
+- term: Error de hidratación
+  aliases:
+    - errores de hidratación
+  definition: Fallo cuando el HTML del servidor no coincide con lo que renderiza
+    el cliente al hidratar (fechas, random, window).
+  see: []
+- term: "'use client'"
+  aliases:
+    - use client
+    - Client Component
+    - Client Components
+  definition: Directiva que marca un archivo como entrada al cliente; ese
+    componente y lo que importa van al bundle del navegador.
+  see: []
+- term: server-only
+  aliases: []
+  definition: Paquete que, importado en un módulo, hace fallar el build si alguien
+    lo importa desde código de cliente.
+  see: []
+- term: Revalidación bajo demanda
+  aliases:
+    - revalidatePath
+    - revalidateTag
+    - etiqueta de caché
+  definition: Invalidar la caché de una ruta o de una etiqueta justo después de
+    una mutación, en lugar de esperar a que caduque.
+  see: []
+- term: Meta-framework
+  aliases:
+    - meta-frameworks
+  definition: Framework sobre una librería de UI que añade rutas, renderizado en
+    servidor, datos y build (Next.js, React Router, Astro).
+  see: []
+- term: Monorepo
+  aliases:
+    - monorepos
+  definition: Un repositorio con varios paquetes o apps que comparten herramientas
+    y permiten cambios atómicos entre ellos.
+  see: []
+- term: Polyrepo
+  aliases: []
+  definition: Un repositorio por paquete o app, con dependencias versionadas entre ellos.
+  see: []
+- term: Turborepo
+  aliases:
+    - Nx
+  definition: Orquestadores de monorepo que ejecutan solo las tareas afectadas y
+    cachean sus resultados local y remotamente.
+  see: []
+- term: CODEOWNERS
+  aliases: []
+  definition: Archivo que asigna cada ruta del repositorio a un equipo responsable
+    de revisar sus cambios.
+  see: []
+- term: Module Federation
+  aliases: []
+  definition: Técnica para cargar en tiempo de ejecución módulos de aplicaciones
+    desplegadas por separado (microfrontends).
+  see: []
+- term: Token semántico
+  aliases:
+    - tokens semánticos
+    - token primitivo
+    - tokens primitivos
+  definition: Token que nombra la intención (color-accion-fondo) y apunta a un
+    primitivo (azul-600); cambiar el tema es cambiar ese mapa.
+  see: []
+- term: Storybook
+  aliases: []
+  definition: Catálogo vivo y entorno aislado para desarrollar, documentar y
+    probar componentes en todos sus estados.
+  see: []
+- term: Componente headless
+  aliases:
+    - componentes headless
+    - primitivas headless
+  definition: Componente que aporta comportamiento y accesibilidad sin estilos
+    (React Aria, Radix), para ponerle tu diseño.
+  see: []
+- term: Long polling
+  aliases: []
+  definition: Petición que el servidor mantiene abierta hasta tener novedades;
+    luego el cliente abre otra.
+  see: []
+- term: Service worker
+  aliases:
+    - service workers
+  definition: Script que el navegador ejecuta aparte de la página, intercepta
+    peticiones y permite caché offline y notificaciones push.
+  see: []
+- term: PWA
+  aliases:
+    - aplicación web progresiva
+  definition: Web instalable con manifest y service worker, que puede funcionar
+    sin conexión.
+  see: []
+- term: Offline first
+  aliases: []
+  definition: Diseño en el que la app lee y escribe en local y sincroniza con el
+    servidor cuando hay conexión.
+  see: []
+- term: Cola de cambios
+  aliases:
+    - outbox
+  definition: Lista local de escrituras pendientes que se envían en orden, con ids
+    de idempotencia, al recuperar la conexión.
+  see: []
+- term: Last write wins
+  aliases:
+    - último en escribir gana
+  definition: Resolver conflictos quedándose con la última escritura; simple pero
+    pierde cambios en silencio.
+  see: []
+- term: CRDT
+  aliases:
+    - CRDTs
+  definition: Estructuras de datos replicadas que se fusionan siempre sin
+    conflictos y convergen en todas las réplicas (Yjs, Automerge).
+  see: []
+- term: Transformación operacional
+  aliases:
+    - OT
+  definition: Técnica de edición colaborativa en la que un servidor central ordena
+    y transforma operaciones concurrentes.
+  see: []
+- term: Presencia
+  aliases: []
+  definition: Datos efímeros de colaboración (cursores, quién está, quién escribe)
+    que no se guardan.
+  see: []
+- term: Jitter
+  aliases: []
+  definition: Componente aleatorio en la espera entre reintentos para que muchos
+    clientes no reconecten a la vez.
+  see: []
+- term: Heartbeat
+  aliases:
+    - latido
+    - latidos
+  definition: Mensaje periódico para detectar conexiones muertas en un canal persistente.
+  see: []
+- term: Estrategia de caché
+  aliases:
+    - cache first
+    - network first
+  definition: "Regla del service worker por tipo de recurso: caché primero, red
+    primero o stale-while-revalidate."
+  see: []
+- term: Long Animation Frames
+  aliases:
+    - LoAF
+  definition: API que informa de los fotogramas lentos y de qué scripts
+    contribuyeron, útil para atribuir el INP en campo.
+  see: []
+- term: Facade
+  aliases:
+    - fachada
+  definition: Imitación ligera de un widget pesado (un chat, un vídeo) que carga
+    el real solo cuando el usuario lo pide.
+  see: []
+- term: Speculation Rules
+  aliases:
+    - prerender
+  definition: API para indicar al navegador qué páginas precargar o prerenderizar
+    antes de que el usuario navegue.
+  see: []
+- term: bfcache
+  aliases:
+    - back/forward cache
+  definition: Caché del navegador que restaura al instante una página al ir atrás
+    o adelante; se rompe con unload o no-store innecesario.
+  see: []
+- term: Canary
+  aliases:
+    - despliegue canary
+  definition: Desplegar a un porcentaje pequeño y comparar sus métricas con la
+    versión estable antes de ampliar.
+  see: []
+- term: Version skew
+  aliases:
+    - versiones desfasadas
+  definition: Usuarios con una versión vieja del cliente hablando con un servidor
+    o archivos de otra versión.
+  see: []
+- term: Expand and contract
+  aliases: []
+  definition: "Cambiar una API en pasos compatibles: aceptar lo viejo y lo nuevo,
+    migrar clientes y luego retirar lo viejo."
+  see: []
+- term: Post-mortem
+  aliases:
+    - post-mortems
+    - postmortem
+  definition: Análisis sin culpables tras un incidente para entender causas del
+    sistema y añadir lo que habría evitado o detectado el fallo.
+  see: []
+- term: Traza distribuida
+  aliases:
+    - traceparent
+    - OpenTelemetry
+    - id de traza
+  definition: Seguimiento de una petición desde el navegador hasta la base de
+    datos con un id propagado en cabeceras.
+  see: []
+- term: Monitorización sintética
+  aliases: []
+  definition: Pruebas automáticas que recorren flujos críticos contra producción
+    cada pocos minutos.
+  see: []
+- term: Test de contrato
+  aliases:
+    - tests de contrato
+    - Pact
+  definition: Test que verifica que cliente y API siguen de acuerdo sobre la forma
+    de peticiones y respuestas.
+  see: []
+- term: Test de mutación
+  aliases:
+    - tests de mutación
+  definition: Introduce cambios en el código para comprobar si los tests los
+    detectan; mide la calidad de las aserciones.
+  see: []
+- term: Test inestable
+  aliases:
+    - tests inestables
+    - flaky
+  definition: Test que a veces pasa y a veces falla sin cambios en el código;
+    erosiona la confianza en la CI.
+  see: []
+- term: Sharding
+  aliases: []
+  definition: Repartir una suite de tests entre varias máquinas para que termine antes.
+  see: []
+- term: Artefacto inmutable
+  aliases:
+    - artefacto
+  definition: Resultado de un build que no cambia y se despliega igual en todos
+    los entornos.
+  see: []
+- term: Edge
+  aliases:
+    - funciones edge
+    - edge functions
+  definition: Código que se ejecuta en los puntos de presencia de la CDN, cerca
+    del usuario, con un entorno reducido.
+  see: []
+- term: Serverless
+  aliases: []
+  definition: Funciones que la plataforma arranca y escala bajo demanda; pueden
+    sufrir arranques en frío.
+  see: []
+- term: DORA
+  aliases:
+    - métricas DORA
+  definition: "Métricas de entrega de software: frecuencia de despliegue, tiempo
+    de entrega, tasa de fallos en cambios y tiempo de recuperación."
+  see: []
+- term: OAuth 2.0
+  aliases:
+    - OAuth
+  definition: Marco de autorización con el que una app obtiene un token de acceso
+    para llamar a una API en nombre del usuario.
+  see: []
+- term: OIDC
+  aliases:
+    - OpenID Connect
+    - ID token
+  definition: Capa de autenticación sobre OAuth 2.0 que entrega un ID token con la
+    identidad del usuario.
+  see: []
+- term: PKCE
+  aliases: []
+  definition: Extensión del flujo Authorization Code que impide canjear un código
+    interceptado sin el secreto original de la app.
+  see: []
+- term: Refresh token
+  aliases:
+    - refresh tokens
+    - token de acceso
+  definition: Token de larga vida para obtener nuevos tokens de acceso de vida
+    corta; debe rotarse y protegerse.
+  see: []
+- term: strict-dynamic
+  aliases: []
+  definition: Directiva de CSP que permite a los scripts con nonce cargar otros
+    scripts, haciendo práctica una CSP estricta.
+  see: []
+- term: Trusted Types
+  aliases: []
+  definition: Mecanismo que hace que el navegador rechace strings en sumideros
+    peligrosos (innerHTML) salvo que pasen por una política.
+  see: []
+- term: SBOM
+  aliases:
+    - Software Bill of Materials
+  definition: Inventario de todos los componentes y versiones de una release para
+    saber rápido si te afecta una vulnerabilidad.
+  see: []
+- term: Procedencia
+  aliases:
+    - provenance
+  definition: Prueba verificable de que un paquete se construyó desde un
+    repositorio y un proceso concretos.
+  see: []
+- term: Cadena de suministro
+  aliases:
+    - supply chain
+  definition: Todo el código y herramientas de terceros que entran en tu producto
+    (dependencias, scripts, build) y sus riesgos.
+  see: []
+- term: RFC
+  aliases:
+    - RFCs
+  definition: Documento que propone una decisión antes de tomarla para recoger
+    comentarios de varios equipos con plazo.
+  see: []
+- term: Decisión reversible
+  aliases:
+    - decisiones reversibles
+    - puerta de doble sentido
+  definition: Decisión barata de deshacer; se toma rápido y con poca gente, al
+    contrario que las irreversibles.
+  see: []
+- term: Strangler fig
+  aliases: []
+  definition: Reemplazar un sistema por partes, desviando tráfico pieza a pieza
+    hacia el nuevo mientras conviven.
+  see: []
+- term: Adaptador
+  aliases:
+    - patrón adaptador
+  definition: Interfaz propia que envuelve una librería para poder cambiar la
+    implementación sin tocar a quien la usa.
+  see: []
+- term: Punto caliente
+  aliases:
+    - puntos calientes
+    - hotspot
+  definition: Código que cambia mucho y además es complejo o falla a menudo; donde
+    la deuda técnica cobra más interés.
+  see: []
+- term: LRU
+  aliases: []
+  definition: Política de caché que descarta primero lo usado hace más tiempo
+    (least recently used).
   see: []

@@ -4,6 +4,7 @@ summary: CSR, SSR, SSG, ISR e islas lado a lado.
 builder: comparador
 topics:
   - estrategias-de-renderizado
+  - server-components-y-frameworks
 options:
   - id: csr
     label: CSR

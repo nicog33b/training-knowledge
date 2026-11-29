@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: "Te conviertes en **cuello de botella** y en riesgo (vacaciones, salida). El trabajo senior incluye **repartir** el conocimiento: documentar, emparejar, rotar responsabilidades y automatizar lo que solo tú sabes hacer."
     uses: []
+  - q: ¿Por qué una estimación debe ser un rango con supuestos y no un número?
+    kind: por-que
+    a: 'Porque el trabajo tiene **incertidumbre**: un número único se convierte en promesa y oculta qué podría cambiarlo. "3–6 días si la API ya devuelve los plazos; si no, dos semanas" comunica el riesgo, permite decidir (¿reducimos esa incógnita con un spike?) y facilita avisar pronto cuando un supuesto resulta falso.'
+    uses: []
+  - q: Un compañero junior te pide que le arregles el bug porque tú lo harías en 10 minutos. ¿Qué haces?
+    kind: aplicar
+    a: 'Si no es urgente, **no lo arreglo yo**: lo emparejo y le dejo conducir, con preguntas que le lleven a la causa ("¿qué dice la pila? ¿qué valor tiene aquí?"). Tardamos más hoy, pero la próxima vez lo resolverá solo. Si es urgente, lo arreglamos juntos explicando el porqué y le propongo el siguiente parecido.'
+    uses: []
 sims: []

@@ -23,4 +23,71 @@ questions:
     kind: error-comun
     a: Las herramientas de desarrollo muestran qué reglas aplican al elemento y cuáles están **tachadas** porque perdieron (especificidad, orden, capa). Mirar eso primero te dice la causa; añadir reglas a ciegas acumula CSS muerto y conflictos.
     uses: []
-sims: []
+  - q: "¿Qué gana: una regla en @layer utilidades con .rojo o una regla sin capa con #menu a?"
+    kind: aplicar
+    a: "Gana la regla **sin capa**, aunque tenga menos o más especificidad: los estilos fuera de capas ganan a todos los que están dentro de capas (para declaraciones normales, sin `!important`). Entre capas, la declarada **después** en el `@layer` inicial gana sin mirar la especificidad. Solo dentro de la misma capa se compara la especificidad."
+    uses: []
+  - q: "¿Por qué el padding de un botón con width: 200px lo hace medir 240px?"
+    kind: por-que
+    a: "Porque con el valor por defecto `box-sizing: content-box`, `width` mide **solo el contenido**: el padding (20 px a cada lado) y el borde se suman por fuera. Con `box-sizing: border-box`, el ancho incluye padding y borde y el botón mide 200 px. Por eso casi todos los proyectos lo aplican a todos los elementos."
+    uses: []
+sims:
+  - id: quien-gana-especificidad
+    title: ¿Qué regla gana?
+    type: predecir-observar
+    context: Dos reglas sin capas ni !important dan un color distinto al mismo enlace. La regla A aparece antes en el CSS y la B después. Ajusta cuántos ids y cuántas clases (o atributos o pseudoclases) tiene cada selector; ambos terminan en el elemento a.
+    params:
+      - id: ids_a
+        label: Ids en el selector A
+        min: 0
+        max: 2
+        step: 1
+        default: 0
+      - id: clases_a
+        label: Clases en el selector A
+        min: 0
+        max: 5
+        step: 1
+        default: 2
+      - id: ids_b
+        label: Ids en el selector B
+        min: 0
+        max: 2
+        step: 1
+        default: 0
+      - id: clases_b
+        label: Clases en el selector B
+        min: 0
+        max: 5
+        step: 1
+        default: 1
+    predict:
+      question: ¿Qué color tendrá el enlace?
+      options:
+        - id: a
+          label: El de la regla A
+        - id: b
+          label: El de la regla B
+    outcomes:
+      - when: ids_a > ids_b
+        answer: a
+        show: "A tiene más ids: un id pesa más que cualquier cantidad de clases, así que gana A aunque aparezca antes."
+      - when: ids_b > ids_a
+        answer: b
+        show: B tiene más ids y gana sin mirar las clases.
+      - when: clases_a > clases_b
+        answer: a
+        show: "Empatan en ids y A tiene más clases: gana A aunque esté antes en el archivo."
+      - when: clases_b > clases_a
+        answer: b
+        show: "Empatan en ids y B tiene más clases: gana B."
+      - when: "1"
+        answer: b
+        show: "Misma especificidad: decide el orden y gana la que aparece después, B."
+    explain:
+      prompt: Explica cómo se decidió y qué harías para no depender de esta comparación.
+      rubric:
+        - La especificidad se compara de izquierda a derecha (ids, luego clases)
+        - Un id gana a cualquier número de clases
+        - Con la misma especificidad gana la regla que aparece después
+        - Mantener selectores de una sola clase o usar @layer evita estas peleas

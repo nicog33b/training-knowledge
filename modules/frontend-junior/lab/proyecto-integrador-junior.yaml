@@ -1,0 +1,26 @@
+questions:
+  - q: ¿Por qué el buscador usa debounce y además AbortController? ¿No basta con uno?
+    kind: por-que
+    a: "Resuelven problemas distintos. El **debounce** reduce cuántas peticiones se lanzan (una cuando la persona deja de escribir). Pero aun así dos peticiones pueden convivir y la vieja llegar después: **AbortController** cancela la anterior y evita la **condición de carrera** que pintaría resultados desactualizados."
+    uses: []
+  - q: ¿Por qué el párrafo de estado tiene role="status"?
+    kind: por-que
+    a: 'Lo convierte en una **región live** educada: cuando cambias su texto ("Buscando…", "12 resultados"), el lector de pantalla lo **anuncia** sin mover el foco del input. Sin él, quien no ve la pantalla escribe y no se entera de si hubo resultados, de si no hubo ninguno o de si falló.'
+    uses: []
+  - q: ¿Qué pasa si pintas los resultados con innerHTML y un título trae <img src=x onerror=alert(1)>?
+    kind: que-pasa-si
+    a: "El navegador interpreta ese texto como **HTML**: crea la imagen, falla la carga y ejecuta el `onerror`. Es un **XSS**: un atacante podría robar datos o actuar como el usuario. Con `textContent` (o con React, que escapa el texto) el título se muestra literalmente y no se ejecuta nada."
+    uses: []
+  - q: ¿Por qué la búsqueda se guarda en la URL con replaceState y no con pushState?
+    kind: comparar
+    a: '`pushState` crearía una **entrada de historial por cada búsqueda** intermedia: el botón atrás iría de "matri" a "matr" a "mat"… `replaceState` actualiza la URL sin añadir entradas, así que el enlace se puede compartir y recargar, y atrás lleva a la página anterior. Usarías `pushState` si cada búsqueda confirmada debiera ser un paso navegable.'
+    uses: []
+  - q: ¿Cómo pruebas el estado de error del buscador sin tocar el backend?
+    kind: aplicar
+    a: 'En DevTools → Network, clic derecho en la petición → **Block request URL** (o activa el modo *Offline*) y vuelve a buscar: debe aparecer el mensaje de error con qué hacer, no una pantalla en blanco. Con **Slow 4G** compruebas además que las peticiones viejas se cancelan y que el estado "Buscando…" se ve.'
+    uses: []
+  - q: "Error común: mostrar 'No hay resultados' mientras la petición todavía está en curso."
+    kind: error-comun
+    a: 'Ocurre al tratar "lista vacía" como un solo estado: antes de que llegue la respuesta la lista está vacía y se muestra el mensaje de vacío, que luego desaparece. Distingue **cargando**, **vacío** (respuesta recibida sin datos), **éxito** y **error**, y muestra "No hay películas para «x»" solo cuando la respuesta confirma que no hay nada.'
+    uses: []
+sims: []

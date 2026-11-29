@@ -3,17 +3,29 @@ sections:
     title: 1 · TypeScript y el modelo mental de React
     topics:
       - {id: typescript-practico, title: "TypeScript práctico", summary: "Tipos que aportan: inferencia, uniones y estrechamiento, genéricos, tipos de utilidad, unknown frente a any y validar en el borde (zod)."}
-      - {id: react-modelo-mental, title: "El modelo mental de React", summary: "UI = f(estado): renderizado, props y estado, inmutabilidad, keys en listas y qué provoca un re-render."}
-      - {id: efectos-y-sincronizacion, title: "Efectos: sincronizar con el exterior", summary: "useEffect sirve para sincronizar con sistemas externos, no para derivar datos; dependencias, limpieza y cuándo no necesitas un efecto."}
+      - {id: typescript-avanzado, title: "TypeScript avanzado: tipos que modelan el dominio", summary: "Tipos mapeados y condicionales, keyof y typeof, satisfies, as const, tipos marcados (branded), sobrecargas y tsconfig estricto."}
+      - {id: react-modelo-mental, title: "El modelo mental de React", summary: "UI = f(estado): render y commit, props y estado, inmutabilidad, keys, dónde vive el estado y qué provoca un re-render."}
+      - {id: hooks-y-composicion, title: "Hooks y composición de componentes", summary: "useRef, useReducer, useMemo, useCallback, custom hooks, children y composición, componentes compuestos y cuándo sobra memorizar."}
+      - {id: efectos-y-sincronizacion, title: "Efectos: sincronizar con el exterior", summary: "useEffect sirve para sincronizar con sistemas externos, no para derivar datos; dependencias, limpieza, condiciones de carrera y cuándo no necesitas un efecto."}
   - id: datos-y-calidad
-    title: 2 · Datos, estado y calidad
+    title: 2 · Datos, rutas y formularios
     topics:
-      - {id: estado-y-datos-del-servidor, title: "Estado de la UI y datos del servidor", summary: "Distinguir estado local, compartido y datos del servidor; caché, revalidación, estados de carga y por qué no meterlo todo en un store global."}
-      - {id: testing-frontend, title: "Testing en frontend", summary: "Probar comportamiento como lo usa una persona (Testing Library), qué cubrir con unitarios, integración y extremo a extremo, y tests que no se rompen al refactorizar."}
-      - {id: build-y-bundling, title: "Build, bundling y módulos", summary: "Qué hace el bundler (Vite, esbuild, Rollup): módulos ES, tree shaking, code splitting, carga diferida y medir el peso del bundle."}
+      - {id: estado-y-datos-del-servidor, title: "Estado de la UI y datos del servidor", summary: "Distinguir estado local, compartido y datos del servidor; caché, claves de consulta, revalidación, mutaciones e invalidación con TanStack Query."}
+      - {id: formularios-en-react, title: "Formularios en React", summary: "Controlados y no controlados, validación con esquema compartido, errores del servidor, accesibilidad de errores y acciones de formulario de React 19."}
+      - {id: routing-y-navegacion, title: "Routing y navegación en una SPA", summary: "La URL como estado, rutas anidadas y layouts, loaders, división de código por ruta, foco y scroll al navegar, y rutas protegidas."}
+      - {id: apis-rest-y-graphql, title: "Consumir APIs: REST, GraphQL y contratos", summary: "Diseño REST desde el cliente, paginación, errores, caché HTTP (Cache-Control, ETag), GraphQL, tipos generados desde OpenAPI y tRPC."}
+  - id: calidad
+    title: 3 · Calidad, estilos y build
+    topics:
+      - {id: testing-frontend, title: "Testing en frontend", summary: "Probar comportamiento como lo usa una persona (Testing Library), qué cubrir con unitarios, integración y extremo a extremo, mocks de red y tests que no se rompen al refactorizar."}
+      - {id: estilos-a-escala, title: "Estilos a escala", summary: "CSS Modules, Tailwind, CSS-in-JS y BEM comparados; capas de cascada, tokens y cómo evitar que el CSS crezca sin control."}
+      - {id: build-y-bundling, title: "Build, bundling y módulos", summary: "Qué hace el bundler (Vite, esbuild, Rollup): módulos ES, tree shaking, code splitting, carga diferida, variables de entorno y medir el peso del bundle."}
+      - {id: calidad-de-codigo-y-ci, title: "Calidad de código y CI", summary: "ESLint, Prettier, TypeScript estricto, hooks de pre-commit, pipeline de CI, entornos de preview y revisiones de código como semi senior."}
   - id: rendimiento-y-seguridad
-    title: 3 · Rendimiento, seguridad y accesibilidad avanzada
+    title: 4 · Rendimiento, seguridad y accesibilidad avanzada
     topics:
       - {id: core-web-vitals, title: "Core Web Vitals: LCP, INP y CLS", summary: "Las tres métricas de experiencia (umbrales en el percentil 75), qué las causa y cómo mejorarlas; INP sustituyó a FID en 2024."}
+      - {id: rendimiento-en-react, title: "Rendimiento en React", summary: "Medir con el Profiler, evitar renders caros, memo y React Compiler, virtualizar listas largas, useTransition y useDeferredValue, y dividir el código."}
       - {id: seguridad-web, title: "Seguridad web para frontend", summary: "XSS y cómo lo evitan los frameworks, CSP, CSRF y cookies SameSite, CORS, dónde guardar tokens y dependencias vulnerables."}
-      - {id: accesibilidad-avanzada, title: "Accesibilidad avanzada: ARIA y foco", summary: "Patrones accesibles (diálogo, menú, pestañas), gestión del foco en SPA, regiones live y probar con lectores de pantalla."}
+      - {id: accesibilidad-avanzada, title: "Accesibilidad avanzada: ARIA y foco", summary: "Patrones accesibles (diálogo, menú, pestañas, combobox), gestión del foco en SPA, regiones live y probar con lectores de pantalla."}
+      - {id: internacionalizacion, title: "Internacionalización (i18n)", summary: "Textos traducibles con ICU, plurales, fechas, números y monedas con Intl, idiomas de derecha a izquierda y no concatenar frases."}

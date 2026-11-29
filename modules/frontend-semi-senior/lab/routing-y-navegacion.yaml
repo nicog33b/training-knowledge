@@ -1,0 +1,56 @@
+questions:
+  - q: ¿Por qué hay que mover el foco al título tras navegar en una SPA?
+    kind: por-que
+    a: "Porque no hay recarga: el lector de pantalla **no anuncia** que cambió la página y el foco se queda en el enlace pulsado, que quizá ya no existe, o salta al `body`. Mover el foco al `<h1>` de la nueva vista (con `tabIndex={-1}`) y cambiar `document.title` reproduce lo que el navegador hacía en una navegación normal."
+    uses: []
+  - q: ¿Qué ventaja tienen los loaders de ruta frente a cargar datos en efectos de cada componente?
+    kind: comparar
+    a: "Con efectos, cada componente pide sus datos **al montarse**: el layout pide, renderiza, el hijo pide, renderiza… una **cascada** que suma latencias. Los **loaders** empiezan a pedir en cuanto comienza la navegación, **en paralelo** para todas las rutas anidadas y antes de renderizar. Además centralizan errores y redirecciones por ruta."
+    uses: []
+  - q: ¿Qué pasa si los filtros de un listado solo viven en un useState?
+    kind: que-pasa-si
+    a: "Al **recargar** se pierden, el enlace compartido no muestra lo mismo y el botón **atrás** no vuelve al filtro anterior. Los filtros son estado que el usuario espera conservar: van en los **search params** de la URL (`?estado=pendiente&orden=fecha`), y el componente los lee de ahí."
+    uses: []
+  - q: "¿Cuándo usarías navigate con replace: true?"
+    kind: aplicar
+    a: "Cuando la pantalla actual **no tiene sentido** en el historial: tras una redirección al login, al terminar un formulario de creación (para no volver a él con atrás y reenviarlo) o al normalizar una URL. `replace` sustituye la entrada actual en vez de añadir otra, así que atrás lleva a la página anterior de verdad."
+    uses: []
+  - q: Una ruta protegida en el cliente redirige al login si no hay sesión. ¿Está protegida la información?
+    kind: error-comun
+    a: No. Ocultar la ruta mejora la **experiencia**, pero cualquiera puede llamar directamente a la API o modificar el JavaScript. La protección real es que el **servidor** compruebe autenticación y permisos en **cada petición** y devuelva 401 o 403. El cliente solo refleja esas reglas.
+    uses: []
+  - q: ¿Por qué la navegación debe hacerse con Link (un a href) y no con un div con onClick?
+    kind: por-que
+    a: Un enlace real se puede **abrir en otra pestaña**, copiar, ver en la barra de estado y lo anuncian los lectores de pantalla como enlace; se activa con Enter y entra en el orden de tabulación. Un `div` con `onClick` no hace nada de eso. `<Link>` genera un `<a href>` y además intercepta el clic para navegar sin recargar.
+    uses: []
+sims:
+  - id: url-o-estado
+    title: ¿En la URL o en estado de React?
+    type: clasificar
+    prompt: ¿Dónde debería vivir cada dato de una pantalla de pedidos?
+    categories:
+      - id: ruta
+        label: Ruta (/pedidos/:id)
+      - id: query
+        label: Search params (?…)
+      - id: estado
+        label: Estado local de React
+    items:
+      - text: El pedido que se está viendo
+        category: ruta
+        why: Identifica el recurso; debe poder enlazarse.
+      - text: El filtro por estado y el orden
+        category: query
+        why: Se comparte y sobrevive a recargas y al botón atrás.
+      - text: La página actual del listado
+        category: query
+        why: Recargar o compartir debe mostrar la misma página.
+      - text: Si el menú de acciones de una fila está abierto
+        category: estado
+        why: Estado efímero de interfaz; nadie lo espera al recargar.
+      - text: El texto a medio escribir de un comentario
+        category: estado
+        why: Es estado de formulario; como mucho, un borrador local.
+      - text: La pestaña activa de Datos o Envío del detalle
+        category: query
+        why: Es razonable enlazar directamente a la pestaña de envío.

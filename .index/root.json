@@ -31,35 +31,35 @@
     {
       "id": "frontend-junior",
       "title": "Frontend Developer · Junior",
-      "summary": "Lo que un frontend junior debe dominar para trabajar en un equipo: HTML semántico, CSS de maquetación, JavaScript del navegador, asincronía, HTTP, Git y accesibilidad básica.",
+      "summary": "Lo que un junior debe dominar en un equipo: cómo pinta el navegador, HTML y formularios, CSS moderno y responsive, JavaScript y asincronía, HTTP, npm, DevTools, Git, accesibilidad y primeros pasos con React.",
       "kind": "framework",
-      "topics": 10,
-      "done": 10,
-      "planned": 10,
-      "terms": 41,
-      "tools": 3
+      "topics": 20,
+      "done": 20,
+      "planned": 20,
+      "terms": 130,
+      "tools": 5
     },
     {
       "id": "frontend-semi-senior",
       "title": "Frontend Developer · Semi Senior",
-      "summary": "El salto a semi senior: TypeScript, el modelo mental de React, estado y datos del servidor, testing, herramientas de build, rendimiento (Core Web Vitals) y seguridad web.",
+      "summary": "El salto a semi senior: TypeScript avanzado, React con hooks y composición, datos del servidor, formularios, rutas y APIs, testing, estilos y CI, rendimiento, seguridad, accesibilidad avanzada e i18n.",
       "kind": "framework",
-      "topics": 9,
-      "done": 9,
-      "planned": 9,
-      "terms": 45,
-      "tools": 3
+      "topics": 18,
+      "done": 18,
+      "planned": 18,
+      "terms": 122,
+      "tools": 5
     },
     {
       "id": "frontend-senior",
       "title": "Frontend Developer · Senior",
-      "summary": "Criterio de senior: estrategias de renderizado, arquitectura frontend y design systems, observabilidad, rendimiento a escala, decisiones técnicas documentadas y liderazgo técnico.",
+      "summary": "Criterio de senior: renderizado y Server Components, arquitectura, design systems, tiempo real y offline, rendimiento, observabilidad, calidad, entrega continua, seguridad, ADR, migraciones, liderazgo y system design.",
       "kind": "framework",
-      "topics": 8,
-      "done": 8,
-      "planned": 8,
-      "terms": 31,
-      "tools": 4
+      "topics": 15,
+      "done": 15,
+      "planned": 15,
+      "terms": 78,
+      "tools": 6
     },
     {
       "id": "ia-en-aplicaciones",

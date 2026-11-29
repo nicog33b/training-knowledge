@@ -1,34 +1,92 @@
 ---
 title: Maquetación con Flexbox y Grid
-summary: Flexbox para una dimensión, Grid para dos; alinear, repartir espacio y
-  plantillas sin hacks.
-order: 3
-section: web-base
+summary: Flexbox para una dimensión, Grid para dos; alinear, repartir espacio,
+  flex-basis, fr, minmax, auto-fit y áreas sin hacks.
+order: 6
+section: css
 status: done
-requires: []
+requires:
+  - cascada-y-especificidad
 ---
 
 ## Maquetación con Flexbox y Grid
 
-### Flexbox: una dimensión
-**Flexbox** reparte elementos en **una fila o una columna**. El contenedor (`display: flex`) controla:
-- `flex-direction` (fila o columna) y `flex-wrap` (saltar de línea).
-- `justify-content`: alineación en el **eje principal** (start, center, space-between…).
-- `align-items`: alineación en el **eje transversal**.
-- `gap`: espacio entre elementos (sin márgenes negativos).
-Cada hijo con `flex: 1` (crecer, encoger, base) reparte el espacio sobrante. Ideal para **barras de navegación, filas de botones, centrar** algo.
+Hoy no hace falta ningún truco (floats, tablas, `position` absoluto) para maquetar. **Flexbox** reparte elementos en **una dimensión**; **Grid**, en **dos**. Se combinan constantemente.
 
-### Grid: dos dimensiones
-**Grid** define **filas y columnas** a la vez:
-- `grid-template-columns: repeat(3, 1fr)` → tres columnas iguales; la unidad **`fr`** reparte el espacio libre.
-- `repeat(auto-fill, minmax(240px, 1fr))` → tantas columnas como quepan, de al menos 240px: una rejilla de tarjetas **responsive sin media queries**.
-- `grid-template-areas` para dibujar la plantilla con nombres (cabecera, lateral, contenido).
-- Los hijos se colocan con `grid-column` / `grid-row` o fluyen solos.
+### Flexbox: una fila o una columna
+```css
+.barra { display: flex; align-items: center; gap: 1rem; }
+.barra .buscar { flex: 1; }   /* ocupa el espacio que sobra */
+```
+En el **contenedor**:
+- `flex-direction`: `row` (por defecto) o `column`. Define el **eje principal**.
+- `justify-content`: reparto en el eje principal (`start`, `center`, `space-between`, `space-around`).
+- `align-items`: alineación en el **eje transversal** (`stretch` por defecto, `center`, `start`, `baseline`).
+- `flex-wrap: wrap`: permite saltar de línea cuando no cabe.
+- **`gap`**: espacio entre hijos, sin márgenes negativos ni "último hijo sin margen".
+
+En cada **hijo**, `flex: <grow> <shrink> <basis>`:
+- `flex-basis`: tamaño de partida (`auto` usa el contenido o el `width`).
+- `flex-grow`: cuánto del espacio **sobrante** se lleva.
+- `flex-shrink`: cuánto encoge si **falta** espacio.
+- `flex: 1` = `1 1 0`: todos crecen por igual desde cero → columnas iguales.
+- `flex: none` = no crece ni encoge (un icono, un botón).
+- `margin-left: auto` empuja un elemento al extremo (el clásico "logo a la izquierda, usuario a la derecha").
+
+Centrar algo en las dos direcciones:
+```css
+.centro { display: flex; justify-content: center; align-items: center; }
+```
+
+### Grid: filas y columnas
+```css
+.layout {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "cabecera cabecera"
+    "lateral  contenido"
+    "pie      pie";
+  min-height: 100dvh;
+}
+.cabecera { grid-area: cabecera; }
+```
+- La unidad **`fr`** reparte el espacio libre: `1fr 2fr` da un tercio y dos tercios.
+- **`minmax(min, max)`**: una pista que nunca baja de `min` ni pasa de `max`.
+- **`repeat(auto-fill, minmax(15rem, 1fr))`**: tantas columnas como quepan, de al menos 15rem. Una rejilla de tarjetas **responsive sin media queries**. Con `auto-fit` las pistas vacías se colapsan y las existentes se estiran.
+- Colocar a mano: `grid-column: 1 / -1` ocupa todas las columnas; `grid-column: span 2`, dos.
+- `place-items: center` centra todo en cada celda.
+- **Subgrid** (`grid-template-rows: subgrid`) hace que los hijos de una tarjeta se alineen con las filas de la rejilla padre: títulos y botones de todas las tarjetas a la misma altura.
 
 ### Cuál usar
-- Contenido que fluye en una línea y cuyo tamaño manda → **Flexbox**.
-- Una **estructura** de filas y columnas que manda sobre el contenido → **Grid**.
-Se combinan: Grid para el layout de la página, Flexbox dentro de cada componente.
+| Situación | Mejor |
+|---|---|
+| Barra de navegación, fila de botones, icono + texto | Flexbox |
+| El tamaño del **contenido** manda | Flexbox |
+| Layout de página con zonas | Grid |
+| Rejilla de tarjetas alineadas | Grid |
+| La **estructura** manda sobre el contenido | Grid |
 
-### Errores típicos
-Usar márgenes para separar en vez de `gap`, anidar flex dentro de flex para simular una rejilla, y fijar alturas que rompen cuando el texto crece (con letra grande o traducciones).
+Regla práctica: **Grid para el esqueleto, Flexbox dentro de cada pieza.**
+
+### Ejemplo resuelto: tarjeta de producto
+```css
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1.5rem; }
+.tarjeta { display: flex; flex-direction: column; gap: .5rem; }
+.tarjeta .precio { margin-top: auto; }   /* empuja el precio al fondo */
+```
+Todas las tarjetas de una fila miden lo mismo (grid estira), y dentro el precio queda abajo aunque el título ocupe una o tres líneas.
+
+### Accesibilidad: el orden visual
+`order`, `flex-direction: row-reverse` o colocar elementos en Grid **cambian el orden visual pero no el del DOM**. El teclado y el lector siguen el DOM: si los desordenas, el foco salta de forma confusa. Ordena en el HTML.
+
+### Errores comunes
+- Márgenes en cada hijo en lugar de `gap`.
+- Anidar flex dentro de flex para simular una rejilla (usa Grid).
+- Alturas fijas que se rompen cuando el texto crece (letra grande, traducciones largas).
+- Un hijo flex con texto largo que desborda: añade `min-width: 0`.
+- `100vh` en móvil, que no cuenta la barra del navegador: usa `100dvh`.
+
+### En resumen
+**Flexbox para alinear y repartir en una línea, Grid para estructurar en dos dimensiones, `gap` para separar y `fr` + `minmax` para que se adapte solo.**

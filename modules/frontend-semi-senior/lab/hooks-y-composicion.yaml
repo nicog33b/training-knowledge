@@ -1,0 +1,60 @@
+questions:
+  - q: ¿Por qué los hooks no se pueden llamar dentro de un if?
+    kind: por-que
+    a: "React identifica cada hook por su **orden de llamada** en el componente: el primer `useState` es el estado 1, el segundo el 2… Si un hook se llama solo a veces, en algunos renders el orden cambia y React asigna el estado equivocado a cada hook. Por eso se llaman siempre en el nivel superior y el plugin de ESLint lo comprueba."
+    uses: []
+  - q: Compara useRef y useState para guardar un valor.
+    kind: comparar
+    a: "Ambos persisten entre renders. Cambiar un **estado** provoca un re-render y su valor es una foto por render. Cambiar `ref.current` **no** re-renderiza y siempre tiene el último valor. Usa estado para lo que se **ve** en pantalla y refs para lo que no: nodos del DOM, ids de temporizadores, instancias de librerías."
+    uses: []
+  - q: ¿Cuándo tiene sentido useCallback?
+    kind: aplicar
+    a: "Cuando necesitas la **misma referencia** de función entre renders: porque se pasa a un hijo envuelto en `memo` (si no, el hijo se re-renderiza igual) o porque es dependencia de un efecto o de otro `useMemo`. Fuera de eso solo añade ruido. Con React Compiler activo, la memorización la hace el build y casi nunca hace falta escribirlo."
+    uses: []
+  - q: ¿Qué pasa si dos componentes usan el mismo custom hook useContador?
+    kind: que-pasa-si
+    a: "Cada componente tiene **su propio estado**: el custom hook comparte la **lógica**, no los datos. Incrementar en uno no afecta al otro. Si quieres que compartan el mismo valor, el estado debe vivir en un ancestro común (o en un context o store) y el hook leerlo de ahí."
+    uses: []
+  - q: Pasas usuario por cinco niveles de componentes que no lo usan. ¿Qué alternativa probarías antes que un context?
+    kind: aplicar
+    a: "**Composición**: que los niveles intermedios reciban huecos (`children` o props como `acciones`) y el componente de arriba les pase ya construido `<MenuUsuario usuario={usuario} />`. Los intermedios no necesitan saber nada del usuario, el código es más explícito y, de paso, esos children no se re-renderizan cuando cambia el estado del padre."
+    uses: []
+  - q: "Error común: un componente con veinte props booleanas como mostrarIcono, esGrande o sinBorde."
+    kind: error-comun
+    a: "Cada booleano dobla las combinaciones posibles, muchas absurdas, y el componente acaba lleno de `if`. Mejor **componer**: variantes con una unión (`tamano: 'm' | 'l'`), huecos para el contenido (`icono={<Icono />}`) o **componentes compuestos** (`<Tarjeta><Tarjeta.Cabecera/>…`) donde quien lo usa decide el marcado."
+    uses: []
+sims:
+  - id: que-hook-uso
+    title: ¿Qué hook usarías?
+    type: clasificar
+    prompt: Elige la herramienta adecuada para cada necesidad.
+    categories:
+      - id: ref
+        label: useRef
+      - id: reducer
+        label: useReducer
+      - id: id
+        label: useId
+      - id: externo
+        label: useSyncExternalStore
+      - id: nada
+        label: Nada, se calcula en el render
+    items:
+      - text: Enfocar un input al abrir un diálogo
+        category: ref
+        why: Acceder a un nodo del DOM sin provocar renders.
+      - text: Un carrito con agregar, quitar, cambiar cantidad y vaciar
+        category: reducer
+        why: Muchas transiciones de estado en una función pura testeable.
+      - text: Enlazar label y mensaje de error en un componente Campo reutilizable
+        category: id
+        why: Ids únicos y estables, también con renderizado en servidor.
+      - text: Saber si hay conexión a internet (navigator.onLine)
+        category: externo
+        why: Es una fuente externa con suscripción a eventos.
+      - text: El total del carrito
+        category: nada
+        why: Se deriva de los items; no es estado.
+      - text: Guardar el id de un setInterval para limpiarlo
+        category: ref
+        why: Persiste entre renders y no se pinta.

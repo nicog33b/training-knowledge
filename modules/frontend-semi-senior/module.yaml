@@ -1,6 +1,6 @@
 id: frontend-semi-senior
 title: Frontend Developer · Semi Senior
-summary: 'El salto a semi senior: TypeScript, el modelo mental de React, estado y datos del servidor, testing, herramientas de build, rendimiento (Core Web Vitals) y seguridad web.'
+summary: 'El salto a semi senior: TypeScript avanzado, React con hooks y composición, datos del servidor, formularios, rutas y APIs, testing, estilos y CI, rendimiento, seguridad, accesibilidad avanzada e i18n.'
 kind: framework
 locale: es
 tags:

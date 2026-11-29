@@ -1,0 +1,54 @@
+questions:
+  - q: ¿Por qué pasar el objeto usuario completo de la base de datos a un Client Component es peligroso?
+    kind: por-que
+    a: "Todo lo que cruza la frontera como prop **se serializa y llega al navegador**, aunque el componente no lo pinte: hash de contraseña, correos internos, flags… quedan visibles en el payload. Pasa solo los campos necesarios (un objeto de transferencia pequeño) y marca los módulos de servidor con `server-only` para que el build falle si se importan desde cliente."
+    uses: []
+  - q: Una Server Action solo se muestra en un botón para administradores. ¿Está protegida?
+    kind: error-comun
+    a: "No. El framework crea un **endpoint público** para cada Server Action: cualquiera puede invocarla aunque no vea el botón. Dentro de la acción hay que **autenticar** la sesión, **validar** la entrada con un esquema y **autorizar** la operación sobre ese recurso, igual que en cualquier API. Ocultar el botón es solo experiencia."
+    uses: []
+  - q: ¿Qué pasa si pones 'use client' en el layout raíz?
+    kind: que-pasa-si
+    a: "Todo lo que ese layout importa pasa a ser **cliente**: su código va al bundle del navegador y se hidrata, y pierdes las ventajas de los Server Components (menos JS, acceso directo a datos). La frontera debe ir **lo más abajo posible**: solo en los componentes que tienen estado, efectos o eventos, recibiendo el resto como children."
+    uses: []
+  - q: Compara Next.js App Router, React Router en modo framework y Astro para un sitio de documentación con un buscador.
+    kind: comparar
+    a: "Es contenido casi estático con poca interacción: **Astro** brilla, con HTML estático e islas solo para el buscador, y muy poco JS. **Next.js** lo hace bien con SSG y RSC, a cambio de más complejidad de caché. **React Router** encaja mejor en apps con muchos formularios y datos dinámicos. Elegiría Astro y lo documentaría en un ADR."
+    uses: []
+  - q: Tras cancelar un pedido con una Server Action, la lista sigue mostrando el pedido como activo. ¿Qué falta?
+    kind: aplicar
+    a: "**Revalidar** la caché afectada: la ruta o sus datos están cacheados (en servidor o en la caché de rutas del cliente). Dentro de la acción, tras mutar, llama a `revalidatePath('/pedidos')` o a `revalidateTag('pedidos')` si las consultas están etiquetadas. Así la siguiente renderización vuelve a pedir los datos."
+    uses: []
+  - q: ¿Cómo un Client Component puede contener contenido renderizado en servidor si no puede importar Server Components?
+    kind: por-que
+    a: "Recibiéndolo como **children** (o como otra prop con JSX): el Server Component padre renderiza `<PanelDesplegable><ArticuloServidor/></PanelDesplegable>`. El cliente solo recibe el resultado ya renderizado, no el código del artículo. Así una zona interactiva envuelve contenido de servidor sin convertirlo en cliente."
+    uses: []
+sims:
+  - id: servidor-o-cliente
+    title: ¿Server o Client Component?
+    type: clasificar
+    prompt: En una página de producto con App Router, ¿qué tipo de componente es cada pieza?
+    categories:
+      - id: servidor
+        label: Server Component
+      - id: cliente
+        label: Client Component ('use client')
+    items:
+      - text: La descripción del producto leída de la base de datos
+        category: servidor
+        why: Contenido sin interacción; su código no necesita llegar al cliente.
+      - text: El selector de talla con estado
+        category: cliente
+        why: Tiene estado y eventos.
+      - text: La lista de reseñas paginada en el servidor
+        category: servidor
+        why: Datos del servidor y marcado sin interacción.
+      - text: El botón Añadir al carrito con estado pendiente
+        category: cliente
+        why: Responde a clics y muestra estado pendiente.
+      - text: Un gráfico interactivo con zoom
+        category: cliente
+        why: Necesita eventos y librería en el navegador.
+      - text: Las migas de pan según la categoría
+        category: servidor
+        why: Marcado derivado de datos, sin interacción.

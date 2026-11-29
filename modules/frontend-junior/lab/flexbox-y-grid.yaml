@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: '`justify-content` alinea en el **eje principal** (el de `flex-direction`) y `align-items` en el **transversal**. Si cambias a `flex-direction: column`, el eje principal pasa a ser vertical y los dos "se intercambian". Piensa en ejes, no en horizontal y vertical.'
     uses: []
+  - q: ¿Qué diferencia hay entre auto-fill y auto-fit en repeat()?
+    kind: comparar
+    a: Ambos crean tantas columnas como quepan. Con **auto-fill**, si hay pocos elementos, las columnas sobrantes quedan **vacías** pero ocupan sitio, y los elementos conservan su tamaño. Con **auto-fit**, las pistas vacías se **colapsan** y los elementos existentes se estiran para llenar la fila. Con muchos elementos se comportan igual.
+    uses: []
+  - q: Un texto largo dentro de un hijo flex desborda el contenedor. ¿Por qué y cómo lo arreglas?
+    kind: error-comun
+    a: "Los hijos flex tienen `min-width: auto` por defecto: **no encogen por debajo del ancho de su contenido**, así que una palabra o URL larga empuja todo. Se arregla con `min-width: 0` en el hijo (o `overflow: hidden`) y, para el texto, `overflow-wrap: anywhere` o `text-overflow: ellipsis` con `white-space: nowrap`."
+    uses: []
 sims: []

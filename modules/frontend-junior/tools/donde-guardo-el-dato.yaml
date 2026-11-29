@@ -1,0 +1,81 @@
+id: donde-guardo-el-dato
+title: ¿Dónde guardo este dato en el navegador?
+summary: Asistente para elegir entre URL, localStorage, sessionStorage,
+  IndexedDB, cookie del servidor o ningún sitio.
+builder: decision
+topics:
+  - almacenamiento-del-navegador
+start: secreto
+nodes:
+  - id: secreto
+    question: ¿Es una contraseña, un dato de tarjeta o una clave secreta?
+    options:
+      - label: Sí
+        result: nada
+      - label: No
+        next: sesion
+  - id: sesion
+    question: ¿Identifica la sesión del usuario (lo autentica)?
+    options:
+      - label: Sí
+        result: cookie
+      - label: No
+        next: compartir
+  - id: compartir
+    question: ¿Debería conservarse al compartir el enlace o al pulsar atrás
+      (filtros, búsqueda, página)?
+    options:
+      - label: Sí
+        result: url
+      - label: No
+        next: volumen
+  - id: volumen
+    question: ¿Son muchos datos o hacen falta sin conexión?
+    options:
+      - label: Sí
+        result: idb
+      - label: No
+        next: duracion
+  - id: duracion
+    question: ¿Debe durar entre visitas o solo mientras está abierta esta pestaña?
+    options:
+      - label: Entre visitas
+        result: local
+      - label: Solo esta pestaña
+        result: session
+results:
+  - id: nada
+    title: En ningún sitio del cliente
+    why: Todo lo del navegador es legible por el usuario y por cualquier script
+      inyectado. Los secretos viven en el servidor.
+    see:
+      - almacenamiento-del-navegador
+  - id: cookie
+    title: Cookie HttpOnly, Secure y SameSite creada por el servidor
+    why: JavaScript no puede leerla, así que un XSS no la roba; el navegador la
+      envía sola.
+    see:
+      - almacenamiento-del-navegador
+      - http-y-fetch
+  - id: url
+    title: La URL (search params)
+    why: Se comparte con el enlace, sobrevive a recargas y funciona el botón atrás.
+    see:
+      - almacenamiento-del-navegador
+  - id: idb
+    title: IndexedDB
+    why: Asíncrono y con capacidad para mucho volumen; base de las apps que
+      funcionan sin conexión.
+    see:
+      - almacenamiento-del-navegador
+  - id: local
+    title: localStorage (con try/catch y valor por defecto)
+    why: Preferencias pequeñas que deben durar entre visitas. Valida al leer y
+      versiona la clave.
+    see:
+      - almacenamiento-del-navegador
+  - id: session
+    title: sessionStorage
+    why: Estado temporal de un flujo en esta pestaña; desaparece al cerrarla.
+    see:
+      - almacenamiento-del-navegador

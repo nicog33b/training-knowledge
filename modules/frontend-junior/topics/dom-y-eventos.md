@@ -1,33 +1,101 @@
 ---
 title: DOM y eventos
-summary: Seleccionar y modificar el DOM, escuchar eventos, propagación y
-  delegación, y no bloquear el hilo principal.
-order: 6
+summary: Seleccionar y modificar el DOM, crear elementos sin XSS, escuchar
+  eventos, propagación y delegación, y no bloquear el hilo principal.
+order: 11
 section: javascript
 status: done
-requires: []
+requires:
+  - javascript-esencial
 ---
 
 ## DOM y eventos
 
-El **DOM** (*Document Object Model*) es el árbol de objetos que el navegador construye a partir del HTML. JavaScript lo lee y modifica para que la página cambie.
+El **DOM** (*Document Object Model*) es el árbol de objetos que el navegador construye a partir del HTML. JavaScript lo lee y lo modifica para que la página cambie, y escucha **eventos** para reaccionar a lo que hace el usuario. Los frameworks lo hacen por ti, pero por debajo es esto.
 
-### Seleccionar y modificar
-- `document.querySelector('.card')` y `querySelectorAll` con selectores CSS.
-- Cambiar texto con **`textContent`** (seguro). Evita `innerHTML` con datos del usuario: abre la puerta a **XSS**.
-- Clases con `classList.add/remove/toggle`; atributos con `setAttribute`; datos propios con `dataset`.
-- Crear elementos con `document.createElement` y añadirlos con `append`. Muchos cambios seguidos: agrúpalos o usa un `DocumentFragment` para no forzar recálculos de diseño.
+### Seleccionar
+```js
+const lista = document.querySelector('#resultados');      // el primero que coincide
+const botones = document.querySelectorAll('.boton');       // NodeList estática
+botones.forEach((b) => b.classList.add('listo'));
+const tarjeta = boton.closest('.tarjeta');                 // ancestro más cercano
+```
+`querySelector` acepta cualquier selector CSS. Si no encuentra nada devuelve `null`: compruébalo antes de usarlo.
 
-### Eventos
-- `elemento.addEventListener('click', manejador)`. El manejador recibe el **objeto evento** (`event.target`, `event.key`…).
-- `event.preventDefault()` cancela la acción por defecto (enviar un formulario, seguir un enlace).
-- Formularios: escucha **`submit`** del `form`, no el clic del botón: así funciona también con Enter.
+### Modificar
+- Texto: **`textContent`**. Es seguro: lo que pongas se muestra como texto, nunca como HTML.
+- **`innerHTML` con datos del usuario es la puerta de XSS**: si el texto contiene `<img src=x onerror="robar()">`, se ejecuta.
+- Clases: `classList.add/remove/toggle/contains`. Cambia **clases**, no estilos sueltos: el CSS queda en el CSS.
+- Atributos: `setAttribute('aria-expanded', 'true')`, `removeAttribute`, `hidden = true`.
+- Datos propios: `<li data-id="42">` → `li.dataset.id`.
 
-### Propagación y delegación
-Un evento **sube** (burbujea) desde el elemento donde ocurrió hacia sus ancestros. Por eso puedes poner **un solo listener** en la lista y averiguar qué hijo se pulsó con `event.target.closest('li')`: **delegación de eventos**. Funciona con elementos añadidos después y usa menos memoria.
+### Crear elementos de forma segura
+```js
+function itemProducto(p) {
+  const li = document.createElement('li');
+  const nombre = document.createElement('strong');
+  nombre.textContent = p.nombre;                      // seguro aunque traiga "<script>"
+  li.append(nombre, ` — ${p.precio} €`);
+  li.dataset.id = p.id;
+  return li;
+}
+lista.replaceChildren(...productos.map(itemProducto)); // un solo cambio en el DOM
+```
+- Agrupa los cambios: construye los nodos y añádelos **de una vez** (`append` con varios, `replaceChildren` o un `DocumentFragment`). Cada inserción puede forzar recálculo de estilos y layout.
+- `<template>` en el HTML sirve como molde: `template.content.cloneNode(true)`.
 
-### No bloquear el hilo principal
-JavaScript del navegador corre en el **hilo principal**, el mismo que pinta y responde a la interacción. Un bucle pesado de 300 ms congela la página: el usuario hace clic y no pasa nada (mala **INP**). Divide el trabajo, cede el control (`await` entre trozos) o muévelo a un **Web Worker**.
+### Escuchar eventos
+```js
+boton.addEventListener('click', (event) => {
+  console.log(event.target, event.currentTarget);
+});
+input.addEventListener('input', (e) => buscar(e.target.value));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
+```
+- `event.target`: dónde ocurrió el evento. `event.currentTarget`: el elemento que tiene el listener.
+- `event.preventDefault()` cancela la acción por defecto (enviar, navegar). `event.stopPropagation()` corta la subida; úsalo con mucha moderación, rompe otros listeners.
+- Eventos útiles: `click`, `input` (cada cambio), `change` (al confirmar), `submit`, `keydown`, `focus`/`blur` (o `focusin`/`focusout`, que burbujean), `pointerdown`.
+- Opciones: `{ once: true }` (se quita solo), `{ passive: true }` en scroll y touch (el navegador no espera a ver si cancelas), `{ signal }` para quitar varios listeners con un `AbortController`.
+- Quitar: `removeEventListener` con **la misma función**, no una flecha nueva.
+
+### Propagación: captura y burbujeo
+Un evento viaja en tres fases: **captura** (de `window` hacia abajo), **objetivo** y **burbujeo** (hacia arriba). Por defecto los listeners escuchan en el burbujeo. Por eso un clic en un `<span>` dentro de un `<button>` también es un clic en el botón y en todos sus ancestros.
+
+### Delegación de eventos
+En vez de un listener por cada fila, **uno en el contenedor**:
+```js
+lista.addEventListener('click', (e) => {
+  const boton = e.target.closest('button[data-accion="borrar"]');
+  if (!boton || !lista.contains(boton)) return;
+  borrar(boton.closest('li').dataset.id);
+});
+```
+- Funciona con elementos **añadidos después**.
+- Menos listeners y menos memoria.
+- `closest` evita fallos cuando el clic cae en un icono dentro del botón.
+
+### El hilo principal: no lo bloquees
+JavaScript del navegador corre en el **hilo principal**, el mismo que calcula estilos, pinta y responde a la interacción. Un bucle de 300 ms congela la página: el usuario hace clic y no pasa nada (mala **INP**).
+- Parte el trabajo y **cede el control** entre trozos (`await new Promise(r => setTimeout(r))`, o `scheduler.yield()` donde exista).
+- Mueve cálculos pesados (parsear un CSV enorme, procesar imágenes) a un **Web Worker**.
+- No leas medidas (`offsetHeight`, `getBoundingClientRect`) justo después de escribir estilos dentro de un bucle: fuerza layout en cada vuelta (*layout thrashing*). Lee todo primero, escribe después.
+- Para animar desde JS, `requestAnimationFrame`.
+
+### Observadores
+En lugar de escuchar `scroll` o `resize` sin parar:
+- **`IntersectionObserver`**: avisa cuando un elemento entra en pantalla (cargar más, animar al aparecer).
+- `ResizeObserver`: cuando cambia el tamaño de un elemento.
+- `MutationObserver`: cuando cambia el DOM.
 
 ### Accesibilidad
-Si creas controles propios, deben funcionar con **teclado** (Enter, Espacio, flechas) y anunciar su estado. Casi siempre es mejor partir del elemento nativo (`button`, `details`, `dialog`).
+Si creas controles propios deben funcionar con **teclado** (Tab, Enter, Espacio, flechas, Escape) y anunciar su estado (`aria-expanded`, `aria-pressed`). Casi siempre es mejor partir del elemento nativo (`button`, `details`, `dialog`, `select`). Y escucha `click` en botones: el navegador lo dispara también con Enter y Espacio.
+
+### Errores comunes
+- `innerHTML` con datos externos.
+- Un listener por elemento en listas largas o dinámicas.
+- Escuchar `click` en el botón de un formulario en lugar de `submit` en el form.
+- `div` con `onclick` que no se puede usar con teclado.
+- Cálculos largos en un manejador de evento.
+
+### En resumen
+**Selecciona con `querySelector`, modifica con `textContent` y `classList`, crea nodos en vez de concatenar HTML, delega eventos en el contenedor y mantén libre el hilo principal.**

@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: "Dos tipos que deberían ser iguales **divergen** con el tiempo sin que nadie se entere. Deriva con tipos de utilidad (`Pick`, `Omit`, `Partial`), `typeof` o `z.infer` desde el esquema: una sola fuente de verdad."
     uses: []
+  - q: ¿Qué ventaja tiene el caso default con never en un switch sobre una unión discriminada?
+    kind: por-que
+    a: Si alguien añade un estado nuevo a la unión y olvida tratarlo, el valor que llega al `default` ya no es `never` y el compilador **marca un error** en ese `switch`. Convierte el olvido en un fallo de compilación en cada sitio afectado, en lugar de un bug en producción con una pantalla en blanco.
+    uses: []
+  - q: ¿Qué pasa si tipas la respuesta de la API con as Pedido[] y el backend cambia un campo?
+    kind: que-pasa-si
+    a: "Nada avisa: `as` es una aserción que **no comprueba nada en ejecución**. La app compila, el dato llega con otra forma y el error aparece lejos (un `undefined` en un componente). Validar con un esquema (`z.array(PedidoSchema).parse(...)`) falla en el borde con un mensaje claro y el tipo se deriva del esquema."
+    uses: []
 sims: []

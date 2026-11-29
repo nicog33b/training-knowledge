@@ -1,0 +1,26 @@
+questions:
+  - q: En el autocompletar, ¿por qué el servidor devuelve el q que recibió?
+    kind: por-que
+    a: "Para que el cliente pueda **descartar respuestas que ya no corresponden** al texto actual: aunque se cancele la petición anterior, una respuesta puede llegar tarde o desde la caché. Comparar el `q` de la respuesta con el valor actual del input evita pintar sugerencias de una búsqueda vieja (condición de carrera)."
+    uses: []
+  - q: ¿Por qué en el feed las publicaciones nuevas no se insertan arriba automáticamente?
+    kind: por-que
+    a: 'Insertar contenido encima de lo que la persona está leyendo **desplaza la página**: pierde su posición, puede pulsar algo que no quería y empeora el CLS. Se muestra un botón "Ver 5 publicaciones nuevas" que, al pulsarlo, las inserta y lleva el foco al principio, y se anuncia la novedad sin mover el foco.'
+    uses: []
+  - q: Compara CRDT y transformación operacional para el editor colaborativo.
+    kind: comparar
+    a: "Con **OT** un servidor central ordena y transforma las operaciones concurrentes: probado y compacto, pero el trabajo sin conexión es difícil. Con **CRDT** las ediciones se fusionan siempre y todas las réplicas convergen sin árbitro, ideal para offline y redes malas; a cambio, los metadatos crecen y hay que compactarlos. Con requisito offline, CRDT."
+    uses: []
+  - q: ¿Qué pasa si el feed usa paginación por offset mientras llegan publicaciones nuevas?
+    kind: que-pasa-si
+    a: "Cada publicación nueva **desplaza** las demás una posición: al pedir la página 2, el último elemento de la página 1 vuelve a aparecer (duplicado), o si se borran publicaciones, otras se saltan. Con **cursor** el servidor continúa justo después del último elemento visto, sin importar lo que se añadió delante."
+    uses: []
+  - q: ¿Cómo implementarías deshacer en el editor colaborativo?
+    kind: aplicar
+    a: "**Deshacer local por usuario**: cada persona deshace solo **sus** cambios, no los de los demás (deshacer global sería caótico con varias personas escribiendo). Las librerías de CRDT como Yjs ofrecen un gestor de deshacer que rastrea solo las transacciones de origen local y las revierte como nuevas operaciones que se sincronizan."
+    uses: []
+  - q: ¿Qué tienen en común los tres diseños resueltos que suele faltar en una respuesta floja?
+    kind: error-comun
+    a: "Los tres tratan **accesibilidad, seguridad, fallos y métricas** como parte del diseño, no como extra: patrón APG del componente, contenido de usuarios escapado, estados sin red y de error, y qué medirías en producción. Una respuesta floja se queda en componentes y librerías sin requisitos, compromisos ni cómo comprobar que funciona."
+    uses: []
+sims: []

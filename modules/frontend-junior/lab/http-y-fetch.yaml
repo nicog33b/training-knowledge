@@ -23,6 +23,14 @@ questions:
     kind: error-comun
     a: 'GET debe ser **seguro** (sin efectos): navegadores, cachés y prefetch pueden repetirlo o lanzarlo solos. Un enlace "borrar" con GET puede ejecutarse sin querer. Para crear, cambiar o borrar, usa POST, PUT/PATCH o DELETE.'
     uses: []
+  - q: ¿Por qué es peligroso reintentar automáticamente un POST que falló por timeout?
+    kind: por-que
+    a: "Un `POST` no es **idempotente**: el timeout no te dice si el servidor lo procesó. Si sí lo hizo, reintentarlo puede crear **dos pedidos o dos cobros**. Solo reintenta si la API admite una clave de idempotencia (el servidor reconoce la repetición) o si el error demuestra que no llegó a procesarse; `GET`, `PUT` y `DELETE` sí se pueden repetir."
+    uses: []
+  - q: ¿Qué debe hacer la interfaz ante un 401, un 403, un 422 y un 503?
+    kind: aplicar
+    a: '**401**: la sesión no es válida → llevar al login conservando adónde iba. **403**: autenticado pero sin permiso → explicar que no tiene acceso. **422**: datos con errores de validación → mostrarlos junto a cada campo. **503**: servidor no disponible → mensaje de "inténtalo más tarde" con botón de **reintentar**, quizá con espera creciente.'
+    uses: []
 sims:
   - id: que-codigo-es
     title: ¿Qué código de estado devolverías?

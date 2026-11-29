@@ -1,20 +1,36 @@
 sections:
   - id: web-base
-    title: 1 · HTML y CSS que aguantan
+    title: 1 · La web y HTML
     topics:
+      - {id: como-funciona-la-web, title: "Cómo funciona la web y cómo pinta el navegador", summary: "De la URL a los píxeles: DNS, HTTP, el navegador construye DOM y CSSOM, layout, paint y composición; qué bloquea el renderizado y por qué importa."}
       - {id: html-semantico, title: "HTML semántico", summary: "Elegir el elemento por su significado (header, nav, main, button, label…): accesibilidad, SEO y comportamiento gratis del navegador."}
-      - {id: cascada-y-especificidad, title: "La cascada, la especificidad y el box model", summary: "Por qué un estilo gana a otro (origen, especificidad, orden), herencia, box-sizing y cómo evitar guerras de !important."}
-      - {id: flexbox-y-grid, title: "Maquetación con Flexbox y Grid", summary: "Flexbox para una dimensión, Grid para dos; alinear, repartir espacio y plantillas sin hacks."}
-      - {id: responsive, title: "Diseño responsive", summary: "Mobile first, viewport, unidades relativas, media queries y container queries, imágenes adaptables."}
+      - {id: formularios-html, title: "Formularios HTML", summary: "Inputs con el tipo correcto, label, fieldset, validación nativa, autocomplete, mensajes de error accesibles y enviar con FormData."}
+      - {id: imagenes-y-multimedia, title: "Imágenes, fuentes y multimedia", summary: "Formatos (AVIF, WebP, SVG), srcset y sizes, width/height contra saltos de diseño, lazy loading, fuentes web con font-display y vídeo accesible."}
+  - id: css
+    title: 2 · CSS que aguanta
+    topics:
+      - {id: cascada-y-especificidad, title: "La cascada, la especificidad y el box model", summary: "Por qué un estilo gana a otro (origen, capas, especificidad, orden), herencia, box-sizing, márgenes que colapsan y cómo evitar guerras de !important."}
+      - {id: flexbox-y-grid, title: "Maquetación con Flexbox y Grid", summary: "Flexbox para una dimensión, Grid para dos; alinear, repartir espacio, flex-basis, fr, minmax, auto-fit y áreas sin hacks."}
+      - {id: responsive, title: "Diseño responsive", summary: "Mobile first, viewport, unidades relativas, clamp, media queries y container queries, y diseño intrínseco que se adapta sin breakpoints."}
+      - {id: css-moderno, title: "CSS moderno: variables, selectores y animación", summary: "Custom properties, nesting, :has() e :is(), propiedades lógicas, modo oscuro, transiciones y animaciones que respetan prefers-reduced-motion."}
   - id: javascript
-    title: 2 · JavaScript del navegador
+    title: 3 · JavaScript del navegador
     topics:
-      - {id: javascript-esencial, title: "JavaScript esencial: valores, ámbito y closures", summary: "Tipos y comparación, let/const, ámbito de bloque, funciones como valores, closures y referencias frente a copias."}
-      - {id: dom-y-eventos, title: "DOM y eventos", summary: "Seleccionar y modificar el DOM, escuchar eventos, propagación y delegación, y no bloquear el hilo principal."}
-      - {id: asincronia-y-event-loop, title: "Asincronía: event loop, promesas y async/await", summary: "Cómo JavaScript hace varias cosas con un solo hilo: pila, cola de tareas y microtareas; promesas, async/await y manejo de errores."}
-      - {id: http-y-fetch, title: "HTTP y fetch", summary: "Métodos, códigos de estado, cabeceras y JSON; consumir una API con fetch, manejar errores, estados de carga y CORS a nivel básico."}
+      - {id: javascript-esencial, title: "JavaScript esencial: valores, ámbito y closures", summary: "Tipos y comparación, coerción, let/const, ámbito de bloque, hoisting, funciones como valores, closures y referencias frente a copias."}
+      - {id: objetos-arrays-y-funciones, title: "Objetos, arrays y funciones", summary: "map, filter, reduce y compañía, desestructuración, spread, inmutabilidad, this, clases y optional chaining: el JavaScript del día a día."}
+      - {id: dom-y-eventos, title: "DOM y eventos", summary: "Seleccionar y modificar el DOM, crear elementos sin XSS, escuchar eventos, propagación y delegación, y no bloquear el hilo principal."}
+      - {id: asincronia-y-event-loop, title: "Asincronía: event loop, promesas y async/await", summary: "Cómo JavaScript hace varias cosas con un solo hilo: pila, cola de tareas y microtareas; promesas, async/await, paralelismo y manejo de errores."}
+      - {id: http-y-fetch, title: "HTTP y fetch", summary: "Métodos, códigos de estado, cabeceras y JSON; consumir una API con fetch, manejar errores, estados de carga, cancelar peticiones y CORS a nivel básico."}
+      - {id: almacenamiento-del-navegador, title: "Almacenamiento en el navegador", summary: "Cookies, localStorage, sessionStorage, IndexedDB y la URL como estado: qué va en cada sitio, límites y qué no guardar nunca."}
   - id: oficio
-    title: 3 · El oficio en equipo
+    title: 4 · Herramientas y oficio
     topics:
-      - {id: git-y-colaboracion, title: "Git y colaboración", summary: "Commits pequeños con buenos mensajes, ramas, pull requests, resolver conflictos y revisar código de otros."}
-      - {id: accesibilidad-basica, title: "Accesibilidad básica (WCAG 2.2)", summary: "Teclado, foco visible, textos alternativos, contraste, formularios con label y probar con lector de pantalla: lo mínimo que todo junior debe cumplir."}
+      - {id: entorno-y-npm, title: "Entorno de trabajo: terminal, Node, npm y Vite", summary: "La terminal mínima, Node y npm, package.json, dependencias y lockfile, versionado semántico, scripts y un proyecto con Vite."}
+      - {id: depuracion-con-devtools, title: "Depurar con DevTools", summary: "Elements, Console, Network, Sources con breakpoints y la pestaña de rendimiento: un método para encontrar el fallo en vez de adivinar."}
+      - {id: git-y-colaboracion, title: "Git y colaboración", summary: "Commits pequeños con buenos mensajes, ramas, pull requests, rebase frente a merge, resolver conflictos y revisar código de otros."}
+      - {id: accesibilidad-basica, title: "Accesibilidad básica (WCAG 2.2)", summary: "Teclado, foco visible, textos alternativos, contraste, formularios con label, tamaño de objetivos y probar con lector de pantalla: lo mínimo que todo junior debe cumplir."}
+  - id: primer-framework
+    title: 5 · Tu primer framework y un proyecto completo
+    topics:
+      - {id: react-primeros-pasos, title: "React: primeros pasos", summary: "Componentes, JSX, props, useState, eventos, listas con key y formularios controlados: lo justo para construir una pantalla con React."}
+      - {id: proyecto-integrador-junior, title: "Proyecto guiado: buscador de películas", summary: "Ejemplo resuelto de punta a punta: maquetar accesible, buscar con debounce y fetch cancelable, estados de carga y error, y revisarlo antes del PR."}

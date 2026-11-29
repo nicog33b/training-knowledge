@@ -23,6 +23,14 @@ questions:
     kind: error-comun
     a: Cada página tiene necesidades distintas (SEO, frescura, interactividad, personalización). Los frameworks modernos permiten **mezclar** por ruta. Decide por página y valida con LCP e INP de **campo**, no con lo que esté de moda.
     uses: []
+  - q: ¿Por qué pasar de CSR a SSR puede mejorar el LCP y empeorar el INP?
+    kind: por-que
+    a: "Con SSR el contenido llega en el HTML y se pinta antes: mejor **LCP**. Pero la página aún debe **hidratarse**: descargar y ejecutar el JS de todos los componentes. Si el usuario hace clic mientras tanto, la interacción espera a que termine esa tarea larga y el **INP** empeora. Islas, Server Components o hidratación selectiva reducen ese coste."
+    uses: []
+  - q: ¿Qué pasa si con streaming SSR descubres que el producto no existe después de enviar el primer trozo?
+    kind: que-pasa-si
+    a: 'Las **cabeceras y el código de estado ya se enviaron** (normalmente 200), así que no puedes responder un 404 real: solo pintar una página de "no encontrado" dentro del contenido. Para los buscadores y la caché es un 200. Comprueba la existencia del recurso **antes** de empezar a transmitir, y deja en Suspense solo lo que puede llegar tarde.'
+    uses: []
 sims:
   - id: estrategia-por-pagina
     title: ¿Qué estrategia de renderizado?

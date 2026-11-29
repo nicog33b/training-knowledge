@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: El CDN acelera la **entrega** de archivos, pero no reduce el costo de **ejecutar** JavaScript en el dispositivo, que suele ser el cuello de botella en móviles (INP). Menos JS y menos trabajo en el hilo principal siguen siendo necesarios.
     uses: []
+  - q: ¿Por qué los scripts de terceros suelen ser la palanca de rendimiento más grande y la más descuidada?
+    kind: por-que
+    a: "Analítica, chats, A/B testing y etiquetas de marketing ejecutan mucho JavaScript en el **hilo principal**, a menudo al cargar, y **nadie del equipo técnico los posee**: se añaden desde otras áreas sin pasar por presupuesto. Inventariarlos con dueño y coste, diferirlos, usar facades o moverlos a un worker suele mejorar el INP más que optimizar código propio."
+    uses: []
+  - q: El INP de /checkout subió un 40 % y nadie sabe por qué. ¿Cómo lo investigas?
+    kind: aplicar
+    a: "En el **RUM**, segmenta por **versión desplegada** para ver desde cuándo, por dispositivo y por interacción (atribución de INP y Long Animation Frames: qué elemento y qué script). Luego reproduce en laboratorio con CPU ralentizada a ese perfil, graba en Performance y mira las tareas largas. Compara con el diff de esa release: dependencias, terceros, renders nuevos."
+    uses: []
 sims: []

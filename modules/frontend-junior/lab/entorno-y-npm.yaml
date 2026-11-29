@@ -1,0 +1,71 @@
+questions:
+  - q: ¿Por qué se sube el lockfile al repositorio pero no node_modules?
+    kind: por-que
+    a: El **lockfile** es pequeño y fija la **versión exacta** de cada dependencia, así todo el equipo y la CI instalan lo mismo. `node_modules` es enorme, depende del sistema operativo y se puede **regenerar** a partir del lockfile con `npm ci`. Subirlo llenaría el repo de ruido y conflictos sin aportar nada.
+    uses: []
+  - q: Compara dependencies y devDependencies.
+    kind: comparar
+    a: "`dependencies` son lo que la aplicación necesita **para funcionar** (React, una librería de fechas). `devDependencies` son herramientas que solo se usan **al desarrollar o construir** (Vite, ESLint, Vitest, TypeScript). En una app que se compila, la diferencia afecta sobre todo a qué se instala en producción y a la claridad del proyecto."
+    uses: []
+  - q: Tu package.json dice react ^18.2.0. ¿Se instalará React 19 al hacer npm install?
+    kind: aplicar
+    a: "No. El acento circunflejo **`^`** acepta versiones **menores y parches** dentro de la misma versión mayor: cualquier `18.x.x` igual o superior a 18.2.0, pero nunca 19.0.0. Un salto de versión **mayor** puede romper compatibilidad, así que hay que hacerlo a propósito, leyendo la guía de migración."
+    uses: []
+  - q: ¿Qué pasa si borras el lockfile para arreglar un error de instalación?
+    kind: que-pasa-si
+    a: "El gestor resuelve de nuevo **todas** las versiones dentro de los rangos permitidos: decenas o cientos de dependencias pueden cambiar de versión a la vez. El error original puede desaparecer, pero aparecen otros difíciles de rastrear y tu entorno deja de coincidir con el del equipo. Mejor entender el error y actualizar solo el paquete afectado."
+    uses: []
+  - q: ¿Qué miras antes de añadir una dependencia nueva?
+    kind: aplicar
+    a: Si la **plataforma** ya lo resuelve en pocas líneas (`Intl`, `fetch`, `structuredClone`); si el paquete está **mantenido** (últimas versiones, issues atendidos); cuánto **pesa** en el bundle; su licencia; que el nombre sea el correcto y no una imitación; y `npm audit` para vulnerabilidades conocidas. Cada dependencia es código ajeno que corre en tu app.
+    uses: []
+  - q: "Error común: mezclar npm install y pnpm install en el mismo proyecto."
+    kind: error-comun
+    a: "Cada gestor tiene su propio **lockfile** (`package-lock.json`, `pnpm-lock.yaml`): mezclarlos crea dos fuentes de verdad que se desincronizan y cada persona acaba con versiones distintas. Usa el gestor que indique el proyecto (por el lockfile o el campo `packageManager`) y borra el lockfile ajeno si se coló."
+    uses: []
+sims:
+  - id: rango-semver
+    title: ¿Acepta este rango la versión nueva?
+    type: predecir-observar
+    context: Tu package.json fija una dependencia en la versión 1.4.2 con un rango. Sale una versión nueva. Elige el tipo de rango (0 = ^1.4.2, 1 = ~1.4.2, 2 = 1.4.2 exacto) y el tipo de salto (0 = parche 1.4.3, 1 = menor 1.5.0, 2 = mayor 2.0.0).
+    params:
+      - id: rango
+        label: Rango (0 = ^, 1 = ~, 2 = exacto)
+        min: 0
+        max: 2
+        step: 1
+        default: 0
+      - id: salto
+        label: Salto de versión (0 = parche, 1 = menor, 2 = mayor)
+        min: 0
+        max: 2
+        step: 1
+        default: 1
+    predict:
+      question: ¿Se instalará la versión nueva al actualizar dentro del rango?
+      options:
+        - id: si
+          label: Sí, entra en el rango
+        - id: no
+          label: No, queda fuera del rango
+    outcomes:
+      - when: rango == 2
+        answer: no
+        show: "Una versión exacta no acepta ninguna otra: solo 1.4.2."
+      - when: salto == 2
+        answer: no
+        show: "Ni ^ ni ~ aceptan una versión mayor: 2.0.0 puede romper compatibilidad."
+      - when: rango == 1 && salto == 1
+        answer: no
+        show: ~1.4.2 solo acepta parches 1.4.x; 1.5.0 queda fuera.
+      - when: "1"
+        answer: si
+        show: ^ acepta menores y parches de la misma mayor; ~ acepta parches.
+    explain:
+      prompt: Explica qué acepta cada rango y por qué el lockfile importa igualmente.
+      rubric:
+        - La versión es MAYOR.MENOR.PARCHE
+        - ^ acepta menores y parches dentro de la misma mayor
+        - ~ acepta solo parches
+        - Una versión mayor puede romper compatibilidad
+        - El lockfile fija la versión exacta instalada aunque el rango permita otras

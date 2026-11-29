@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: "Acabas guardando **datos personales** (direcciones, tarjetas, contraseñas) en herramientas de terceros: un problema legal y de seguridad. Registra el evento y el error, enmascara los valores y cumple el consentimiento."
     uses: []
+  - q: Tras un despliegue aparecen muchos ChunkLoadError. ¿Qué está pasando y cómo lo mitigas?
+    kind: aplicar
+    a: Usuarios con la **pestaña abierta** tienen el JS de la versión anterior y piden chunks que **ya no existen** en el servidor (version skew). Mitígalo conservando los archivos de versiones anteriores un tiempo, recargando la página una vez al detectar el error de carga y avisando de que hay una versión nueva en un momento seguro.
+    uses: []
+  - q: ¿Por qué alertar por tasa de errores y no por cada error?
+    kind: por-que
+    a: "En miles de dispositivos siempre hay errores sueltos (extensiones, redes, navegadores raros): alertar por cada uno genera **ruido** y el equipo deja de mirar. Alertar por **tasa** (errores por sesión, usuarios afectados) o por **error nuevo** tras un despliegue señala lo que de verdad cambió y afecta a gente."
+    uses: []
 sims: []

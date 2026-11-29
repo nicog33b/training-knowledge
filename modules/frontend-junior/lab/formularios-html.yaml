@@ -1,0 +1,26 @@
+questions:
+  - q: ¿Por qué el placeholder no sustituye al label?
+    kind: por-que
+    a: El placeholder **desaparece al escribir**, así que la persona olvida qué pedía el campo al revisarlo; suele tener **poco contraste**; y no siempre se expone como nombre accesible. El `label` es visible siempre, da el **nombre accesible** que anuncia el lector de pantalla y amplía la zona clicable. El placeholder sirve, como mucho, para un ejemplo de formato.
+    uses: []
+  - q: ¿Qué pasa si escuchas click en el botón de enviar en lugar de submit en el form?
+    kind: que-pasa-si
+    a: "Quien envía pulsando **Enter** dentro de un campo dispara `submit` sin pasar por tu manejador de `click`: el formulario se envía de forma nativa (recarga la página) o tu validación no corre. Escuchar `submit` en el `form` cubre todas las formas de enviar, y ahí haces `preventDefault()` y lees los datos con `FormData`."
+    uses: []
+  - q: Compara :invalid y :user-invalid para pintar errores.
+    kind: comparar
+    a: "`:invalid` coincide desde que carga la página con cualquier campo que no cumple sus reglas: un formulario vacío aparece **todo en rojo** antes de que la persona escriba. `:user-invalid` solo se activa **después de que el usuario interactuó** con el campo (o intentó enviar). Para mostrar errores, `:user-invalid` da una experiencia mucho más amable."
+    uses: []
+  - q: Escribe el HTML de un campo de correo con ayuda y error accesibles.
+    kind: aplicar
+    a: '`<label for="email">Correo</label>` + `<input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-ayuda email-error" aria-invalid="true">` + `<p id="email-ayuda">Te enviaremos el recibo.</p>` + `<p id="email-error">Falta la @ en el correo.</p>`. Label visible, tipo y autocompletado correctos, y ayuda y error conectados con **aria-describedby** para que el lector los anuncie.'
+    uses: []
+  - q: ¿Basta con la validación del navegador (required, pattern) para proteger el registro?
+    kind: error-comun
+    a: No. La validación del cliente mejora la **experiencia**, pero cualquiera puede saltársela editando el HTML en DevTools o enviando la petición con `curl`. El **servidor** debe volver a validar todo y devolver errores por campo, que el frontend muestra junto a cada input. Cliente para la UX, servidor para la seguridad.
+    uses: []
+  - q: ¿Para qué sirven fieldset y legend en un grupo de radios?
+    kind: por-que
+    a: 'Agrupan opciones relacionadas y les dan una **pregunta común**: el lector de pantalla anuncia "Método de envío, Express, botón de opción 2 de 2" en lugar de solo "Express". Sin `legend`, quien no ve la pantalla oye opciones sueltas sin saber a qué pregunta responden. También ayudan a todos visualmente.'
+    uses: []
+sims: []

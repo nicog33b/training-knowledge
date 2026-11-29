@@ -1,10 +1,10 @@
 id: frontend
 title: "Ruta Frontend: de junior a senior"
-summary: "Tres cursos encadenados. Cada nivel asume el anterior y hereda su glosario; avanza cuando puedas resolver las tareas del nivel sin ayuda."
+summary: "Tres cursos encadenados (53 subtemas). Cada nivel asume el anterior y hereda su glosario; avanza cuando puedas resolver las tareas del nivel sin ayuda."
 steps:
   - module: frontend-junior
-    goal: "Maquetar accesible y responsive, programar la interacción con JavaScript y consumir una API sin bloquear la página."
+    goal: "Maquetar accesible y responsive, programar la interacción con JavaScript, consumir una API sin bloquear la página, depurar con DevTools, trabajar con Git y npm, y montar una primera pantalla en React."
   - module: frontend-semi-senior
-    goal: "Construir features completas en React + TypeScript con tests, datos del servidor bien gestionados y buenas Core Web Vitals."
+    goal: "Construir features completas en React + TypeScript con datos del servidor, formularios, rutas y tests bien resueltos; estilos y CI que escalan; buenas Core Web Vitals, seguridad, accesibilidad e i18n."
   - module: frontend-senior
-    goal: "Decidir arquitectura y estrategia de renderizado, medir en producción, documentar decisiones y hacer crecer al equipo."
+    goal: "Decidir renderizado y arquitectura, operar en producción (rendimiento, observabilidad, calidad, entrega continua y seguridad), migrar sin parar la entrega, documentar decisiones, liderar al equipo y resolver un system design."

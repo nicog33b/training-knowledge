@@ -5,6 +5,7 @@ builder: checklist
 topics:
   - observabilidad-frontend
   - rendimiento-a-escala
+  - entrega-continua
 groups:
   - title: Detectar
     items:

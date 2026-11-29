@@ -23,4 +23,47 @@ questions:
     kind: error-comun
     a: Producen renders extra, estados intermedios incoherentes y bugs difíciles de seguir. Casi siempre se puede **calcular** en el render o hacer todo en el **manejador** del evento que inició el cambio.
     uses: []
-sims: []
+  - q: ¿Por qué en desarrollo tu efecto se ejecuta dos veces al montar?
+    kind: por-que
+    a: "`StrictMode` **monta, desmonta y vuelve a montar** cada componente en desarrollo para revelar efectos sin limpieza correcta: si al hacerlo aparecen dos conexiones o dos suscripciones, tu limpieza falla. No es un bug de React ni ocurre en producción. La solución es una limpieza que deshaga lo que hizo el efecto, no desactivar StrictMode."
+    uses: []
+  - q: Un efecto que copia nombre y apellido a un estado completo. ¿Qué cambiarías?
+    kind: error-comun
+    a: "Quitaría el efecto y el estado: `const completo = nombre + ' ' + apellido` se **calcula en el render**. El efecto provoca un render extra con un valor desactualizado y crea dos fuentes de verdad. Regla: si se puede derivar de props o estado, no es estado ni necesita efecto."
+    uses: []
+sims:
+  - id: necesita-efecto
+    title: ¿Necesita un efecto?
+    type: clasificar
+    prompt: ¿Dónde va cada lógica?
+    categories:
+      - id: efecto
+        label: useEffect (sincronizar con algo externo)
+      - id: render
+        label: Calcular en el render
+      - id: evento
+        label: En el manejador del evento
+      - id: key
+        label: Cambiar la key del componente
+    items:
+      - text: Conectarse al chat de la sala actual
+        category: efecto
+        why: Sincroniza con un sistema externo mientras dure la sala.
+      - text: Filtrar la lista según el texto del buscador
+        category: render
+        why: Es un dato derivado de props y estado.
+      - text: Enviar el pedido al pulsar Comprar
+        category: evento
+        why: Ocurre porque el usuario hizo algo, no porque se mostró el componente.
+      - text: Vaciar el formulario de edición al cambiar de usuario
+        category: key
+        why: Una key distinta por usuario resetea todo el estado del componente.
+      - text: Suscribirse al evento resize de la ventana
+        category: efecto
+        why: Suscripción externa que necesita limpieza.
+      - text: Registrar en analítica que se completó la compra
+        category: evento
+        why: Va con la acción que la provoca, no con un estado que la vigila.
+      - text: Mostrar el número de tareas pendientes
+        category: render
+        why: Un conteo derivado de las tareas.

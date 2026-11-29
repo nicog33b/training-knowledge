@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: "El framework es lo menos importante. Lo evaluado es el **razonamiento**: requisitos, modelo de datos, API, estado, rendimiento, accesibilidad, fallos y compromisos explicados. Empieza por ahí y menciona tecnologías solo como ejemplos."
     uses: []
+  - q: ¿Por qué normalizar por id los datos de un feed en el cliente?
+    kind: por-que
+    a: El mismo autor aparece en muchas publicaciones y la misma publicación en varias vistas. Si los datos están **anidados**, cambiar la foto del autor obliga a buscarla en cada copia y es fácil dejar alguna desactualizada. **Normalizados** (`usuarios[id]`, `posts[id]` con `autorId`), se actualiza un registro y se refleja en todas partes.
+    uses: []
+  - q: En una entrevista te piden diseñar un chat. ¿Qué preguntas haces antes de dibujar nada?
+    kind: aplicar
+    a: ¿Uno a uno o grupos, de qué tamaño? ¿Móvil, escritorio o ambos? ¿Historial y búsqueda? ¿Adjuntos? ¿Indicadores de escrito o leído? ¿Funciona sin conexión? ¿Cuántos usuarios simultáneos? ¿Requisitos de accesibilidad, idiomas, cifrado? Las respuestas deciden el canal (WebSocket), el modelo de datos, la paginación y lo que dejas fuera de alcance.
+    uses: []
 sims: []

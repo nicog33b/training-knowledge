@@ -23,6 +23,14 @@ questions:
     kind: error-comun
     a: Puedes sacar 100 en un portátil potente y tener usuarios reales con INP malo en móviles. La puntuación es un diagnóstico de laboratorio; lo que cuenta son los datos de **campo** en el percentil 75.
     uses: []
+  - q: El LCP es de 4 s. ¿Cómo decides qué arreglar primero?
+    kind: aplicar
+    a: '**Descomponlo** en sus cuatro tramos: TTFB, retraso hasta que empieza a cargar el recurso LCP, duración de la carga y retraso de renderizado. Si domina el TTFB, mira servidor y caché; si la imagen se descubre tarde, ponla en el HTML con `fetchpriority="high"`; si pesa, formato y tamaño; si llega y no se pinta, CSS o JS que bloquean.'
+    uses: []
+  - q: ¿Por qué Lighthouse no puede darte tu INP real?
+    kind: por-que
+    a: "INP mide la latencia de las **interacciones reales** de los usuarios durante toda la visita, y Lighthouse hace una carga simulada **sin interactuar**. Como aproximación da el TBT (tiempo total bloqueado). Para el INP real necesitas datos de **campo**: CrUX o la librería `web-vitals` en tu RUM, con atribución para saber qué interacción fue lenta."
+    uses: []
 sims:
   - id: que-metrica-empeora
     title: ¿Qué métrica empeora?

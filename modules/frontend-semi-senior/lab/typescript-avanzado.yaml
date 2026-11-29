@@ -1,0 +1,56 @@
+questions:
+  - q: ¿Por qué satisfies es mejor que una anotación de tipo para un objeto de configuración?
+    kind: comparar
+    a: "Con `const tema: Tema = {...}` el compilador comprueba el objeto pero el tipo de la variable pasa a ser `Tema`, y se pierden los literales concretos. Con **`satisfies Tema`** se comprueba igual (no faltan claves, formatos correctos) pero se **conserva el tipo inferido**, más preciso: `tema.primario` es `'#2952cc'` y `keyof typeof tema` sigue funcionando."
+    uses: []
+  - q: Dos funciones reciben un string id y alguien pasa un id de usuario donde iba uno de pedido. ¿Cómo lo evitas con tipos?
+    kind: aplicar
+    a: "Con **tipos marcados**: `type PedidoId = string & { readonly __marca: 'PedidoId' }` y lo mismo para `UsuarioId`. Solo la función que valida la entrada crea el tipo marcado (`as PedidoId`), y `cancelar(id: PedidoId)` rechaza un `UsuarioId` al compilar. En ejecución siguen siendo strings; zod lo ofrece con `.brand()`."
+    uses: []
+  - q: Explica qué hace keyof typeof RUTAS con RUTAS declarado as const.
+    kind: por-que
+    a: "`typeof RUTAS` toma el tipo del **valor** existente; con **`as const`** sus valores son literales y readonly. `keyof` da la unión de sus claves (`'inicio' | 'perfil' | 'pedidos'`). Así el objeto es la única fuente de verdad: añadir una ruta actualiza el tipo y escribir mal un nombre es un error de compilación."
+    uses: []
+  - q: ¿Qué hace Record<EstadoPedido, string> que no hace un objeto normal?
+    kind: por-que
+    a: Obliga a tener **una entrada por cada valor** de la unión `EstadoPedido`, ni más ni menos. Si alguien añade `'devuelto'` a la unión, el compilador marca el objeto de etiquetas porque falta esa clave. Es una forma de hacer **exhaustivo** el dominio además de los `switch` con `never`.
+    uses: []
+  - q: ¿Cuándo un tipo avanzado se convierte en deuda técnica?
+    kind: error-comun
+    a: "Cuando **nadie del equipo lo entiende**: tipos condicionales anidados en código de negocio, errores del compilador de veinte líneas imposibles de leer o compilaciones que se vuelven lentas. La magia de tipos se reserva para utilidades compartidas, con tests de tipos; en la aplicación, tipos simples y explícitos que cualquiera pueda cambiar."
+    uses: []
+  - q: Escribe un tipo mapeado que dé un mensaje de error opcional por cada campo de un formulario.
+    kind: aplicar
+    a: "`type Errores<T> = { [K in keyof T]?: string };`. Recorre las **claves** de `T` y para cada una define una propiedad opcional de tipo string. `Errores<Registro>` tendrá `email?`, `password?`… y si el formulario gana un campo, el tipo de errores lo incluye solo. `Partial` y `Record` son tipos mapeados de la librería estándar."
+    uses: []
+sims:
+  - id: any-unknown-o-concreto
+    title: ¿any, unknown o un tipo concreto?
+    type: clasificar
+    prompt: ¿Cómo tiparías cada valor?
+    categories:
+      - id: unknown
+        label: unknown y comprobar antes de usar
+      - id: concreto
+        label: Un tipo concreto (o derivado de un esquema)
+      - id: any
+        label: any (casi nunca justificado)
+    items:
+      - text: El resultado de JSON.parse de un mensaje de postMessage
+        category: unknown
+        why: Su origen es incierto; obliga a validar antes de usarlo.
+      - text: El error que llega a un bloque catch
+        category: unknown
+        why: Cualquier cosa puede lanzarse; comprueba instanceof Error.
+      - text: Las props de un componente Boton
+        category: concreto
+        why: Es un contrato que tú defines; deriva de ComponentProps<'button'>.
+      - text: La respuesta de la API ya validada con zod
+        category: concreto
+        why: z.infer da el tipo exacto del esquema validado.
+      - text: Un parche temporal en una migración de JS a TS, con comentario y tarea
+        category: any
+        why: Aceptable solo de forma explícita, acotada y con fecha para quitarlo.
+      - text: El valor de un input en un manejador onChange
+        category: concreto
+        why: React.ChangeEvent<HTMLInputElement> lo tipa exactamente.

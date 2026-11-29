@@ -1,0 +1,62 @@
+questions:
+  - q: ¿Por qué la cobertura del 80 % como requisito para integrar suele salir mal?
+    kind: por-que
+    a: "Mide qué líneas **se ejecutan**, no si las aserciones comprueban algo: el objetivo produce tests que recorren código sin verificar comportamiento, solo para subir el número. Úsala para **encontrar huecos** en código crítico; para saber si los tests detectan fallos en la lógica, los tests de mutación son mejor señal."
+    uses: []
+  - q: Frontend y backend tienen tests en verde, pero la integración se rompe al desplegar. ¿Qué añadirías?
+    kind: aplicar
+    a: "**Tests de contrato**: tipos generados del esquema (OpenAPI o GraphQL) en ambos lados para que el build falle si divergen, o contratos dirigidos por el consumidor (Pact) que la CI del backend verifica antes de desplegar. Y que los **mocks de MSW** se generen desde el esquema o se validen contra él, para que no se queden obsoletos."
+    uses: []
+  - q: Compara un test e2e y un test de integración con MSW para el formulario de registro.
+    kind: comparar
+    a: "El **e2e** recorre el registro en un navegador real contra el backend: detecta fallos de integración y despliegue, pero es lento y más frágil. El de **integración** monta la pantalla con la red simulada: rápido, estable y permite probar cada error del servidor. Lo razonable: muchos casos en integración y un e2e del camino feliz."
+    uses: []
+  - q: ¿Qué pasa si toleráis tests inestables porque 'con reintentar pasa'?
+    kind: que-pasa-si
+    a: "Con cientos de tests, unos pocos inestables hacen que **casi todas** las ejecuciones fallen alguna vez: el equipo aprende a pulsar reintentar sin mirar y un fallo real pasa desapercibido. La CI pierde su valor. Hace falta una política: detectar, poner en cuarentena con dueño y plazo, y arreglar la causa."
+    uses: []
+  - q: ¿Cómo haces que una CI de 45 minutos baje a menos de 10?
+    kind: aplicar
+    a: Ejecutar **solo lo afectado** por el cambio (grafo del monorepo), **caché** local y remota de resultados de tareas, **paralelizar** y repartir los e2e entre máquinas, separar las suites largas (nocturnas o previas a release) del carril obligatorio, y revisar los tests más lentos. Mide el tiempo por paso antes de optimizar.
+    uses: []
+  - q: ¿Qué hace falta para que la regresión visual no sea puro ruido?
+    kind: error-comun
+    a: "Un entorno **determinista**: fuentes cargadas, animaciones desactivadas, datos y fecha fijos, mismo navegador y sistema (en contenedor). Capturas de componentes por estado y tema más pocas páginas clave, un umbral de diferencia y **revisión humana** de los cambios. Sin eso, las diferencias falsas hacen que todos acepten sin mirar."
+    uses: []
+sims:
+  - id: que-capa-de-test
+    title: ¿En qué capa lo proteges?
+    type: clasificar
+    prompt: Elige la capa más barata que detectaría cada fallo.
+    categories:
+      - id: estatico
+        label: Tipos o lint
+      - id: unitario
+        label: Test unitario
+      - id: integracion
+        label: Integración con red simulada
+      - id: contrato
+        label: Test de contrato
+      - id: visual
+        label: Regresión visual
+      - id: e2e
+        label: E2E o monitorización sintética
+    items:
+      - text: Pasar un string donde una función espera un número
+        category: estatico
+        why: El compilador lo detecta sin ejecutar nada.
+      - text: El cálculo de impuestos con redondeos por país
+        category: unitario
+        why: Lógica pura con muchos casos límite.
+      - text: El formulario muestra el error 422 del servidor junto al campo
+        category: integracion
+        why: Comportamiento de la pantalla con una respuesta simulada.
+      - text: El backend renombró total por importe en la respuesta
+        category: contrato
+        why: Detecta que cliente y API dejaron de coincidir.
+      - text: El botón primario perdió el borde de foco en el tema oscuro
+        category: visual
+        why: Es un cambio de aspecto que otros tests no ven.
+      - text: El pago completo no funciona en producción desde hace 10 minutos
+        category: e2e
+        why: Un flujo crítico real comprobado periódicamente contra producción.

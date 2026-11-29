@@ -6,6 +6,7 @@ builder: decision
 topics:
   - estrategias-de-renderizado
   - system-design-frontend
+  - server-components-y-frameworks
 start: publica
 nodes:
   - id: publica

@@ -23,6 +23,14 @@ questions:
     kind: error-comun
     a: "ARIA mal usado **miente** al lector de pantalla: anuncia un botón que no responde al teclado o pisa un texto visible con otro nombre. La regla: elemento nativo primero, ARIA solo cuando HTML no alcance y probando con un lector."
     uses: []
+  - q: ¿Por qué un 100 en la auditoría de accesibilidad de Lighthouse no garantiza que la web sea accesible?
+    kind: por-que
+    a: "Las herramientas automáticas solo detectan **una parte** de los problemas: contraste, alt ausentes, labels. No saben si el alt **describe bien** la imagen, si el orden del foco tiene sentido, si un modal atrapa el foco o si un control propio funciona con teclado. Hay que probar también con **teclado** y **lector de pantalla**."
+    uses: []
+  - q: ¿Qué pide WCAG 2.2 sobre arrastrar elementos (por ejemplo, reordenar una lista)?
+    kind: aplicar
+    a: 'El criterio **2.5.7 Movimientos de arrastre** pide que toda acción que se hace arrastrando tenga una alternativa con **un solo puntero sin arrastre**: botones "subir/bajar", un menú "mover a…" o tocar origen y destino. Así la pueden usar personas con temblor, con un solo dedo o con dispositivos que no permiten arrastrar con precisión.'
+    uses: []
 sims:
   - id: criterio-wcag
     title: ¿Qué problema de accesibilidad es?

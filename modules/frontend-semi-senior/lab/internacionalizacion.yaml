@@ -1,0 +1,56 @@
+questions:
+  - q: ¿Por qué no se debe concatenar 'Tienes ' + n + ' mensajes de ' + nombre?
+    kind: por-que
+    a: Cada idioma tiene su propio **orden de palabras**, sus **plurales** (el árabe tiene seis formas) y concordancias; los fragmentos sueltos no se pueden traducir bien. Usa un **mensaje ICU** completo con variables y `plural`, para que cada traducción escriba la frase entera con sus reglas.
+    uses: []
+  - q: ¿Qué pasa con new Date('2026-11-29') al mostrarlo a un usuario en México?
+    kind: que-pasa-si
+    a: "Un string solo con fecha se interpreta como **medianoche UTC**; en México (UTC−6) eso es el día **28** a las 18:00, y al formatear en su zona se muestra el día anterior. Para fechas de calendario sin hora, trátalas como fechas locales o fija `timeZone: 'UTC'` al formatear; para instantes, usa ISO con zona."
+    uses: []
+  - q: Formatea 1234.5 como precio en euros para España y en dólares para EE. UU.
+    kind: aplicar
+    a: "`new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(1234.5)` da \"1234,50 €\" y `new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(1234.5)` da \"$1,234.50\". **Intl** aplica símbolo, posición, separadores y decimales de cada región. Crea el formateador una vez y reutilízalo."
+    uses: []
+  - q: ¿Qué necesitas para que la app funcione en árabe además de traducir?
+    kind: aplicar
+    a: '`<html lang="ar" dir="rtl">`, **propiedades lógicas** en el CSS (`margin-inline-start`, `text-align: start`) para que el diseño se invierta solo, invertir iconos con dirección (flechas), aislar fragmentos de otra dirección con `<bdi>`, fuentes con los caracteres árabes y probar que nada depende de izquierda/derecha fijas.'
+    uses: []
+  - q: Compara poner el idioma en la URL (/es/precios) con detectarlo solo con Accept-Language.
+    kind: comparar
+    a: "Con el idioma en la **URL**, el enlace es **compartible** (quien lo recibe ve el mismo idioma), los buscadores indexan cada versión (con `hreflang`) y la caché es simple. Detectar solo con **Accept-Language** sirve como valor inicial, pero la misma URL muestra cosas distintas y no se puede enlazar una versión. Lo habitual: URL + preferencia guardada + Accept-Language al principio."
+    uses: []
+  - q: "Error común: un botón con ancho fijo que en alemán corta el texto."
+    kind: error-comun
+    a: Las traducciones pueden ser un **30–40 % más largas** que el original y el texto se corta o se sale. Diseña con anchos **intrínsecos** (padding y `min-width`, no `width` fijo), permite saltos de línea donde tenga sentido y prueba con **pseudolocalización** para descubrir estos problemas antes de traducir.
+    uses: []
+sims:
+  - id: intl-o-mensaje
+    title: ¿Intl o mensaje traducido?
+    type: clasificar
+    prompt: ¿Con qué herramienta resuelves cada caso?
+    categories:
+      - id: intl
+        label: Intl (formatear un dato)
+      - id: icu
+        label: Mensaje ICU traducido
+      - id: css
+        label: CSS (propiedades lógicas y dir)
+    items:
+      - text: Mostrar la fecha de un pedido
+        category: intl
+        why: Intl.DateTimeFormat con la locale y zona del usuario.
+      - text: «Tienes 3 notificaciones nuevas»
+        category: icu
+        why: Frase completa con plural; cada idioma la escribe a su manera.
+      - text: El margen del icono que va antes del texto en un botón
+        category: css
+        why: margin-inline-end se invierte solo en RTL.
+      - text: Ordenar alfabéticamente una lista de ciudades
+        category: intl
+        why: Intl.Collator ordena según las reglas del idioma.
+      - text: «Ana, Luis y Eva comentaron»
+        category: icu
+        why: La frase y su estructura dependen del idioma; la lista se puede formatear con Intl.ListFormat dentro.
+      - text: Un precio en la moneda del usuario
+        category: intl
+        why: Intl.NumberFormat con style currency.

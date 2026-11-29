@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: "ARIA solo añade semántica, **no comportamiento**: sigues teniendo que programar teclado y foco. Y un ARIA mal puesto empeora la accesibilidad. La primera regla es usar el **elemento nativo** (`button`, `nav`, `dialog`) y añadir ARIA solo cuando HTML no alcance."
     uses: []
+  - q: ¿Por qué no basta con poner role="button" en un div para que sea accesible?
+    kind: por-que
+    a: Porque ARIA solo cambia lo que **se anuncia**, no lo que **hace** el elemento. El `div` sigue sin recibir foco con Tab y sin activarse con Enter o Espacio; tendrías que añadir `tabindex="0"` y manejar el teclado a mano. Un `<button>` trae todo eso gratis, además de enviar formularios y respetar `disabled`.
+    uses: []
+  - q: Te piden un título pequeño en una barra lateral. ¿Usas un h5 porque se ve más pequeño?
+    kind: error-comun
+    a: "No: el nivel del encabezado se elige por la **jerarquía** del contenido, no por el tamaño. Si es una sección dentro de un bloque con `h2`, le toca `h3`; el tamaño lo cambias con CSS. Saltar niveles rompe el **índice** que usan los lectores de pantalla para navegar."
+    uses: []
 sims: []

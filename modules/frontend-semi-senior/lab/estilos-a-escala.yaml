@@ -1,0 +1,26 @@
+questions:
+  - q: ¿Por qué los enfoques sin coste en ejecución ganan terreno frente a CSS-in-JS con runtime?
+    kind: por-que
+    a: "El CSS-in-JS con runtime genera e inyecta estilos **mientras la app se ejecuta**: gasta CPU en cada render, añade peso al bundle y choca con los **Server Components** y el streaming. CSS Modules, Tailwind o la extracción en build producen CSS estático: cero trabajo en ejecución y compatibilidad total con el renderizado en servidor."
+    uses: []
+  - q: Compara CSS Modules y Tailwind.
+    kind: comparar
+    a: "**CSS Modules**: escribes CSS normal en un archivo por componente y el build genera nombres únicos; aislamiento automático y CSS familiar. **Tailwind**: utilidades atómicas en el marcado con una escala fija de tokens; consistencia forzada y CSS final pequeño que no crece, a cambio de un marcado cargado. Ambos sin runtime; elige uno por proyecto."
+    uses: []
+  - q: ¿Qué pasa si cada desarrollador escribe colores y espacios con valores sueltos (#3b5bdb, 13px)?
+    kind: que-pasa-si
+    a: Aparecen decenas de azules y espaciados **casi iguales**, la interfaz pierde consistencia, cambiar la marca obliga a buscar y reemplazar en cientos de archivos y los temas (oscuro, alto contraste) se vuelven imposibles. Los **tokens** (`--color-acento`, `--espacio-4`) dan una fuente de verdad compartida con diseño.
+    uses: []
+  - q: ¿Cómo aplicas un color que viene de los datos del usuario sin CSS-in-JS?
+    kind: aplicar
+    a: "Con una **custom property** en línea: `style={{ '--color-etiqueta': etiqueta.color }}` y en el CSS `.etiqueta { background: var(--color-etiqueta); }`. El valor dinámico entra por la variable y los estilos siguen siendo estáticos. Comprueba el **contraste** del texto sobre ese color o calcula un color de texto adecuado."
+    uses: []
+  - q: ¿Para qué sirve declarar @layer reset, base, componentes, utilidades?
+    kind: por-que
+    a: "Fija el **orden de la cascada** de forma explícita: las utilidades ganan a los componentes y estos a la base **sin importar la especificidad**. Así el CSS de terceros (en una capa temprana) no pelea con el tuyo y no hace falta subir especificidad ni usar `!important` para sobrescribir."
+    uses: []
+  - q: "Error común: sobrescribir estilos de una librería de componentes con selectores larguísimos."
+    kind: error-comun
+    a: Los selectores como `.app .modal > div > .lib-btn span` dependen de la estructura interna de la librería y **se rompen en cada actualización**, además de subir la especificidad para todos. Usa la API de temas o de variables de la librería, sus props de clase, o mete su CSS en una capa temprana para ganarle sin pelear.
+    uses: []
+sims: []

@@ -1,0 +1,26 @@
+questions:
+  - q: ¿Por qué un breakpoint suele ser mejor que llenar el código de console.log?
+    kind: comparar
+    a: Un **breakpoint** pausa la ejecución y te deja ver **todas** las variables, la closure y la pila de llamadas en ese momento, avanzar línea a línea y evaluar expresiones, sin editar ni recargar. Con `console.log` solo ves lo que imaginaste imprimir, tienes que repetir el ciclo y es fácil olvidar logs en el PR. Los logs siguen siendo útiles para seguir un flujo rápido.
+    uses: []
+  - q: "El error dice TypeError: Cannot read properties of undefined (reading 'nombre'). ¿Cómo empiezas?"
+    kind: aplicar
+    a: "Lee la **pila** y ve a la primera línea de **tu** código: ahí algo que esperabas que fuera un objeto es `undefined` al leer `.nombre`. Pon un breakpoint en esa línea y mira de dónde viene ese valor: ¿la API devolvió otra forma (Network)? ¿el dato aún no había llegado? Arregla la causa, no lo tapes con `?.`."
+    uses: []
+  - q: ¿Qué pasa si haces console.log(obj) y luego el código modifica obj?
+    kind: que-pasa-si
+    a: Al desplegar el objeto en la consola puedes ver los valores **actuales**, no los del momento del log, porque la consola guarda una **referencia** y evalúa al expandir. Te puede hacer creer que el dato ya era así. Para una foto fiel usa `console.log(structuredClone(obj))`, `JSON.stringify` o un breakpoint.
+    uses: []
+  - q: ¿Cómo descubres qué código está cambiando un atributo de un elemento?
+    kind: aplicar
+    a: En Elements, clic derecho sobre el elemento → **Break on → attribute modifications**. La próxima vez que algo cambie un atributo, la ejecución se pausa en la línea exacta y la **Call stack** muestra quién lo hizo. También hay breakpoints de **subárbol** (hijos añadidos o quitados) y de eventos como `click`.
+    uses: []
+  - q: ¿Cómo compruebas si un fallo es del frontend o del backend?
+    kind: por-que
+    a: 'En **Network**: mira la petición concreta. Si la URL, el método, las cabeceras o el **payload** que enviaste están mal, es del frontend. Si lo enviado es correcto y la respuesta trae un 500 o datos incorrectos, es del backend; pásale la petición con "Copy as cURL" para que la reproduzca. Así no se discute a ciegas.'
+    uses: []
+  - q: "Error común: pedir ayuda solo con 'no funciona'."
+    kind: error-comun
+    a: "Sin contexto, quien ayuda tiene que hacerte cinco preguntas antes de empezar. Una buena pregunta incluye: qué intentas conseguir, **pasos para reproducir**, qué esperabas, qué ocurre (mensaje de error **completo**) y **qué probaste ya**. Muchas veces, al escribirla, encuentras tú la respuesta."
+    uses: []
+sims: []

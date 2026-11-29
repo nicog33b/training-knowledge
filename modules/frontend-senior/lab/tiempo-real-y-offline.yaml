@@ -1,0 +1,58 @@
+questions:
+  - q: Compara SSE y WebSocket para notificaciones de pedidos.
+    kind: comparar
+    a: "Las notificaciones van solo del **servidor al cliente**: **SSE** basta, funciona sobre HTTP normal (CDN, proxies), **reconecta solo** y retoma con `Last-Event-ID`. **WebSocket** es bidireccional y de baja latencia, pero exige gestionar reconexión, latidos e infraestructura propia. Elegiría SSE; WebSocket si el cliente también enviara mucho, como en un chat."
+    uses: []
+  - q: ¿Qué pasa si diez mil clientes reconectan su WebSocket a la vez tras una caída sin backoff ni jitter?
+    kind: que-pasa-si
+    a: "Todos reintentan **al mismo tiempo y repetidamente**: una avalancha que vuelve a tumbar el servidor en cuanto se levanta (efecto manada). Con **backoff exponencial** cada cliente espera cada vez más, y con **jitter** (un componente aleatorio) los reintentos se reparten en el tiempo y el servidor se recupera."
+    uses: []
+  - q: ¿Por qué es buena idea que el evento SSE diga qué cambió y la app invalide su caché, en lugar de enviar el objeto completo?
+    kind: por-que
+    a: "Así hay **una sola fuente de datos**: la caché de consultas, que vuelve a pedir el recurso con su lógica de autorización, forma y validación. Si el evento trajera el objeto, habría dos caminos que pueden divergir (formatos distintos, campos que el usuario no debería ver). El evento es una señal; la API, la verdad."
+    uses: []
+  - q: ¿Qué riesgo tiene un service worker sin estrategia de actualización?
+    kind: error-comun
+    a: 'Puede servir **una versión vieja** de la app desde su caché durante días: los usuarios no ven los arreglos y la versión antigua llama a APIs que ya cambiaron. Hay que versionar las cachés, detectar el service worker nuevo, avisar ("Hay una nueva versión, recargar") y tener un mecanismo para desactivarlo si algo sale mal.'
+    uses: []
+  - q: Una app de inspecciones guarda informes sin conexión. ¿Usarías 'último en escribir gana'?
+    kind: aplicar
+    a: "No: perder un informe en silencio es caro. Usaría una **cola de cambios** con ids de idempotencia y detección de conflictos por versión (409), mostrando ambas versiones para que la persona decida, o fusión por campo si editaron partes distintas. Si varias personas editan el mismo texto a la vez, un **CRDT**."
+    uses: []
+  - q: ¿Por qué navigator.onLine no basta para saber si la app puede sincronizar?
+    kind: por-que
+    a: "Solo indica si hay una **interfaz de red** activa, no si llega a tu servidor: con wifi sin internet, un portal cautivo o tu API caída sigue diciendo `true`. Úsalo como pista, pero confirma con **peticiones reales** (con timeout) y trata cada fallo de red como posible desconexión."
+    uses: []
+sims:
+  - id: canal-de-tiempo-real
+    title: ¿Qué técnica de tiempo real?
+    type: clasificar
+    prompt: Elige la opción más simple que cumpla cada necesidad.
+    categories:
+      - id: revalidar
+        label: Revalidar al enfocar o polling
+      - id: sse
+        label: SSE
+      - id: websocket
+        label: WebSocket
+      - id: crdt
+        label: CRDT + canal bidireccional
+    items:
+      - text: El saldo de la cuenta en un panel que se mira de vez en cuando
+        category: revalidar
+        why: No necesita inmediatez; revalidar al volver a la pestaña basta.
+      - text: Avisar de que un pedido cambió de estado
+        category: sse
+        why: Solo empuja el servidor y la reconexión viene incluida.
+      - text: Mostrar la respuesta de un modelo de IA mientras se genera
+        category: sse
+        why: Flujo del servidor al cliente sobre HTTP.
+      - text: Un chat con indicador de "escribiendo"
+        category: websocket
+        why: Mucho tráfico en ambos sentidos con baja latencia.
+      - text: Un documento que editan varias personas a la vez, también sin conexión
+        category: crdt
+        why: Las ediciones concurrentes se fusionan sin conflictos y convergen.
+      - text: La lista de tareas de un equipo que cambia unas pocas veces al día
+        category: revalidar
+        why: Polling lento o revalidar al enfocar es suficiente y simple.

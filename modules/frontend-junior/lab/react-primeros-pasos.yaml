@@ -1,0 +1,56 @@
+questions:
+  - q: ¿Por qué React no actualiza la pantalla si haces lista.push(nuevo) y luego setLista(lista)?
+    kind: por-que
+    a: "Porque pasas **la misma referencia** de array: React compara el estado nuevo con el anterior por referencia y, al ser idénticos, puede no volver a renderizar. Además mutaste el estado que usaba el render actual. Crea un array nuevo: `setLista([...lista, nuevo])`."
+    uses: []
+  - q: ¿Qué pasa si usas el índice del array como key en una lista que se puede reordenar?
+    kind: que-pasa-si
+    a: "La **key** identifica cada elemento entre renders. Con el índice, al reordenar o borrar, el elemento que ahora está en la posición 0 recibe la identidad del anterior: React **reutiliza el estado y el DOM equivocados** (un input con el texto de otra fila, un checkbox marcado en otra tarea). Usa un id estable del dato."
+    uses: []
+  - q: Compara props y estado.
+    kind: comparar
+    a: "Las **props** llegan del padre y el componente **no las modifica**: son su configuración. El **estado** es memoria propia del componente que cambia con la interacción mediante su setter. Si dos componentes necesitan el mismo estado, se **eleva** al ancestro común y se pasa como props, junto con funciones para avisar de cambios."
+    uses: []
+  - q: ¿Qué está mal en onClick={borrar(tarea.id)}?
+    kind: error-comun
+    a: "Se **ejecuta `borrar` al renderizar**, no al hacer clic, y a `onClick` le llega su resultado (normalmente `undefined`). Si además `borrar` cambia el estado, provoca un bucle de renders. Hay que pasar una función: `onClick={() => borrar(tarea.id)}`."
+    uses: []
+  - q: Tienes items del carrito en el estado. ¿Guardas también el total en otro useState?
+    kind: aplicar
+    a: "No: el total se **calcula** en cada render a partir de los items (`items.reduce((s, i) => s + i.precio * i.cantidad, 0)`). Guardarlo aparte crea **dos fuentes de verdad** que se desincronizan si olvidas actualizar una. Regla: lo que se puede derivar de props o estado no se guarda en estado."
+    uses: []
+  - q: ¿Por qué {cantidad && <Aviso />} puede pintar un 0 en la pantalla?
+    kind: error-comun
+    a: '`&&` devuelve el primer valor falsy que encuentra: si `cantidad` es `0`, la expresión vale `0`, y React **pinta los números**, así que aparece un "0" suelto. Usa una condición booleana explícita: `{cantidad > 0 && <Aviso />}` o un ternario.'
+    uses: []
+sims:
+  - id: estado-prop-o-calculado
+    title: ¿Estado, prop o calculado?
+    type: clasificar
+    prompt: En un componente ListaTareas que recibe las tareas del padre, ¿qué es cada dato?
+    categories:
+      - id: prop
+        label: Prop (viene del padre)
+      - id: estado
+        label: Estado propio
+      - id: calculado
+        label: Se calcula en el render
+    items:
+      - text: La lista de tareas que carga la página padre
+        category: prop
+        why: La dueña de los datos es la página; la lista solo los recibe.
+      - text: El texto que se escribe en el filtro de la lista
+        category: estado
+        why: Cambia con la interacción y solo lo usa este componente.
+      - text: Las tareas que coinciden con el filtro
+        category: calculado
+        why: Se deriva de las tareas y del texto del filtro.
+      - text: Cuántas tareas quedan pendientes
+        category: calculado
+        why: Es un conteo de las tareas; guardarlo aparte se desincroniza.
+      - text: Si el panel de opciones está abierto
+        category: estado
+        why: Estado de interfaz propio del componente.
+      - text: La función onCompletar que actualiza los datos
+        category: prop
+        why: Los cambios se avisan hacia arriba con funciones recibidas.

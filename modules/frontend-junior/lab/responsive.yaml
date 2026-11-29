@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: El modo dispositivo simula el **tamaño**, no el rendimiento del móvil, el táctil real, el teclado virtual ni el zoom del sistema. Prueba también con zoom al 200 % y en al menos un móvil real de gama media.
     uses: []
+  - q: ¿Por qué incluir rem en el valor central de clamp() para el tamaño de letra?
+    kind: por-que
+    a: Si el valor preferido es solo `vw` (`clamp(1rem, 4vw, 3rem)`), el texto crece con la ventana pero **ignora el zoom de texto** del usuario en ese tramo, lo que puede fallar WCAG 1.4.4. Con `1rem + 3vw` una parte escala con la preferencia de letra y la otra con la ventana.
+    uses: []
+  - q: ¿Qué comprueba el criterio de reflow (1.4.10) y cómo lo pruebas?
+    kind: aplicar
+    a: "Que a **320 px CSS de ancho** (equivalente a 1280 px con zoom al 400 %) el contenido se lea sin **scroll horizontal**, salvo excepciones como tablas de datos o mapas. Pruébalo en DevTools con una ventana de 320 px o haciendo zoom al 400 % en escritorio: nada debe cortarse ni obligar a moverse en dos direcciones."
+    uses: []
 sims: []

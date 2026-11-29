@@ -2,7 +2,7 @@
 title: Seguridad web para frontend
 summary: XSS y cómo lo evitan los frameworks, CSP, CSRF y cookies SameSite,
   CORS, dónde guardar tokens y dependencias vulnerables.
-order: 8
+order: 16
 section: rendimiento-y-seguridad
 status: done
 requires: []
@@ -10,25 +10,74 @@ requires: []
 
 ## Seguridad web para frontend
 
-El frontend corre en un entorno **hostil**: el navegador del usuario, con extensiones, redes inseguras y atacantes que escriben datos que otros verán.
+El frontend corre en un entorno **hostil**: el navegador del usuario, con extensiones, redes inseguras, scripts de terceros y atacantes que escriben datos que otros verán. La seguridad de verdad (permisos, validación) vive en el servidor, pero el frontend puede **abrir o cerrar** puertas muy grandes.
 
-### XSS
-**Cross-Site Scripting**: lograr que tu página ejecute código del atacante. Ocurre al insertar datos no confiables como HTML.
-- React, Vue y compañía **escapan** el texto por defecto. El peligro está en las salidas de emergencia: `dangerouslySetInnerHTML`, `v-html`, `innerHTML`, URLs `javascript:` en `href`.
-- Si necesitas HTML de usuarios (markdown, editores ricos), **sanéalo** con una librería probada (DOMPurify).
+### XSS: el ataque más importante del frontend
+**Cross-Site Scripting**: lograr que tu página ejecute código del atacante, con todos los permisos del usuario (leer la página, hacer peticiones en su nombre, robar datos visibles).
+- **Almacenado**: el atacante guarda `<img src=x onerror=…>` en su nombre de perfil y se ejecuta a quien lo vea.
+- **Reflejado**: viene en la URL (`?q=<script>…`) y la página lo pinta.
+- **Basado en DOM**: tu JavaScript toma algo de `location.hash` o `postMessage` y lo mete en `innerHTML`.
 
-### CSP
-La **Content Security Policy** es una cabecera que dice qué scripts, estilos e imágenes puede cargar la página. Una CSP estricta (con *nonces* o *hashes* y sin `unsafe-inline`) convierte muchos XSS en inofensivos. Empieza en modo *report-only* para descubrir qué romperías.
+React, Vue y Angular **escapan el texto** por defecto: `{comentario}` nunca se ejecuta. El peligro está en las **salidas de emergencia**:
+- `dangerouslySetInnerHTML`, `v-html`, `innerHTML`, `insertAdjacentHTML`, `document.write`.
+- **URLs** con `javascript:` en `href` o `src`: `<a href={usuario.web}>` es peligroso si `web` es `javascript:robar()`. Valida que empiece por `https:`.
+- `eval`, `new Function`, `setTimeout('código como string')`.
+- Datos de usuario dentro de `<script>` en el HTML del servidor (por ejemplo, estado inicial serializado sin escapar).
+Si necesitas HTML de usuarios (markdown, editor rico), **sanéalo** con una librería probada como **DOMPurify**, con una lista de etiquetas permitidas, justo antes de insertarlo.
+
+### CSP: el cinturón de seguridad
+La **Content Security Policy** es una cabecera que dice qué puede cargar y ejecutar la página:
+```
+Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
+```
+- Con una CSP **estricta** (scripts solo con *nonce* o *hash*, sin `unsafe-inline` ni `unsafe-eval`), un XSS que consiga inyectar `<script>` no se ejecuta.
+- `frame-ancestors 'none'` impide que otra web meta la tuya en un iframe (*clickjacking*).
+- Despliégala primero en modo **`Content-Security-Policy-Report-Only`** y recoge informes para ver qué romperías.
+- Es una **segunda línea**, no sustituye a no tener XSS.
 
 ### CSRF y cookies
-**CSRF**: otra web hace que el navegador de la víctima envíe una petición a tu sitio con sus cookies. Defensas: cookies **`SameSite=Lax`** o `Strict`, tokens anti-CSRF y no aceptar cambios con GET.
+**CSRF** (*Cross-Site Request Forgery*): otra web hace que el navegador de la víctima envíe una petición a tu sitio, y el navegador adjunta sus cookies.
+- Cookies con **`SameSite=Lax`** (valor por defecto en navegadores modernos) o `Strict`: no se envían en la mayoría de peticiones iniciadas desde otros sitios.
+- **Tokens anti-CSRF** en formularios y peticiones que cambian datos, o comprobar la cabecera `Origin` en el servidor.
+- **Nunca** cambies datos con `GET`.
 
-### ¿Dónde guardo el token?
-- `localStorage`: cómodo pero **legible por cualquier XSS**.
-- Cookie **`HttpOnly; Secure; SameSite`**: JavaScript no puede leerla, así que un XSS no la roba (aunque puede hacer peticiones en tu nombre mientras está en la página). Suele ser la opción más segura para sesiones.
+### ¿Dónde guardo el token de sesión?
+| Opción | Riesgo principal |
+|---|---|
+| `localStorage` / `sessionStorage` | **cualquier XSS lo lee** y lo usa desde otro sitio, durante días |
+| Memoria (variable JS) | se pierde al recargar; un XSS puede usarlo mientras la página está abierta |
+| Cookie **`HttpOnly; Secure; SameSite`** | JavaScript no puede leerla; hay que cuidar CSRF |
+
+Para la mayoría de aplicaciones web, la **cookie HttpOnly** es la opción más segura: un XSS sigue siendo grave (puede actuar mientras el usuario tiene la página abierta), pero no puede **robar** la sesión. El curso senior profundiza en OAuth, OIDC y el patrón BFF.
 
 ### CORS no es seguridad del servidor
-CORS controla qué **páginas** pueden **leer** respuestas desde un navegador; no impide que alguien llame a tu API con curl. La autorización va siempre en el **servidor**.
+CORS controla qué **páginas** pueden **leer** respuestas desde un navegador. No impide que alguien llame a tu API con `curl` o un script. Y `Access-Control-Allow-Origin: *` junto a cookies no está permitido por el navegador por algo: no reflejes cualquier `Origin` con `credentials`. La **autorización** va siempre en el servidor, en cada petición.
 
-### Dependencias
-La mayor parte del código que envías no lo escribiste tú. Lockfile, auditorías automáticas (Dependabot o similar), revisar paquetes nuevos y no cargar scripts de terceros sin necesidad (o con **SRI**).
+### Otras cabeceras útiles
+- `Strict-Transport-Security` (HSTS): solo HTTPS.
+- `X-Content-Type-Options: nosniff`: el navegador no adivina tipos de archivo.
+- `Referrer-Policy: strict-origin-when-cross-origin`: no filtrar URLs completas a terceros.
+- `Permissions-Policy`: desactivar cámara, micrófono o geolocalización si no los usas.
+
+### Scripts de terceros y dependencias
+La mayor parte del código que envías **no lo escribiste tú**:
+- **Lockfile** y auditorías automáticas (Dependabot, Renovate, `npm audit`).
+- Revisa paquetes nuevos: mantenimiento, popularidad, scripts de instalación.
+- Scripts de terceros (analítica, chat, A/B testing) se ejecutan con **todos los permisos** de tu página. Cárgalos solo si aportan, desde dominios fiables, y con **SRI** (`integrity="sha384-…"`) cuando la URL apunta a una versión fija.
+- Nada de secretos en el bundle ni en variables de entorno públicas.
+
+### Datos sensibles en el cliente
+- No pongas datos personales en URLs (quedan en historiales, logs y la cabecera Referer).
+- Borra datos del usuario del almacenamiento al cerrar sesión.
+- Ten cuidado con lo que envías a herramientas de errores y analítica (contraseñas en formularios, tokens en URLs).
+- `autocomplete="off"` no es seguridad; no lo pongas en contraseñas.
+
+### Errores comunes
+- `dangerouslySetInnerHTML` con contenido no saneado.
+- `href` con URLs de usuario sin validar el esquema.
+- Tokens en `localStorage` "porque es lo que hace el tutorial".
+- Pensar que CORS protege la API.
+- Comprobar permisos solo ocultando botones en la UI.
+
+### En resumen
+**Escapar siempre (y sanear con DOMPurify cuando haya que insertar HTML), CSP estricta como segunda línea, cookies HttpOnly + Secure + SameSite para la sesión, nada de GET que cambie datos, CORS no es autorización, y terceros con cuentagotas.**

@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: Re-renderizar es normal y suele ser barato; la memoización añade complejidad, memoria y bugs por dependencias mal puestas. Mide con el **profiler** y memoiza solo lo que demuestre ser caro.
     uses: []
+  - q: ¿Por qué setN(n + 1) tres veces seguidas solo suma 1?
+    kind: por-que
+    a: 'Porque dentro de un render `n` es una **constante**: la foto del estado en ese render. Las tres llamadas piden "pon n a 0 + 1". El setter no cambia la variable, programa un render nuevo. Para encadenar, usa la forma con función: `setN((x) => x + 1)` tres veces da 3.'
+    uses: []
+  - q: ¿Qué pasa si defines un componente dentro de otro componente?
+    kind: que-pasa-si
+    a: "En cada render del padre se crea una **función nueva**, que React ve como un **tipo de componente distinto**: desmonta el anterior y monta uno nuevo, perdiendo su estado (el texto de un input se borra, el foco se pierde) y gastando más trabajo. Define los componentes en el nivel superior del módulo y pásales lo que necesiten por props."
+    uses: []
 sims: []

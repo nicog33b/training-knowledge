@@ -35,46 +35,16 @@
   definition: Librería para declarar esquemas que validan datos en ejecución y de
     los que se deriva el tipo de TypeScript.
   see: []
-- term: React
-  aliases: []
-  definition: Librería para construir interfaces como funciones del estado, con
-    componentes y reconciliación del DOM.
-  see: []
-- term: Props
-  aliases:
-    - prop
-  definition: Datos de solo lectura que un componente recibe de su padre.
-  see: []
-- term: Re-render
-  aliases:
-    - re-renders
-    - renderizado
-  definition: Volver a ejecutar un componente para obtener la nueva descripción de
-    la UI tras un cambio.
-  see: []
 - term: Reconciliación
   aliases: []
   definition: Proceso por el que React compara la nueva descripción de la UI con
     la anterior y solo cambia lo necesario en el DOM.
-  see: []
-- term: Key
-  aliases:
-    - keys
-  definition: Identificador estable de cada elemento de una lista para que React
-    conserve su estado entre renders.
   see: []
 - term: Context
   aliases:
     - React context
   definition: Mecanismo de React para pasar datos a muchos componentes sin
     pasarlos por props nivel a nivel.
-  see: []
-- term: useEffect
-  aliases:
-    - efecto
-    - efectos
-  definition: Hook de React para sincronizar un componente con un sistema externo,
-    con dependencias y función de limpieza.
   see: []
 - term: Closure obsoleta
   aliases:
@@ -144,38 +114,10 @@
   definition: Dividir el JavaScript en partes que se cargan cuando se necesitan
     (por ruta o con import dinámico).
   see: []
-- term: Módulos ES
-  aliases:
-    - ESM
-    - módulos ES nativos
-  definition: Sistema estándar de módulos de JavaScript con import/export estáticos.
-  see: []
-- term: Source map
-  aliases:
-    - source maps
-  definition: Archivo que relaciona el código generado con el original para
-    depurar y leer errores.
-  see: []
 - term: Core Web Vitals
   aliases: []
   definition: "Métricas de experiencia de Google: LCP (carga), INP (respuesta) y
     CLS (estabilidad), medidas en campo al percentil 75."
-  see: []
-- term: LCP
-  aliases:
-    - Largest Contentful Paint
-  definition: Tiempo hasta que se pinta el elemento más grande visible; bueno ≤ 2,5 s.
-  see: []
-- term: INP
-  aliases:
-    - Interaction to Next Paint
-  definition: Latencia de las interacciones hasta el siguiente pintado durante
-    toda la visita; bueno ≤ 200 ms. Sustituyó a FID en 2024.
-  see: []
-- term: CLS
-  aliases:
-    - Cumulative Layout Shift
-  definition: Medida de cuánto se mueve el contenido de forma inesperada; bueno ≤ 0,1.
   see: []
 - term: FID
   aliases:
@@ -196,11 +138,6 @@
   definition: Trabajo en el hilo principal de más de 50 ms que impide responder a
     la interacción.
   see: []
-- term: Lighthouse
-  aliases: []
-  definition: Herramienta de laboratorio que audita rendimiento, accesibilidad y
-    buenas prácticas de una página.
-  see: []
 - term: CrUX
   aliases:
     - Chrome UX Report
@@ -218,15 +155,6 @@
     - Cross-Site Request Forgery
   definition: Ataque en el que otra web hace que el navegador de la víctima envíe
     peticiones a tu sitio con sus cookies.
-  see: []
-- term: SameSite
-  aliases: []
-  definition: Atributo de cookie que limita su envío en peticiones desde otros
-    sitios (Lax, Strict, None).
-  see: []
-- term: HttpOnly
-  aliases: []
-  definition: Atributo de cookie que impide leerla desde JavaScript.
   see: []
 - term: SRI
   aliases:
@@ -255,10 +183,541 @@
   definition: Técnica en la que solo un elemento de un grupo es tabulable y las
     flechas mueven el foco dentro del grupo.
   see: []
-- term: Región live
+- term: Paginación por cursor
   aliases:
-    - aria-live
-    - regiones live
-  definition: Zona cuyo cambio de contenido anuncia el lector de pantalla sin
-    mover el foco.
+    - cursor
+  definition: Paginar con un marcador del último elemento visto en lugar de un
+    número de página; estable ante inserciones.
+  see: []
+- term: Tokens de diseño
+  aliases:
+    - token de diseño
+    - design tokens
+  definition: Decisiones de diseño con nombre (color, espaciado, tipografía)
+    usadas como fuente común por diseño y código.
+  see: []
+- term: Virtualización
+  aliases:
+    - lista virtualizada
+    - virtualizar
+  definition: Renderizar solo los elementos visibles de una lista larga para
+    ahorrar DOM y trabajo.
+  see: []
+- term: SSE
+  aliases:
+    - Server-Sent Events
+  definition: Canal HTTP en el que el servidor envía eventos al cliente de forma
+    continua (una sola dirección).
+  see: []
+- term: WebSocket
+  aliases:
+    - WebSockets
+  definition: Conexión persistente y bidireccional entre navegador y servidor para
+    tiempo real.
+  see: []
+- term: stale-while-revalidate
+  aliases: []
+  definition: "Estrategia de caché: servir la versión guardada mientras se pide
+    una nueva en segundo plano."
+  see: []
+- term: Server Components
+  aliases:
+    - React Server Components
+    - RSC
+  definition: Componentes que se ejecutan solo en el servidor y no envían su
+    JavaScript al cliente.
+  see: []
+- term: Hidratación
+  aliases:
+    - hidratar
+  definition: Ejecutar en el navegador los componentes de un HTML renderizado en
+    servidor para conectarles eventos y estado.
+  see: []
+- term: CDN
+  aliases:
+    - red de distribución de contenidos
+  definition: Red de servidores repartidos geográficamente que sirve contenido
+    desde el punto más cercano al usuario.
+  see: []
+- term: Error boundary
+  aliases:
+    - error boundaries
+  definition: Componente que captura errores de sus hijos al renderizar y muestra
+    una alternativa en lugar de romper toda la página.
+  see: []
+- term: Design system
+  aliases:
+    - design systems
+    - sistema de diseño
+  definition: Conjunto de tokens, componentes, patrones y documentación que hace
+    consistente la interfaz de un producto.
+  see: []
+- term: Tipo de utilidad
+  aliases:
+    - tipos de utilidad
+    - utility types
+  definition: Tipos genéricos de TypeScript que derivan otros (Partial, Pick,
+    Omit, Record, ReturnType, Awaited).
+  see: []
+- term: Aserción de tipo
+  aliases:
+    - aserciones de tipo
+    - type assertion
+  definition: Decirle al compilador "confía en mí" con as Tipo o !; no comprueba
+    nada en ejecución.
+  see: []
+- term: satisfies
+  aliases: []
+  definition: Operador de TypeScript que comprueba que un valor cumple un tipo sin
+    perder el tipo inferido, más preciso.
+  see: []
+- term: as const
+  aliases: []
+  definition: Aserción que congela un valor como literal y readonly; base para
+    derivar tipos con keyof typeof.
+  see: []
+- term: Tipo mapeado
+  aliases:
+    - tipos mapeados
+  definition: "Tipo que recorre las claves de otro y produce uno nuevo: { [K in
+    keyof T]?: string }."
+  see: []
+- term: Tipo condicional
+  aliases:
+    - tipos condicionales
+  definition: "Tipo que elige entre dos según otro (A extends B ? X : Y); con
+    infer captura partes de un tipo."
+  see: []
+- term: Tipo marcado
+  aliases:
+    - tipos marcados
+    - branded type
+    - branded types
+  definition: Tipo primitivo con una marca de compilación (string & { __marca })
+    para que ids de distintos dominios no se mezclen.
+  see: []
+- term: Sobrecarga
+  aliases:
+    - sobrecargas
+  definition: Varias firmas de una misma función que describen las combinaciones
+    válidas de argumentos.
+  see: []
+- term: Archivo de declaración
+  aliases:
+    - .d.ts
+  definition: Archivo .d.ts que describe los tipos de código que no es TypeScript,
+    como una librería JavaScript.
+  see: []
+- term: tsconfig
+  aliases:
+    - tsconfig.json
+  definition: Configuración del compilador de TypeScript (strict,
+    moduleResolution, noUncheckedIndexedAccess…).
+  see: []
+- term: Commit de React
+  aliases:
+    - fase de commit
+  definition: Fase en la que React aplica al DOM las diferencias calculadas en el
+    render y luego ejecuta los efectos.
+  see: []
+- term: Batching
+  aliases:
+    - agrupación de actualizaciones
+  definition: React agrupa varias actualizaciones de estado del mismo evento en un
+    solo render.
+  see: []
+- term: StrictMode
+  aliases:
+    - modo estricto de React
+  definition: Modo de desarrollo de React que renderiza dos veces y
+    monta-desmonta-monta para revelar impurezas y efectos sin limpieza.
+  see: []
+- term: useRef
+  aliases:
+    - ref
+    - refs
+  definition: Hook que guarda una caja { current } que persiste entre renders sin
+    provocarlos; también da acceso a nodos del DOM.
+  see: []
+- term: useReducer
+  aliases:
+    - reducer
+  definition: Hook que gestiona el estado con una función pura (estado, acción) →
+    nuevo estado.
+  see: []
+- term: useMemo
+  aliases: []
+  definition: Hook que memoriza un valor calculado y solo lo recalcula si cambian
+    sus dependencias.
+  see: []
+- term: useCallback
+  aliases: []
+  definition: Hook que mantiene la misma referencia de una función entre renders
+    mientras no cambien sus dependencias.
+  see: []
+- term: memo
+  aliases:
+    - React.memo
+  definition: Envoltorio que evita re-renderizar un componente si sus props son
+    iguales por referencia.
+  see: []
+- term: React Compiler
+  aliases: []
+  definition: Compilador que añade memorización automática a los componentes en el
+    build si siguen las reglas de React.
+  see: []
+- term: Custom hook
+  aliases:
+    - custom hooks
+    - hook propio
+  definition: Función propia que empieza por use y llama a otros hooks para
+    reutilizar lógica; cada uso tiene su propio estado.
+  see: []
+- term: Prop drilling
+  aliases: []
+  definition: Pasar props por muchos niveles de componentes que no las usan solo
+    para que lleguen abajo.
+  see: []
+- term: Componente compuesto
+  aliases:
+    - componentes compuestos
+    - compound components
+  definition: Componente formado por partes que cooperan (Pestanas.Tab,
+    Pestanas.Panel) compartiendo estado por un context privado.
+  see: []
+- term: useId
+  aliases: []
+  definition: Hook que genera ids únicos y estables para enlazar label, ayudas y
+    errores en componentes reutilizables.
+  see: []
+- term: useSyncExternalStore
+  aliases: []
+  definition: Hook para suscribirse de forma segura a una fuente externa de datos
+    (un store, matchMedia, navigator.onLine).
+  see: []
+- term: useLayoutEffect
+  aliases: []
+  definition: Variante de useEffect que corre antes de pintar; solo para medir el
+    DOM y evitar saltos visibles.
+  see: []
+- term: useEffectEvent
+  aliases: []
+  definition: Hook (React 19.2) para lógica de un efecto que lee el valor más
+    reciente sin volver a disparar el efecto.
+  see: []
+- term: TanStack Query
+  aliases:
+    - React Query
+  definition: Librería de caché de datos del servidor con claves de consulta,
+    revalidación, reintentos, mutaciones e invalidación.
+  see: []
+- term: Clave de consulta
+  aliases:
+    - queryKey
+    - claves de consulta
+  definition: Identidad de unos datos en la caché; debe incluir todo lo que cambia
+    el resultado (filtros, id).
+  see: []
+- term: Invalidación
+  aliases:
+    - invalidar
+    - invalidateQueries
+  definition: Marcar datos cacheados como obsoletos para que se vuelvan a pedir,
+    por ejemplo tras una mutación.
+  see: []
+- term: Mutación
+  aliases:
+    - mutaciones
+  definition: Operación que cambia datos en el servidor (crear, editar, borrar),
+    seguida de invalidar o actualizar la caché.
+  see: []
+- term: Cascada de peticiones
+  aliases:
+    - waterfall
+    - cascadas
+  definition: Peticiones que empiezan una tras otra porque cada una espera a que
+    se renderice el componente anterior, sumando latencias.
+  see: []
+- term: Store
+  aliases:
+    - store global
+  definition: Contenedor de estado de cliente compartido fuera del árbol de
+    componentes (Zustand, Redux, Jotai).
+  see: []
+- term: React Hook Form
+  aliases: []
+  definition: Librería de formularios que registra inputs no controlados con refs,
+    con validación por esquema y pocos renders.
+  see: []
+- term: useActionState
+  aliases:
+    - useFormStatus
+  definition: Hooks de React 19 para acciones de formulario; gestionan el
+    resultado y el estado pendiente del envío.
+  see: []
+- term: Server Action
+  aliases:
+    - Server Actions
+    - server functions
+  definition: Función marcada para ejecutarse en el servidor que se puede llamar
+    desde un formulario o el cliente.
+  see: []
+- term: Loader
+  aliases:
+    - loaders
+  definition: Función de una ruta que carga sus datos al empezar la navegación, en
+    paralelo con las rutas anidadas.
+  see: []
+- term: Ruta anidada
+  aliases:
+    - rutas anidadas
+    - Outlet
+  definition: Ruta hija que se pinta dentro del layout de su ruta padre (en un
+    Outlet), que se conserva al navegar entre hijas.
+  see: []
+- term: REST
+  aliases:
+    - API REST
+  definition: Estilo de API organizado en recursos con URLs y métodos HTTP (GET,
+    POST, PATCH, DELETE).
+  see: []
+- term: GraphQL
+  aliases: []
+  definition: Lenguaje de consultas en el que el cliente pide exactamente los
+    campos que necesita a un endpoint con esquema tipado.
+  see: []
+- term: Paginación por offset
+  aliases:
+    - offset
+  definition: Paginar con número de página o desplazamiento; permite saltar de
+    página pero repite o salta elementos si los datos cambian.
+  see: []
+- term: ETag
+  aliases:
+    - If-None-Match
+  definition: Huella del contenido que permite revalidar una respuesta; si no
+    cambió, el servidor contesta 304 sin cuerpo.
+  see: []
+- term: Problem Details
+  aliases:
+    - RFC 9457
+  definition: Formato estándar de errores HTTP en JSON (type, title, status,
+    detail) que puede ampliarse con errores por campo.
+  see: []
+- term: OpenAPI
+  aliases:
+    - Swagger
+  definition: Especificación que describe una API REST; de ella se generan tipos y
+    clientes para el frontend.
+  see: []
+- term: tRPC
+  aliases: []
+  definition: Forma de llamar al backend TypeScript desde el cliente usando
+    directamente sus tipos, sin generar código.
+  see: []
+- term: BFF
+  aliases:
+    - backend for frontend
+  definition: Backend propio del frontend que agrega APIs, gestiona la sesión y
+    entrega datos con la forma que necesitan las pantallas.
+  see: []
+- term: Polling
+  aliases: []
+  definition: Volver a pedir datos cada cierto tiempo para detectar cambios;
+    simple, pero gasta peticiones.
+  see: []
+- term: CSS Modules
+  aliases: []
+  definition: Archivos CSS cuyas clases el build convierte en nombres únicos por
+    componente para aislar estilos.
+  see: []
+- term: Tailwind
+  aliases:
+    - Tailwind CSS
+  definition: Framework de utilidades CSS atómicas con una escala de tokens;
+    genera solo las clases que se usan.
+  see: []
+- term: BEM
+  aliases: []
+  definition: Convención de nombres de clases (bloque__elemento--modificador) para
+    evitar choques en CSS global.
+  see: []
+- term: CSS-in-JS
+  aliases: []
+  definition: Escribir estilos en JavaScript junto al componente; con runtime
+    cuesta en ejecución, con extracción se compila a CSS.
+  see: []
+- term: Stylelint
+  aliases: []
+  definition: Linter de CSS que aplica reglas (sin ids, sin !important, orden de
+    propiedades).
+  see: []
+- term: Chunk
+  aliases:
+    - chunks
+  definition: Archivo JavaScript separado que genera el bundler, por ejemplo uno
+    por ruta o por cada import() dinámico.
+  see: []
+- term: Barrel
+  aliases:
+    - barrel file
+    - archivos barrel
+  definition: Archivo index que reexporta todo un directorio; puede arrastrar
+    módulos de más al bundle y ralentizar el desarrollo.
+  see: []
+- term: Minificación
+  aliases:
+    - minificar
+    - minificado
+  definition: Reducir el tamaño del código quitando espacios, acortando nombres y
+    eliminando lo innecesario.
+  see: []
+- term: Analizador de bundle
+  aliases:
+    - treemap
+  definition: Herramienta que muestra qué módulos y dependencias ocupan cada parte
+    del bundle.
+  see: []
+- term: Hook de pre-commit
+  aliases:
+    - pre-commit
+    - husky
+    - lint-staged
+  definition: Script que se ejecuta al hacer commit para formatear y revisar solo
+    los archivos preparados; debe tardar segundos.
+  see: []
+- term: Entorno de preview
+  aliases:
+    - preview
+    - previews por PR
+  definition: Despliegue automático de cada PR con su propia URL para probarlo
+    antes de integrarlo.
+  see: []
+- term: Protección de rama
+  aliases: []
+  definition: Regla del repositorio que exige comprobaciones de CI y revisiones
+    aprobadas para poder hacer merge.
+  see: []
+- term: Dependabot
+  aliases:
+    - Renovate
+  definition: Bots que abren PRs para actualizar dependencias y avisar de vulnerabilidades.
+  see: []
+- term: TBT
+  aliases:
+    - Total Blocking Time
+  definition: Tiempo total bloqueado por tareas largas durante la carga en
+    laboratorio; aproximación de laboratorio para el INP.
+  see: []
+- term: content-visibility
+  aliases: []
+  definition: Propiedad CSS que permite al navegador saltarse el render de
+    secciones fuera de pantalla (content-visibility auto).
+  see: []
+- term: Profiler
+  aliases:
+    - React Profiler
+  definition: Pestaña de React DevTools que graba renders, su duración y por qué
+    se produjo cada uno.
+  see: []
+- term: useTransition
+  aliases:
+    - startTransition
+  definition: Hook que marca una actualización como no urgente e interrumpible
+    para que la interacción urgente no se bloquee.
+  see: []
+- term: useDeferredValue
+  aliases: []
+  definition: Hook que da una versión retrasada de un valor para la parte cara de
+    la interfaz.
+  see: []
+- term: Suspense
+  aliases: []
+  definition: Componente de React que muestra un fallback mientras su contenido
+    espera (código diferido o datos).
+  see: []
+- term: Activity
+  aliases: []
+  definition: Componente de React 19.2 que oculta parte de la interfaz conservando
+    su estado y bajando su prioridad.
+  see: []
+- term: Clickjacking
+  aliases: []
+  definition: Meter tu web en un iframe invisible de otra para engañar al usuario
+    y que pulse algo; se evita con frame-ancestors.
+  see: []
+- term: HSTS
+  aliases:
+    - Strict-Transport-Security
+  definition: Cabecera que obliga al navegador a usar siempre HTTPS con ese dominio.
+  see: []
+- term: Nonce
+  aliases:
+    - nonces
+  definition: Valor aleatorio por respuesta que la CSP exige en cada script
+    permitido; un script inyectado no lo conoce.
+  see: []
+- term: inert
+  aliases: []
+  definition: Atributo HTML que hace una zona no enfocable ni accesible, por
+    ejemplo el fondo detrás de un panel.
+  see: []
+- term: Combobox
+  aliases:
+    - autocompletar
+  definition: Input con una lista de opciones desplegable que se recorre con
+    flechas; patrón difícil, mejor de una librería probada.
+  see: []
+- term: Disclosure
+  aliases:
+    - patrón disclosure
+  definition: Botón con aria-expanded que muestra u oculta un panel; patrón
+    adecuado para la mayoría de menús de navegación.
+  see: []
+- term: forced-colors
+  aliases:
+    - alto contraste forzado
+  definition: Modo en el que el sistema impone una paleta propia (alto contraste
+    de Windows); los controles deben tener bordes reales.
+  see: []
+- term: i18n
+  aliases:
+    - internacionalización
+    - internacionalizar
+  definition: Preparar una app para cualquier idioma y región (textos, formatos,
+    dirección); l10n es adaptarla a uno concreto.
+  see: []
+- term: Intl
+  aliases: []
+  definition: API nativa para formatear fechas, números, monedas, listas, plurales
+    y ordenar texto según la locale.
+  see: []
+- term: ICU
+  aliases:
+    - mensajes ICU
+    - MessageFormat
+  definition: Formato de mensajes traducibles con variables, plurales y selección,
+    que cada idioma escribe completo.
+  see: []
+- term: Pseudolocalización
+  aliases: []
+  definition: Sustituir los textos por versiones alargadas y con acentos para
+    detectar textos sin traducir y diseños que se rompen.
+  see: []
+- term: RTL
+  aliases:
+    - derecha a izquierda
+  definition: Idiomas que se escriben de derecha a izquierda (árabe, hebreo); se
+    activan con dir="rtl".
+  see: []
+- term: hreflang
+  aliases: []
+  definition: Atributo que indica a los buscadores las versiones de una página en
+    otros idiomas.
+  see: []
+- term: ISO 8601
+  aliases:
+    - UTC
+  definition: Formato estándar de fechas (2026-11-29T09:30:00Z); conviene guardar
+    y transmitir en UTC.
   see: []

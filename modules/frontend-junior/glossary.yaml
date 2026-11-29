@@ -1,207 +1,765 @@
 - term: HTML semántico
   aliases:
-  - semántica
-  definition: Usar cada elemento HTML por su significado (nav, main, button, label…) y no solo por su aspecto.
+    - semántica
+  definition: Usar cada elemento HTML por su significado (nav, main, button,
+    label…) y no solo por su aspecto.
   see: []
 - term: Landmark
   aliases:
-  - landmarks
-  - regiones
-  definition: Región principal de la página (header, nav, main, aside, footer) por la que se puede navegar con lector de pantalla.
+    - landmarks
+    - regiones
+  definition: Región principal de la página (header, nav, main, aside, footer) por
+    la que se puede navegar con lector de pantalla.
   see: []
 - term: Lector de pantalla
   aliases:
-  - lectores de pantalla
-  - screen reader
-  definition: 'Software que lee en voz alta (o en braille) la interfaz usando el árbol de accesibilidad: NVDA, JAWS, VoiceOver, TalkBack.'
+    - lectores de pantalla
+    - screen reader
+  definition: "Software que lee en voz alta (o en braille) la interfaz usando el
+    árbol de accesibilidad: NVDA, JAWS, VoiceOver, TalkBack."
   see: []
 - term: Árbol de accesibilidad
   aliases: []
-  definition: 'Versión del DOM que el navegador expone a tecnologías de apoyo: rol, nombre y estado de cada elemento.'
+  definition: "Versión del DOM que el navegador expone a tecnologías de apoyo:
+    rol, nombre y estado de cada elemento."
   see: []
 - term: ARIA
   aliases:
-  - WAI-ARIA
-  - atributos ARIA
-  definition: Atributos (role, aria-label, aria-expanded…) que añaden semántica cuando HTML no alcanza; mal usados empeoran la accesibilidad.
+    - WAI-ARIA
+    - atributos ARIA
+  definition: Atributos (role, aria-label, aria-expanded…) que añaden semántica
+    cuando HTML no alcanza; mal usados empeoran la accesibilidad.
   see: []
 - term: Cascada
   aliases: []
-  definition: 'Algoritmo de CSS que decide qué declaración gana cuando varias aplican: origen e importancia, capas, especificidad y orden.'
+  definition: "Algoritmo de CSS que decide qué declaración gana cuando varias
+    aplican: origen e importancia, capas, especificidad y orden."
   see: []
 - term: Especificidad
   aliases: []
-  definition: Peso de un selector CSS (ids, clases/atributos/pseudoclases, elementos) que decide qué regla gana a igual origen y capa.
+  definition: Peso de un selector CSS (ids, clases/atributos/pseudoclases,
+    elementos) que decide qué regla gana a igual origen y capa.
   see: []
 - term: Box model
   aliases:
-  - modelo de caja
-  definition: Cada elemento es una caja de contenido + padding + border + margin; box-sizing decide qué mide width.
+    - modelo de caja
+  definition: Cada elemento es una caja de contenido + padding + border + margin;
+    box-sizing decide qué mide width.
   see: []
 - term: Flexbox
   aliases:
-  - flex
-  definition: Modelo de maquetación de CSS para distribuir elementos en una dimensión (fila o columna).
+    - flex
+  definition: Modelo de maquetación de CSS para distribuir elementos en una
+    dimensión (fila o columna).
   see: []
 - term: Grid
   aliases:
-  - CSS Grid
-  definition: Modelo de maquetación de CSS en dos dimensiones (filas y columnas) con plantillas y la unidad fr.
+    - CSS Grid
+  definition: Modelo de maquetación de CSS en dos dimensiones (filas y columnas)
+    con plantillas y la unidad fr.
   see: []
 - term: Media query
   aliases:
-  - media queries
-  definition: Regla CSS que aplica estilos según características de la ventana o del dispositivo (ancho, tema, movimiento).
+    - media queries
+  definition: Regla CSS que aplica estilos según características de la ventana o
+    del dispositivo (ancho, tema, movimiento).
   see: []
 - term: Container query
   aliases:
-  - container queries
-  definition: Regla CSS que aplica estilos según el tamaño del contenedor del componente, no de la ventana.
+    - container queries
+  definition: Regla CSS que aplica estilos según el tamaño del contenedor del
+    componente, no de la ventana.
   see: []
 - term: Mobile first
   aliases: []
-  definition: Escribir primero los estilos para pantallas pequeñas y añadir con min-width los de pantallas grandes.
+  definition: Escribir primero los estilos para pantallas pequeñas y añadir con
+    min-width los de pantallas grandes.
   see: []
 - term: Viewport
   aliases: []
-  definition: Área visible de la página en el navegador; la meta viewport controla cómo se escala en móviles.
+  definition: Área visible de la página en el navegador; la meta viewport controla
+    cómo se escala en móviles.
   see: []
 - term: DOM
   aliases:
-  - Document Object Model
-  definition: Árbol de objetos que representa la página y que JavaScript puede leer y modificar.
+    - Document Object Model
+  definition: Árbol de objetos que representa la página y que JavaScript puede
+    leer y modificar.
   see: []
 - term: Closure
   aliases:
-  - closures
-  - clausura
-  definition: Función que recuerda las variables del ámbito donde se creó aunque ese ámbito haya terminado.
+    - closures
+    - clausura
+  definition: Función que recuerda las variables del ámbito donde se creó aunque
+    ese ámbito haya terminado.
   see: []
 - term: Ámbito
   aliases:
-  - scope
-  - ámbito léxico
-  - ámbito de bloque
+    - scope
+    - ámbito léxico
+    - ámbito de bloque
   definition: Zona del código donde una variable existe y es accesible.
   see: []
 - term: Event loop
   aliases:
-  - bucle de eventos
-  definition: Mecanismo que, cuando la pila queda vacía, ejecuta las microtareas pendientes y luego la siguiente tarea, dejando pintar entre medias.
+    - bucle de eventos
+  definition: Mecanismo que, cuando la pila queda vacía, ejecuta las microtareas
+    pendientes y luego la siguiente tarea, dejando pintar entre medias.
   see: []
 - term: Promesa
   aliases:
-  - promesas
-  - Promise
-  definition: 'Objeto que representa un valor futuro: pendiente, cumplida con un valor o rechazada con un error.'
+    - promesas
+    - Promise
+  definition: "Objeto que representa un valor futuro: pendiente, cumplida con un
+    valor o rechazada con un error."
   see: []
 - term: Microtarea
   aliases:
-  - microtareas
-  definition: Callback de alta prioridad (then de promesas, código tras await) que se ejecuta antes de la siguiente tarea.
+    - microtareas
+  definition: Callback de alta prioridad (then de promesas, código tras await) que
+    se ejecuta antes de la siguiente tarea.
   see: []
 - term: async/await
   aliases:
-  - await
-  - async
-  definition: Sintaxis para escribir código con promesas como si fuera secuencial; await pausa la función, no el hilo.
+    - await
+    - async
+  definition: Sintaxis para escribir código con promesas como si fuera secuencial;
+    await pausa la función, no el hilo.
   see: []
 - term: Delegación de eventos
   aliases: []
-  definition: Escuchar un evento en un ancestro y averiguar con event.target qué hijo lo originó.
+  definition: Escuchar un evento en un ancestro y averiguar con event.target qué
+    hijo lo originó.
   see: []
 - term: Hilo principal
   aliases:
-  - main thread
-  definition: Hilo del navegador donde corre el JavaScript de la página y que además pinta y responde a la interacción.
+    - main thread
+  definition: Hilo del navegador donde corre el JavaScript de la página y que
+    además pinta y responde a la interacción.
   see: []
 - term: Web Worker
   aliases:
-  - Web Workers
-  - worker
-  definition: Hilo aparte del navegador para ejecutar JavaScript pesado sin bloquear el hilo principal.
+    - Web Workers
+    - worker
+  definition: Hilo aparte del navegador para ejecutar JavaScript pesado sin
+    bloquear el hilo principal.
   see: []
 - term: XSS
   aliases:
-  - Cross-Site Scripting
-  definition: Ataque que inyecta código en una página (p. ej. vía innerHTML con datos del usuario) para ejecutarlo en el navegador de otros.
+    - Cross-Site Scripting
+  definition: Ataque que inyecta código en una página (p. ej. vía innerHTML con
+    datos del usuario) para ejecutarlo en el navegador de otros.
   see: []
 - term: fetch
   aliases: []
-  definition: API del navegador para hacer peticiones HTTP que devuelve una promesa con la respuesta.
+  definition: API del navegador para hacer peticiones HTTP que devuelve una
+    promesa con la respuesta.
   see: []
 - term: Código de estado
   aliases:
-  - códigos de estado
-  - status code
-  definition: 'Número de tres cifras de una respuesta HTTP: 2xx éxito, 3xx redirección, 4xx error del cliente, 5xx error del servidor.'
+    - códigos de estado
+    - status code
+  definition: "Número de tres cifras de una respuesta HTTP: 2xx éxito, 3xx
+    redirección, 4xx error del cliente, 5xx error del servidor."
   see: []
 - term: CORS
   aliases:
-  - Cross-Origin Resource Sharing
-  definition: Mecanismo por el que un servidor permite, con cabeceras, que páginas de otro origen lean sus respuestas.
+    - Cross-Origin Resource Sharing
+  definition: Mecanismo por el que un servidor permite, con cabeceras, que páginas
+    de otro origen lean sus respuestas.
   see: []
 - term: Mismo origen
   aliases:
-  - otro origen
-  - política del mismo origen
-  definition: Combinación de esquema, dominio y puerto de una URL; la base de las reglas de seguridad del navegador.
+    - otro origen
+    - política del mismo origen
+  definition: Combinación de esquema, dominio y puerto de una URL; la base de las
+    reglas de seguridad del navegador.
   see: []
 - term: Debounce
   aliases: []
-  definition: Esperar a que pare una ráfaga de eventos (p. ej. teclear) antes de ejecutar la acción.
+  definition: Esperar a que pare una ráfaga de eventos (p. ej. teclear) antes de
+    ejecutar la acción.
   see: []
 - term: AbortController
   aliases: []
-  definition: API para cancelar operaciones asíncronas como peticiones fetch que ya no interesan.
+  definition: API para cancelar operaciones asíncronas como peticiones fetch que
+    ya no interesan.
   see: []
 - term: Git
   aliases: []
-  definition: Sistema de control de versiones distribuido que guarda la historia de un proyecto como commits.
+  definition: Sistema de control de versiones distribuido que guarda la historia
+    de un proyecto como commits.
   see: []
 - term: Commit
   aliases:
-  - commits
+    - commits
   definition: Instantánea de cambios en Git con autor, fecha y mensaje.
   see: []
 - term: Rama
   aliases:
-  - ramas
-  - branch
+    - ramas
+    - branch
   definition: Línea de desarrollo independiente en Git que luego se integra en otra.
   see: []
 - term: Conflicto
   aliases:
-  - conflictos
-  - conflicto de merge
-  definition: Situación en la que dos ramas cambian las mismas líneas y Git necesita que una persona decida el resultado.
+    - conflictos
+    - conflicto de merge
+  definition: Situación en la que dos ramas cambian las mismas líneas y Git
+    necesita que una persona decida el resultado.
   see: []
 - term: WCAG
   aliases:
-  - WCAG 2.2
-  definition: Pautas de Accesibilidad para el Contenido Web del W3C; el nivel AA es el exigido habitualmente.
+    - WCAG 2.2
+  definition: Pautas de Accesibilidad para el Contenido Web del W3C; el nivel AA
+    es el exigido habitualmente.
   see: []
 - term: Contraste
   aliases:
-  - relación de contraste
-  definition: Diferencia de luminancia entre texto y fondo; WCAG AA pide 4,5:1 en texto normal y 3:1 en grande.
+    - relación de contraste
+  definition: Diferencia de luminancia entre texto y fondo; WCAG AA pide 4,5:1 en
+    texto normal y 3:1 en grande.
   see: []
 - term: Foco
   aliases:
-  - foco visible
-  - focus
+    - foco visible
+    - focus
   definition: Indicador del elemento que recibe la entrada del teclado; debe verse siempre.
   see: []
 - term: SEO
   aliases: []
-  definition: 'Optimización para buscadores: que las páginas se entiendan e indexen bien.'
+  definition: "Optimización para buscadores: que las páginas se entiendan e indexen bien."
   see: []
 - term: srcset
   aliases:
-  - sizes
-  definition: Atributos de img que ofrecen varias resoluciones para que el navegador descargue la adecuada.
+    - sizes
+  definition: Atributos de img que ofrecen varias resoluciones para que el
+    navegador descargue la adecuada.
   see: []
 - term: rem
   aliases: []
-  definition: Unidad CSS relativa al tamaño de letra raíz; respeta el tamaño que elige el usuario.
+  definition: Unidad CSS relativa al tamaño de letra raíz; respeta el tamaño que
+    elige el usuario.
+  see: []
+- term: DNS
+  aliases: []
+  definition: Sistema que traduce un nombre de dominio (tienda.com) a la dirección
+    IP del servidor; sus respuestas se cachean durante un TTL.
+  see: []
+- term: TLS
+  aliases:
+    - HTTPS
+    - handshake TLS
+  definition: Protocolo que cifra la conexión y verifica el certificado del
+    servidor; es la "S" de HTTPS.
+  see: []
+- term: CSSOM
+  aliases: []
+  definition: Árbol con todas las reglas CSS que aplican a la página; el navegador
+    lo necesita completo, junto al DOM, antes de pintar.
+  see: []
+- term: Ruta crítica de renderizado
+  aliases:
+    - critical rendering path
+  definition: "Pasos del navegador desde el HTML hasta los píxeles: DOM, CSSOM,
+    render tree, layout, paint y composición."
+  see: []
+- term: Layout thrashing
+  aliases:
+    - reflow forzado
+  definition: Alternar escrituras de estilo y lecturas de geometría (offsetHeight)
+    en un bucle, obligando a recalcular el layout una y otra vez.
+  see: []
+- term: Paint
+  aliases:
+    - repintado
+  definition: Fase en la que el navegador rellena los píxeles de cada caja (texto,
+    colores, bordes, sombras).
+  see: []
+- term: Cache-Control
+  aliases:
+    - caché HTTP
+  definition: Cabecera HTTP con la que el servidor dice cuánto tiempo y cómo puede
+    reutilizarse una respuesta (max-age, no-cache, immutable).
+  see: []
+- term: defer
+  aliases: []
+  definition: "Atributo de script: defer descarga en paralelo y ejecuta al
+    terminar el parseo, en orden; async ejecuta en cuanto llega, sin orden."
+  see: []
+- term: AVIF
+  aliases:
+    - WebP
+  definition: Formatos modernos de imagen (AVIF y WebP) que pesan bastante menos
+    que JPEG o PNG con calidad parecida.
+  see: []
+- term: Lazy loading
+  aliases:
+    - carga perezosa
+    - loading="lazy"
+  definition: Retrasar la descarga de un recurso (imagen, iframe, módulo) hasta
+    que hace falta, por ejemplo al acercarse a la vista.
+  see: []
+- term: fetchpriority
+  aliases: []
+  definition: Atributo que indica al navegador la prioridad de descarga de un
+    recurso; high en la imagen principal acelera el LCP.
+  see: []
+- term: font-display
+  aliases: []
+  definition: Propiedad de @font-face que decide qué se ve mientras carga una
+    fuente web; swap muestra texto con una fuente del sistema.
+  see: []
+- term: Custom property
+  aliases:
+    - custom properties
+    - variables CSS
+    - variable CSS
+  definition: Variable de CSS (--nombre) que existe en tiempo de ejecución, se
+    hereda y se lee con var().
+  see: []
+- term: Capa de cascada
+  aliases:
+    - "@layer"
+    - capas de cascada
+  definition: Grupo de reglas declarado con @layer; entre capas gana la declarada
+    después, sin importar la especificidad.
+  see: []
+- term: :has()
+  aliases:
+    - selector padre
+  definition: Pseudoclase que selecciona un elemento si contiene (o va seguido de)
+    algo que cumple el selector interior.
+  see: []
+- term: :focus-visible
+  aliases: []
+  definition: Pseudoclase que coincide cuando el foco debe mostrarse (normalmente
+    al navegar con teclado), no al hacer clic con el ratón.
+  see: []
+- term: Propiedad lógica
+  aliases:
+    - propiedades lógicas
+  definition: Propiedad CSS que usa inicio/fin del texto (margin-inline,
+    padding-block) en vez de izquierda/derecha; se adapta a idiomas RTL.
+  see: []
+- term: prefers-reduced-motion
+  aliases:
+    - movimiento reducido
+  definition: Media query que indica que la persona pidió en su sistema reducir
+    animaciones; hay que quitar el movimiento grande.
+  see: []
+- term: clamp()
+  aliases: []
+  definition: "Función CSS clamp(mínimo, preferido, máximo): un valor que crece
+    con la ventana pero sin salirse de los límites."
+  see: []
+- term: minmax()
+  aliases: []
+  definition: Función de Grid que define una pista que nunca baja del mínimo ni
+    pasa del máximo, como minmax(15rem, 1fr).
+  see: []
+- term: Subgrid
+  aliases: []
+  definition: Valor de Grid que hace que un elemento hijo use las filas o columnas
+    de la rejilla padre para alinear su contenido.
+  see: []
+- term: Diseño intrínseco
+  aliases: []
+  definition: Layout que se adapta según el contenido y el espacio (auto-fill,
+    wrap, minmax) sin depender de breakpoints fijos.
+  see: []
+- term: Mejora progresiva
+  aliases:
+    - progressive enhancement
+  definition: Construir primero lo que funciona en todas partes y añadir mejoras
+    donde el navegador las soporta.
+  see: []
+- term: Coerción de tipos
+  aliases:
+    - coerción
+    - conversión implícita
+  definition: Conversión automática de un tipo a otro que hace JavaScript, por
+    ejemplo con == o al sumar un número y un string.
+  see: []
+- term: Hoisting
+  aliases:
+    - elevación
+  definition: Comportamiento por el que las declaraciones se procesan antes de
+    ejecutar el código de su ámbito.
+  see: []
+- term: Zona muerta temporal
+  aliases:
+    - TDZ
+  definition: Tramo entre el inicio del bloque y la declaración de un let/const en
+    el que usar la variable lanza un error.
+  see: []
+- term: Falsy
+  aliases:
+    - truthy
+  definition: 'Valores que se tratan como false en una condición: false, 0, "",
+    null, undefined y NaN; el resto son truthy.'
+  see: []
+- term: Función pura
+  aliases:
+    - funciones puras
+  definition: Función que con la misma entrada devuelve siempre la misma salida y
+    no produce efectos secundarios.
+  see: []
+- term: Optional chaining
+  aliases:
+    - encadenamiento opcional
+  definition: Operador ?. que devuelve undefined en vez de lanzar un error si la
+    parte anterior es null o undefined.
+  see: []
+- term: Desestructuración
+  aliases:
+    - destructuring
+  definition: Sintaxis para extraer propiedades de un objeto o elementos de un
+    array en variables, con valores por defecto.
+  see: []
+- term: Spread
+  aliases:
+    - operador spread
+  definition: Operador ... que expande un array u objeto (spread) o recoge el
+    resto de elementos en uno nuevo (rest).
+  see: []
+- term: Inmutabilidad
+  aliases:
+    - inmutable
+    - no mutar
+  definition: No modificar un valor existente sino crear uno nuevo con los
+    cambios; React depende de ello para detectar cambios.
+  see: []
+- term: Función de orden superior
+  aliases:
+    - funciones de orden superior
+  definition: Función que recibe o devuelve otras funciones, como map,
+    addEventListener o debounce.
+  see: []
+- term: Callback
+  aliases:
+    - callbacks
+  definition: Función que se pasa a otra para que la llame más tarde, por ejemplo
+    cuando termina una operación o llega un evento.
+  see: []
+- term: Pila de llamadas
+  aliases:
+    - call stack
+  definition: Registro de las funciones que se están ejecutando, una dentro de
+    otra; el event loop espera a que quede vacía.
+  see: []
+- term: Stack trace
+  aliases:
+    - traza de pila
+  definition: Lista de llamadas que llevó hasta un error, con archivo y línea; la
+    primera línea de tu código es donde empezar.
+  see: []
+- term: Condición de carrera
+  aliases:
+    - race condition
+  definition: Fallo que depende del orden en que terminan operaciones
+    concurrentes, como una respuesta vieja que pisa a una nueva.
+  see: []
+- term: Idempotente
+  aliases:
+    - idempotencia
+  definition: Operación que, repetida, deja el mismo resultado que hecha una vez
+    (GET, PUT, DELETE); POST normalmente no lo es.
+  see: []
+- term: Preflight
+  aliases:
+    - petición preflight
+  definition: Petición OPTIONS que el navegador envía antes de una petición CORS
+    no simple para preguntar si está permitida.
+  see: []
+- term: Backoff
+  aliases:
+    - backoff exponencial
+  definition: Esperar cada vez más entre reintentos (1 s, 2 s, 4 s…) para no
+    saturar un servicio que está fallando.
+  see: []
+- term: localStorage
+  aliases: []
+  definition: Almacén síncrono de strings por origen (~5 MB) que persiste hasta
+    que se borra y se comparte entre pestañas.
+  see: []
+- term: sessionStorage
+  aliases: []
+  definition: Como localStorage pero solo vive mientras dura la pestaña y no se
+    comparte con otras.
+  see: []
+- term: IndexedDB
+  aliases: []
+  definition: Base de datos asíncrona del navegador, con índices y transacciones,
+    para mucho volumen o uso sin conexión.
+  see: []
+- term: Cookie
+  aliases:
+    - cookies
+  definition: Dato pequeño que el navegador guarda por dominio y envía en cada
+    petición a ese dominio; se usa sobre todo para la sesión.
+  see: []
+- term: Node.js
+  aliases:
+    - Node
+  definition: Entorno que ejecuta JavaScript fuera del navegador; en frontend se
+    usa para herramientas (servidor de desarrollo, build, tests).
+  see: []
+- term: npm
+  aliases:
+    - pnpm
+    - yarn
+  definition: Gestor de paquetes de JavaScript; instala dependencias en
+    node_modules y ejecuta los scripts del package.json.
+  see: []
+- term: package.json
+  aliases: []
+  definition: Archivo de un proyecto JavaScript con su nombre, scripts y
+    dependencias con sus rangos de versión.
+  see: []
+- term: Lockfile
+  aliases:
+    - package-lock.json
+    - pnpm-lock.yaml
+  definition: Archivo que fija la versión exacta de cada dependencia instalada
+    para que todos instalen lo mismo; se sube al repositorio.
+  see: []
+- term: Vite
+  aliases: []
+  definition: Herramienta de desarrollo y build que sirve módulos ES en desarrollo
+    con recarga instantánea y genera un build optimizado.
+  see: []
+- term: HMR
+  aliases:
+    - hot module replacement
+  definition: Reemplazo en caliente de módulos; actualiza en el navegador el
+    código que cambias sin recargar la página entera.
+  see: []
+- term: Variable de entorno
+  aliases:
+    - variables de entorno
+    - .env
+  definition: Valor de configuración que se pasa al programa desde fuera del
+    código; los secretos nunca van en .env subido al repo.
+  see: []
+- term: Typosquatting
+  aliases: []
+  definition: Publicar paquetes con nombres casi iguales a los populares para que
+    alguien los instale por error.
+  see: []
+- term: ESLint
+  aliases:
+    - linter
+  definition: Herramienta que analiza el código y avisa de errores probables y
+    malas prácticas según reglas configurables.
+  see: []
+- term: Prettier
+  aliases:
+    - formateador
+  definition: Formateador automático de código que deja el estilo igual para todo
+    el equipo.
+  see: []
+- term: DevTools
+  aliases:
+    - herramientas de desarrollo
+  definition: Herramientas del navegador (F12) para inspeccionar el DOM y el CSS,
+    la consola, la red, depurar y medir rendimiento.
+  see: []
+- term: Breakpoint
+  aliases:
+    - breakpoints
+    - punto de interrupción
+  definition: Marca que pausa la ejecución en una línea para ver variables y
+    avanzar paso a paso; también condicional o por evento.
+  see: []
+- term: git bisect
+  aliases:
+    - bisección
+  definition: Búsqueda binaria en la historia de commits para encontrar cuál
+    introdujo un fallo.
+  see: []
+- term: Staging
+  aliases:
+    - área de preparación
+    - git add
+  definition: Zona intermedia de Git donde se prepara lo que entrará en el
+    siguiente commit.
+  see: []
+- term: Rebase
+  aliases:
+    - git rebase
+  definition: Reaplicar los commits de una rama encima de otra para obtener una
+    historia lineal; cambia los hashes de esos commits.
+  see: []
+- term: Merge
+  aliases:
+    - git merge
+  definition: Unir la historia de dos ramas, normalmente con un commit de unión
+    que conserva lo ocurrido.
+  see: []
+- term: Conventional Commits
+  aliases: []
+  definition: "Convención de mensajes de commit con prefijo de tipo: feat, fix,
+    docs, refactor…"
+  see: []
+- term: reflog
+  aliases:
+    - git reflog
+  definition: Registro local de adónde apuntó cada rama; permite recuperar commits
+    que parecen perdidos.
+  see: []
+- term: POUR
+  aliases: []
+  definition: "Los cuatro principios de WCAG: Perceptible, Operable, Comprensible
+    y Robusto."
+  see: []
+- term: Trampa de foco
+  aliases:
+    - trampa de teclado
+  definition: Zona de la que no se puede salir con el teclado; es un fallo grave
+    salvo en un modal que se cierra con Escape.
+  see: []
+- term: Tamaño de objetivo
+  aliases:
+    - objetivo táctil
+    - objetivos táctiles
+  definition: Área clicable de un control; WCAG 2.2 AA pide al menos 24×24 px o
+    espacio suficiente alrededor.
+  see: []
+- term: Nombre accesible
+  aliases: []
+  definition: Texto con el que las tecnologías de apoyo anuncian un elemento (de
+    su label, contenido, alt o aria-label).
+  see: []
+- term: Enlace de salto
+  aliases:
+    - saltar al contenido
+    - skip link
+  definition: Primer enlace de la página, visible al recibir foco, que lleva
+    directamente al contenido principal.
+  see: []
+- term: Componente
+  aliases:
+    - componentes
+  definition: Pieza reutilizable de interfaz; en React, una función que recibe
+    props y devuelve lo que se pinta.
+  see: []
+- term: JSX
+  aliases: []
+  definition: Sintaxis parecida a HTML dentro de JavaScript que React convierte en
+    llamadas que describen la interfaz.
+  see: []
+- term: Hook
+  aliases:
+    - hooks
+  definition: Función de React que empieza por use (useState, useEffect…) y solo
+    se llama en el nivel superior del componente.
+  see: []
+- term: useState
+  aliases: []
+  definition: Hook que guarda un valor de estado del componente y devuelve el
+    valor actual y la función para cambiarlo.
+  see: []
+- term: Formulario controlado
+  aliases:
+    - input controlado
+    - componente controlado
+  definition: Campo cuyo valor viene del estado de React y se actualiza en cada
+    cambio con onChange.
+  see: []
+- term: Elevar el estado
+  aliases:
+    - lifting state up
+  definition: Mover un estado al ancestro común de los componentes que lo
+    necesitan y pasarlo como props.
+  see: []
+- term: INP
+  aliases:
+    - Interaction to Next Paint
+  definition: Latencia de las interacciones hasta el siguiente pintado durante
+    toda la visita; bueno ≤ 200 ms. Sustituyó a FID en 2024.
+  see: []
+- term: LCP
+  aliases:
+    - Largest Contentful Paint
+  definition: Tiempo hasta que se pinta el elemento más grande visible; bueno ≤ 2,5 s.
+  see: []
+- term: CLS
+  aliases:
+    - Cumulative Layout Shift
+  definition: Medida de cuánto se mueve el contenido de forma inesperada; bueno ≤ 0,1.
+  see: []
+- term: Región live
+  aliases:
+    - aria-live
+    - regiones live
+  definition: Zona cuyo cambio de contenido anuncia el lector de pantalla sin
+    mover el foco.
+  see: []
+- term: HttpOnly
+  aliases: []
+  definition: Atributo de cookie que impide leerla desde JavaScript.
+  see: []
+- term: SameSite
+  aliases: []
+  definition: Atributo de cookie que limita su envío en peticiones desde otros
+    sitios (Lax, Strict, None).
+  see: []
+- term: Módulos ES
+  aliases:
+    - ESM
+    - módulos ES nativos
+  definition: Sistema estándar de módulos de JavaScript con import/export estáticos.
+  see: []
+- term: Source map
+  aliases:
+    - source maps
+  definition: Archivo que relaciona el código generado con el original para
+    depurar y leer errores.
+  see: []
+- term: Lighthouse
+  aliases: []
+  definition: Herramienta de laboratorio que audita rendimiento, accesibilidad y
+    buenas prácticas de una página.
+  see: []
+- term: Props
+  aliases:
+    - prop
+  definition: Datos de solo lectura que un componente recibe de su padre.
+  see: []
+- term: React
+  aliases: []
+  definition: Librería para construir interfaces como funciones del estado, con
+    componentes y reconciliación del DOM.
+  see: []
+- term: Key
+  aliases:
+    - keys
+  definition: Identificador estable de cada elemento de una lista para que React
+    conserve su estado entre renders.
+  see: []
+- term: Re-render
+  aliases:
+    - re-renders
+    - renderizado
+  definition: Volver a ejecutar un componente para obtener la nueva descripción de
+    la UI tras un cambio.
+  see: []
+- term: useEffect
+  aliases:
+    - efecto
+    - efectos
+  definition: Hook de React para sincronizar un componente con un sistema externo,
+    con dependencias y función de limpieza.
+  see: []
+- term: TTFB
+  aliases:
+    - Time To First Byte
+  definition: Tiempo hasta que llega el primer byte de la respuesta del servidor.
+  see: []
+- term: Versionado semántico
+  aliases:
+    - semver
+  definition: "Esquema MAYOR.MENOR.PARCHE: cambios incompatibles suben MAYOR,
+    nuevas funciones MENOR y correcciones PARCHE."
   see: []

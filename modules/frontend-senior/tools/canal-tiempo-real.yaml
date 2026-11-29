@@ -1,0 +1,58 @@
+id: canal-tiempo-real
+title: ¿Qué técnica de tiempo real necesito?
+summary: Asistente para elegir la opción más simple entre revalidar, polling,
+  SSE, WebSocket y CRDT.
+builder: decision
+topics:
+  - tiempo-real-y-offline
+  - system-design-casos-resueltos
+start: inmediato
+nodes:
+  - id: inmediato
+    question: ¿El usuario necesita ver los cambios en segundos?
+    options:
+      - label: No
+        result: revalidar
+      - label: Sí
+        next: direccion
+  - id: direccion
+    question: ¿El cliente también envía mucho y con baja latencia (chat, juego,
+      presencia)?
+    options:
+      - label: No, solo empuja el servidor
+        result: sse
+      - label: Sí
+        next: colaboracion
+  - id: colaboracion
+    question: ¿Varias personas editan el mismo contenido a la vez, quizá sin conexión?
+    options:
+      - label: Sí
+        result: crdt
+      - label: No
+        result: websocket
+results:
+  - id: revalidar
+    title: Revalidar al enfocar o polling
+    why: Lo más simple y barato; suficiente cuando los datos cambian poco o no hace
+      falta inmediatez.
+    see:
+      - tiempo-real-y-offline
+  - id: sse
+    title: Server-Sent Events
+    why: Empuje del servidor sobre HTTP con reconexión incluida; que el evento diga
+      qué cambió y la app invalide su caché.
+    see:
+      - tiempo-real-y-offline
+  - id: websocket
+    title: WebSocket con reconexión, latidos y resincronización
+    why: Canal bidireccional de baja latencia; exige backoff con jitter, heartbeat,
+      ids de mensaje y autorización por suscripción.
+    see:
+      - tiempo-real-y-offline
+  - id: crdt
+    title: CRDT sobre WebSocket con réplica en IndexedDB
+    why: Las ediciones concurrentes se fusionan sin conflictos y convergen también
+      tras trabajar sin conexión.
+    see:
+      - tiempo-real-y-offline
+      - system-design-casos-resueltos

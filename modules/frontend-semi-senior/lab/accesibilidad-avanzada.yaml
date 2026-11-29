@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: Es de los patrones más difíciles (foco activo, opciones anunciadas, teclado, estados) y varía entre lectores. Usa una librería accesible probada y verifícala con NVDA y VoiceOver; si lo haces tú, sigue la APG paso a paso.
     uses: []
+  - q: ¿Por qué no usar role="menu" para el menú de navegación del sitio?
+    kind: error-comun
+    a: '`role="menu"` es para menús de **aplicación** (como los de un editor): el lector cambia de modo y espera navegación con flechas, sin Tab, y anuncia "menú" con opciones. En una navegación de enlaces eso confunde y rompe expectativas. Basta un `<nav>` con una lista de enlaces y, si se despliega, un botón con `aria-expanded` (patrón disclosure).'
+    uses: []
+  - q: ¿Qué pasa si montas la región live en el mismo render en que aparece su mensaje?
+    kind: que-pasa-si
+    a: 'Muchos lectores de pantalla **no anuncian** el mensaje: necesitan que la región exista en el DOM **antes** para detectar el cambio de contenido. Renderiza el contenedor con `role="status"` desde el principio (vacío) y cambia solo su texto cuando haya algo que anunciar.'
+    uses: []
 sims: []

@@ -1,0 +1,26 @@
+questions:
+  - q: ¿Por qué la CI debe ejecutar tsc --noEmit si el build ya pasa?
+    kind: por-que
+    a: "Porque la mayoría de bundlers (Vite, esbuild, SWC) **solo quitan los tipos**, no los comprueban: un error de tipos puede llegar a producción con el build en verde. `tsc --noEmit` revisa los tipos de todo el proyecto sin generar archivos y debe ser una comprobación obligatoria del PR."
+    uses: []
+  - q: Compara lo que debe hacer ESLint y lo que debe hacer Prettier.
+    kind: comparar
+    a: "**ESLint** busca **errores probables y malas prácticas**: dependencias de hooks, promesas sin manejar, variables sin usar, problemas de accesibilidad. **Prettier** se ocupa solo del **formato** (comillas, saltos, sangría). Meter reglas de estilo en ESLint las hace pelear con Prettier; cada herramienta a lo suyo."
+    uses: []
+  - q: ¿Qué pasa si los hooks de pre-commit tardan un minuto?
+    kind: que-pasa-si
+    a: "La gente empieza a saltarlos con `--no-verify` y dejan de proteger nada. El pre-commit debe tardar **segundos**: lint y formato solo de los archivos preparados (lint-staged). Lo lento (tests completos, build, e2e) va a la CI, que es obligatoria para hacer merge."
+    uses: []
+  - q: ¿Qué aporta un entorno de preview por PR?
+    kind: por-que
+    a: Cada PR tiene una **URL desplegada** donde diseño, producto y QA prueban el cambio real **antes de integrarlo**; los e2e pueden ejecutarse contra ella y la revisión puede decir "lo probé en la preview". Detecta problemas que no aparecen en local (build de producción, rutas, variables de entorno) y acorta el ciclo de feedback.
+    uses: []
+  - q: En una revisión, ¿qué deberías mirar que una herramienta automática no ve?
+    kind: aplicar
+    a: Si resuelve el **problema correcto**, si hay una solución más simple o una pieza existente, **casos límite** (vacío, error, lento, sin permisos, textos largos), accesibilidad (teclado, nombres, foco), rendimiento (dependencias pesadas, cascadas de peticiones), seguridad (HTML sin sanear, datos en URLs) y si los tests prueban **comportamiento**.
+    uses: []
+  - q: "Error común: una CI que tarda 40 minutos."
+    kind: error-comun
+    a: "Con 40 minutos la gente deja de esperar, amontona cambios en PRs enormes y los fallos se descubren tarde. Paraleliza trabajos independientes, cachea dependencias y builds, ejecuta solo lo afectado por el cambio en monorepos y separa los e2e largos. Objetivo razonable: menos de unos **10 minutos** para el feedback principal."
+    uses: []
+sims: []

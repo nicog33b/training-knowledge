@@ -1,0 +1,92 @@
+id: necesito-un-efecto
+title: ¿Necesito un useEffect?
+summary: Asistente para decidir si una lógica va en un efecto, en el render, en
+  el manejador del evento o en otra herramienta.
+builder: decision
+topics:
+  - efectos-y-sincronizacion
+  - hooks-y-composicion
+start: externo
+nodes:
+  - id: externo
+    question: ¿Sincroniza el componente con algo externo a React (conexión,
+      suscripción, temporizador, widget no React)?
+    options:
+      - label: Sí
+        next: suscripcion
+      - label: No
+        next: evento
+  - id: suscripcion
+    question: ¿Es leer un valor de una fuente externa que avisa de cambios (store,
+      matchMedia, navigator.onLine)?
+    options:
+      - label: Sí
+        result: sync
+      - label: No
+        result: efecto
+  - id: evento
+    question: ¿Ocurre porque el usuario hizo algo (clic, envío, tecla)?
+    options:
+      - label: Sí
+        result: manejador
+      - label: No
+        next: derivar
+  - id: derivar
+    question: ¿Se puede calcular a partir de props, estado o context?
+    options:
+      - label: Sí
+        result: render
+      - label: No
+        next: reset
+  - id: reset
+    question: ¿Quieres reiniciar el estado del componente cuando cambia una prop
+      (por ejemplo el id)?
+    options:
+      - label: Sí
+        result: key
+      - label: No
+        next: datos
+  - id: datos
+    question: ¿Es cargar datos del servidor?
+    options:
+      - label: Sí
+        result: datos
+      - label: No
+        result: efecto
+results:
+  - id: efecto
+    title: useEffect con limpieza y dependencias completas
+    why: Sincronizar con un sistema externo mientras se cumplen las dependencias,
+      deshaciéndolo en la limpieza.
+    see:
+      - efectos-y-sincronizacion
+  - id: sync
+    title: useSyncExternalStore
+    why: Suscripción segura a una fuente externa, sin efectos ni estados
+      intermedios.
+    see:
+      - hooks-y-composicion
+  - id: manejador
+    title: En el manejador del evento
+    why: La lógica que provoca el usuario va con la acción, no en un efecto que
+      vigila un estado.
+    see:
+      - efectos-y-sincronizacion
+  - id: render
+    title: Calcularlo en el render (useMemo si es caro)
+    why: Un dato derivado no es estado ni necesita efecto; evita renders extra y
+      desincronización.
+    see:
+      - react-modelo-mental
+  - id: key
+    title: Cambiar la key del componente
+    why: Una key distinta monta el componente de cero sin limpiar estado a mano.
+    see:
+      - react-modelo-mental
+  - id: datos
+    title: Librería de datos del servidor o loader de la ruta
+    why: Caché, deduplicación, cancelación y revalidación ya resueltas; un efecto a
+      mano se queda corto.
+    see:
+      - estado-y-datos-del-servidor
+      - routing-y-navegacion

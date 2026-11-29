@@ -1,7 +1,7 @@
 {
   "id": "frontend-junior",
   "title": "Frontend Developer · Junior",
-  "summary": "Lo que un frontend junior debe dominar para trabajar en un equipo: HTML semántico, CSS de maquetación, JavaScript del navegador, asincronía, HTTP, Git y accesibilidad básica.",
+  "summary": "Lo que un junior debe dominar en un equipo: cómo pinta el navegador, HTML y formularios, CSS moderno y responsive, JavaScript y asincronía, HTTP, npm, DevTools, Git, accesibilidad y primeros pasos con React.",
   "kind": "framework",
   "tags": [
     "frontend",
@@ -11,28 +11,113 @@
   ],
   "topics": [
     {
-      "id": "html-semantico",
-      "title": "HTML semántico",
-      "summary": "Elegir el elemento por su significado (header, nav, main, button, label…): accesibilidad, SEO y comportamiento gratis del navegador.",
+      "id": "como-funciona-la-web",
+      "title": "Cómo funciona la web y cómo pinta el navegador",
+      "summary": "De la URL a los píxeles: DNS, HTTP, el navegador construye DOM y CSSOM, layout, paint y composición; qué bloquea el renderizado y por qué importa.",
       "order": 1,
       "requires": [],
       "section": "web-base",
       "status": "done",
-      "words": 237,
+      "words": 689,
+      "headings": [
+        "Cómo funciona la web y cómo pinta el navegador",
+        "De la URL a la respuesta",
+        "Del HTML a los píxeles: la ruta crítica de renderizado",
+        "Por qué te importa",
+        "Caché: la petición más rápida es la que no se hace",
+        "Cliente y servidor",
+        "Errores comunes",
+        "En resumen"
+      ],
+      "terms": [
+        "codigo-de-estado",
+        "cookie",
+        "cssom",
+        "devtools",
+        "dns",
+        "dom",
+        "hilo-principal",
+        "http",
+        "latencia",
+        "layout-thrashing",
+        "lcp",
+        "paint",
+        "re-render",
+        "ruta-critica-de-renderizado",
+        "tls",
+        "ttfb",
+        "ttl"
+      ],
+      "questions": 6,
+      "sims": [
+        "clasificar:que-fase-dispara"
+      ],
+      "tools": []
+    },
+    {
+      "id": "html-semantico",
+      "title": "HTML semántico",
+      "summary": "Elegir el elemento por su significado (header, nav, main, button, label…): accesibilidad, SEO y comportamiento gratis del navegador.",
+      "order": 2,
+      "requires": [],
+      "section": "web-base",
+      "status": "done",
+      "words": 570,
       "headings": [
         "HTML semántico",
-        "Estructura de la página",
-        "Elementos interactivos de verdad",
-        "Imágenes y medios",
-        "Por qué importa"
+        "Por qué importa",
+        "La estructura de una página",
+        "Encabezados: el índice de la página",
+        "Enlace o botón",
+        "Elementos que conviene conocer",
+        "ARIA: la primera regla es no usarlo",
+        "Errores comunes",
+        "En resumen"
       ],
       "terms": [
         "arbol-de-accesibilidad",
         "aria",
+        "foco",
         "html-semantico",
         "landmark",
         "lector-de-pantalla",
         "seo"
+      ],
+      "questions": 8,
+      "sims": [],
+      "tools": [
+        "checklist:checklist-junior-pr"
+      ]
+    },
+    {
+      "id": "formularios-html",
+      "title": "Formularios HTML",
+      "summary": "Inputs con el tipo correcto, label, fieldset, validación nativa, autocomplete, mensajes de error accesibles y enviar con FormData.",
+      "order": 3,
+      "requires": [
+        "html-semantico"
+      ],
+      "section": "web-base",
+      "status": "done",
+      "words": 600,
+      "headings": [
+        "Formularios HTML",
+        "La pieza básica: label + input",
+        "Agrupar opciones",
+        "Validación nativa",
+        "Mensajes de error accesibles",
+        "Enviar el formulario",
+        "Buenas prácticas de diseño",
+        "Errores comunes",
+        "En resumen"
+      ],
+      "terms": [
+        "contraste",
+        "foco",
+        "json",
+        "nombre-accesible",
+        "tamano-de-objetivo",
+        "wcag"
       ],
       "questions": 6,
       "sims": [],
@@ -41,53 +126,104 @@
       ]
     },
     {
-      "id": "cascada-y-especificidad",
-      "title": "La cascada, la especificidad y el box model",
-      "summary": "Por qué un estilo gana a otro (origen, especificidad, orden), herencia, box-sizing y cómo evitar guerras de !important.",
-      "order": 2,
+      "id": "imagenes-y-multimedia",
+      "title": "Imágenes, fuentes y multimedia",
+      "summary": "Formatos (AVIF, WebP, SVG), srcset y sizes, width/height contra saltos de diseño, lazy loading, fuentes web con font-display y vídeo accesible.",
+      "order": 4,
       "requires": [],
       "section": "web-base",
       "status": "done",
-      "words": 260,
+      "words": 622,
       "headings": [
-        "La cascada, la especificidad y el box model",
-        "Quién gana",
-        "Mantenerla baja",
-        "Herencia",
-        "El box model",
-        "Depurar"
+        "Imágenes, fuentes y multimedia",
+        "Elegir formato",
+        "Texto alternativo",
+        "Imágenes responsive: srcset y sizes",
+        "width y height: contra los saltos de diseño",
+        "Carga diferida y prioridad",
+        "Fuentes web",
+        "Vídeo y audio",
+        "Iconos",
+        "Errores comunes",
+        "En resumen"
       ],
       "terms": [
-        "box-model",
-        "cascada",
-        "especificidad"
+        "avif",
+        "cls",
+        "srcset"
       ],
       "questions": 6,
       "sims": [],
       "tools": []
     },
     {
-      "id": "flexbox-y-grid",
-      "title": "Maquetación con Flexbox y Grid",
-      "summary": "Flexbox para una dimensión, Grid para dos; alinear, repartir espacio y plantillas sin hacks.",
-      "order": 3,
+      "id": "cascada-y-especificidad",
+      "title": "La cascada, la especificidad y el box model",
+      "summary": "Por qué un estilo gana a otro (origen, capas, especificidad, orden), herencia, box-sizing, márgenes que colapsan y cómo evitar guerras de !important.",
+      "order": 5,
       "requires": [],
-      "section": "web-base",
+      "section": "css",
       "status": "done",
-      "words": 225,
+      "words": 682,
       "headings": [
-        "Maquetación con Flexbox y Grid",
-        "Flexbox: una dimensión",
-        "Grid: dos dimensiones",
-        "Cuál usar",
-        "Errores típicos"
+        "La cascada, la especificidad y el box model",
+        "Quién gana, en orden",
+        "Calcular la especificidad",
+        "Mantenerla baja y plana",
+        "Capas de cascada: orden explícito",
+        "Herencia",
+        "El box model",
+        "Desbordamiento",
+        "Depurar",
+        "Errores comunes",
+        "En resumen"
       ],
       "terms": [
+        "box-model",
+        "capa-de-cascada",
+        "cascada",
+        "componente",
+        "devtools",
+        "especificidad",
         "flexbox",
-        "grid",
-        "media-query"
+        "grid"
       ],
-      "questions": 6,
+      "questions": 8,
+      "sims": [
+        "predecir-observar:quien-gana-especificidad"
+      ],
+      "tools": []
+    },
+    {
+      "id": "flexbox-y-grid",
+      "title": "Maquetación con Flexbox y Grid",
+      "summary": "Flexbox para una dimensión, Grid para dos; alinear, repartir espacio, flex-basis, fr, minmax, auto-fit y áreas sin hacks.",
+      "order": 6,
+      "requires": [
+        "cascada-y-especificidad"
+      ],
+      "section": "css",
+      "status": "done",
+      "words": 602,
+      "headings": [
+        "Maquetación con Flexbox y Grid",
+        "Flexbox: una fila o una columna",
+        "Grid: filas y columnas",
+        "Cuál usar",
+        "Ejemplo resuelto: tarjeta de producto",
+        "Accesibilidad: el orden visual",
+        "Errores comunes",
+        "En resumen"
+      ],
+      "terms": [
+        "dom",
+        "flexbox",
+        "foco",
+        "grid",
+        "media-query",
+        "subgrid"
+      ],
+      "questions": 8,
       "sims": [],
       "tools": [
         "decision:flex-o-grid"
@@ -96,50 +232,168 @@
     {
       "id": "responsive",
       "title": "Diseño responsive",
-      "summary": "Mobile first, viewport, unidades relativas, media queries y container queries, imágenes adaptables.",
-      "order": 4,
-      "requires": [],
-      "section": "web-base",
+      "summary": "Mobile first, viewport, unidades relativas, clamp, media queries y container queries, y diseño intrínseco que se adapta sin breakpoints.",
+      "order": 7,
+      "requires": [
+        "flexbox-y-grid"
+      ],
+      "section": "css",
       "status": "done",
-      "words": 236,
+      "words": 640,
       "headings": [
         "Diseño responsive",
-        "La base",
-        "Media queries y container queries",
-        "Imágenes",
-        "Probar"
+        "La base imprescindible",
+        "Mobile first",
+        "Unidades",
+        "Tamaños fluidos con clamp()",
+        "Diseño intrínseco: que el contenido decida",
+        "Container queries",
+        "Media queries de preferencias",
+        "Táctil",
+        "Imágenes y tablas",
+        "Probar de verdad",
+        "Errores comunes",
+        "En resumen"
       ],
       "terms": [
+        "breakpoint",
+        "clamp",
+        "componente",
         "container-query",
+        "devtools",
+        "diseno-intrinseco",
         "flexbox",
         "grid",
         "media-query",
-        "mobile-first"
+        "mobile-first",
+        "viewport",
+        "wcag"
       ],
-      "questions": 6,
+      "questions": 8,
       "sims": [],
       "tools": []
     },
     {
+      "id": "css-moderno",
+      "title": "CSS moderno: variables, selectores y animación",
+      "summary": "Custom properties, nesting, :has() e :is(), propiedades lógicas, modo oscuro, transiciones y animaciones que respetan prefers-reduced-motion.",
+      "order": 8,
+      "requires": [
+        "cascada-y-especificidad"
+      ],
+      "section": "css",
+      "status": "done",
+      "words": 690,
+      "headings": [
+        "CSS moderno: variables, selectores y animación",
+        "Custom properties (variables CSS)",
+        "Modo oscuro",
+        "Nesting nativo",
+        "Selectores que cambian el juego",
+        "Propiedades lógicas",
+        "Otras piezas útiles",
+        "Transiciones y animaciones",
+        "Respetar prefers-reduced-motion",
+        "Cómo saber si puedes usarlo",
+        "Errores comunes",
+        "En resumen"
+      ],
+      "terms": [
+        "contraste",
+        "custom-property",
+        "especificidad",
+        "foco",
+        "has",
+        "mejora-progresiva",
+        "prefers-reduced-motion",
+        "propiedad-logica",
+        "wcag"
+      ],
+      "questions": 6,
+      "sims": [
+        "clasificar:que-conviene-animar"
+      ],
+      "tools": [
+        "calculadora:contraste"
+      ]
+    },
+    {
       "id": "javascript-esencial",
       "title": "JavaScript esencial: valores, ámbito y closures",
-      "summary": "Tipos y comparación, let/const, ámbito de bloque, funciones como valores, closures y referencias frente a copias.",
-      "order": 5,
+      "summary": "Tipos y comparación, coerción, let/const, ámbito de bloque, hoisting, funciones como valores, closures y referencias frente a copias.",
+      "order": 9,
       "requires": [],
       "section": "javascript",
       "status": "done",
-      "words": 241,
+      "words": 719,
       "headings": [
         "JavaScript esencial: valores, ámbito y closures",
-        "Tipos y comparación",
+        "Tipos: primitivos y objetos",
+        "Números",
+        "Comparar: === siempre",
         "Declarar variables",
-        "Ámbito",
+        "Ámbito y hoisting",
+        "Funciones como valores",
         "Closures",
-        "Funciones como valores"
+        "Errores y excepciones",
+        "Modo estricto",
+        "Errores comunes",
+        "En resumen"
       ],
       "terms": [
         "ambito",
-        "closure"
+        "callback",
+        "closure",
+        "falsy",
+        "funcion-pura",
+        "hoisting",
+        "hook",
+        "modulos-es",
+        "pila-de-llamadas",
+        "react",
+        "useeffect",
+        "zona-muerta-temporal"
+      ],
+      "questions": 8,
+      "sims": [],
+      "tools": []
+    },
+    {
+      "id": "objetos-arrays-y-funciones",
+      "title": "Objetos, arrays y funciones",
+      "summary": "map, filter, reduce y compañía, desestructuración, spread, inmutabilidad, this, clases y optional chaining: el JavaScript del día a día.",
+      "order": 10,
+      "requires": [
+        "javascript-esencial"
+      ],
+      "section": "javascript",
+      "status": "done",
+      "words": 681,
+      "headings": [
+        "Objetos, arrays y funciones",
+        "Objetos",
+        "Desestructuración",
+        "Spread y rest",
+        "Métodos de arrays que debes dominar",
+        "Mutar o no mutar",
+        "this, en lo justo",
+        "Clases",
+        "Funciones de orden superior",
+        "JSON",
+        "Errores comunes",
+        "En resumen"
+      ],
+      "terms": [
+        "api",
+        "callback",
+        "desestructuracion",
+        "funcion-de-orden-superior",
+        "inmutabilidad",
+        "json",
+        "optional-chaining",
+        "props",
+        "react",
+        "spread"
       ],
       "questions": 6,
       "sims": [],
@@ -148,53 +402,76 @@
     {
       "id": "dom-y-eventos",
       "title": "DOM y eventos",
-      "summary": "Seleccionar y modificar el DOM, escuchar eventos, propagación y delegación, y no bloquear el hilo principal.",
-      "order": 6,
-      "requires": [],
+      "summary": "Seleccionar y modificar el DOM, crear elementos sin XSS, escuchar eventos, propagación y delegación, y no bloquear el hilo principal.",
+      "order": 11,
+      "requires": [
+        "javascript-esencial"
+      ],
       "section": "javascript",
       "status": "done",
-      "words": 268,
+      "words": 763,
       "headings": [
         "DOM y eventos",
-        "Seleccionar y modificar",
-        "Eventos",
-        "Propagación y delegación",
-        "No bloquear el hilo principal",
-        "Accesibilidad"
+        "Seleccionar",
+        "Modificar",
+        "Crear elementos de forma segura",
+        "Escuchar eventos",
+        "Propagación: captura y burbujeo",
+        "Delegación de eventos",
+        "El hilo principal: no lo bloquees",
+        "Observadores",
+        "Accesibilidad",
+        "Errores comunes",
+        "En resumen"
       ],
       "terms": [
         "delegacion-de-eventos",
         "dom",
         "hilo-principal",
+        "inp",
+        "layout-thrashing",
         "web-worker",
         "xss"
       ],
-      "questions": 6,
+      "questions": 8,
       "sims": [],
       "tools": []
     },
     {
       "id": "asincronia-y-event-loop",
       "title": "Asincronía: event loop, promesas y async/await",
-      "summary": "Cómo JavaScript hace varias cosas con un solo hilo: pila, cola de tareas y microtareas; promesas, async/await y manejo de errores.",
-      "order": 7,
-      "requires": [],
+      "summary": "Cómo JavaScript hace varias cosas con un solo hilo: pila, cola de tareas y microtareas; promesas, async/await, paralelismo y manejo de errores.",
+      "order": 12,
+      "requires": [
+        "javascript-esencial"
+      ],
       "section": "javascript",
       "status": "done",
-      "words": 247,
+      "words": 786,
       "headings": [
         "Asincronía: event loop, promesas y async/await",
         "El modelo",
+        "Callbacks: de dónde venimos",
         "Promesas",
-        "async/await"
+        "Combinadores",
+        "async/await",
+        "Secuencial frente a paralelo",
+        "Condiciones de carrera",
+        "Errores no manejados",
+        "Errores comunes",
+        "En resumen"
       ],
       "terms": [
         "async-await",
+        "callback",
+        "debounce",
         "event-loop",
         "microtarea",
+        "paint",
+        "pila-de-llamadas",
         "promesa"
       ],
-      "questions": 6,
+      "questions": 8,
       "sims": [
         "clasificar:tarea-o-microtarea"
       ],
@@ -203,60 +480,235 @@
     {
       "id": "http-y-fetch",
       "title": "HTTP y fetch",
-      "summary": "Métodos, códigos de estado, cabeceras y JSON; consumir una API con fetch, manejar errores, estados de carga y CORS a nivel básico.",
-      "order": 8,
-      "requires": [],
+      "summary": "Métodos, códigos de estado, cabeceras y JSON; consumir una API con fetch, manejar errores, estados de carga, cancelar peticiones y CORS a nivel básico.",
+      "order": 13,
+      "requires": [
+        "asincronia-y-event-loop"
+      ],
       "section": "javascript",
       "status": "done",
-      "words": 239,
+      "words": 801,
       "headings": [
         "HTTP y fetch",
         "HTTP en cinco ideas",
+        "Códigos de estado",
         "fetch",
-        "Estados en la interfaz",
-        "Cancelar y limitar",
-        "CORS en una frase"
+        "Los cuatro estados de la interfaz",
+        "Cancelar, limitar y reintentar",
+        "Autenticación, a nivel básico",
+        "CORS y mismo origen",
+        "Depurar con Network",
+        "Errores comunes",
+        "En resumen"
       ],
       "terms": [
+        "api",
+        "backoff",
         "codigo-de-estado",
+        "conflicto",
+        "cookie",
         "cors",
         "debounce",
+        "devtools",
         "fetch",
         "http",
+        "idempotente",
         "json",
-        "mismo-origen"
+        "mismo-origen",
+        "preflight",
+        "promesa",
+        "useeffect",
+        "xss"
       ],
-      "questions": 6,
+      "questions": 8,
       "sims": [
         "clasificar:que-codigo-es"
       ],
       "tools": []
     },
     {
-      "id": "git-y-colaboracion",
-      "title": "Git y colaboración",
-      "summary": "Commits pequeños con buenos mensajes, ramas, pull requests, resolver conflictos y revisar código de otros.",
-      "order": 9,
+      "id": "almacenamiento-del-navegador",
+      "title": "Almacenamiento en el navegador",
+      "summary": "Cookies, localStorage, sessionStorage, IndexedDB y la URL como estado: qué va en cada sitio, límites y qué no guardar nunca.",
+      "order": 14,
+      "requires": [
+        "http-y-fetch"
+      ],
+      "section": "javascript",
+      "status": "done",
+      "words": 706,
+      "headings": [
+        "Almacenamiento en el navegador",
+        "Las opciones",
+        "localStorage y sessionStorage",
+        "Cookies",
+        "IndexedDB",
+        "La URL también es almacenamiento",
+        "Qué NO guardar nunca en el cliente",
+        "Privacidad y consentimiento",
+        "Ejemplo resuelto: recordar el tema",
+        "Errores comunes",
+        "En resumen"
+      ],
+      "terms": [
+        "api",
+        "cookie",
+        "hilo-principal",
+        "http",
+        "httponly",
+        "indexeddb",
+        "localstorage",
+        "mismo-origen",
+        "sessionstorage",
+        "tls",
+        "xss"
+      ],
+      "questions": 6,
+      "sims": [
+        "clasificar:donde-lo-guardo"
+      ],
+      "tools": [
+        "decision:donde-guardo-el-dato"
+      ]
+    },
+    {
+      "id": "entorno-y-npm",
+      "title": "Entorno de trabajo: terminal, Node, npm y Vite",
+      "summary": "La terminal mínima, Node y npm, package.json, dependencias y lockfile, versionado semántico, scripts y un proyecto con Vite.",
+      "order": 15,
       "requires": [],
       "section": "oficio",
       "status": "done",
-      "words": 272,
+      "words": 823,
       "headings": [
-        "Git y colaboración",
-        "Commits",
-        "Ramas y pull requests",
-        "Conflictos",
-        "Revisar y ser revisado",
-        "Comandos que te salvan"
+        "Entorno de trabajo: terminal, Node, npm y Vite",
+        "La terminal mínima",
+        "Node.js y npm",
+        "package.json",
+        "Instalar dependencias",
+        "Versionado semántico (semver)",
+        "El lockfile",
+        "Dependencias con criterio",
+        "Vite: un proyecto en un minuto",
+        "Módulos ES: import y export",
+        "Herramientas que verás en cualquier proyecto",
+        "Errores comunes",
+        "En resumen"
       ],
       "terms": [
-        "commit",
+        "ambito",
+        "ci",
         "conflicto",
-        "git",
-        "pr",
-        "rama"
+        "devtools",
+        "eslint",
+        "hmr",
+        "lockfile",
+        "modulos-es",
+        "node-js",
+        "npm",
+        "package-json",
+        "prettier",
+        "rama",
+        "repositorio",
+        "typosquatting",
+        "variable-de-entorno",
+        "versionado-semantico",
+        "vite"
       ],
       "questions": 6,
+      "sims": [
+        "predecir-observar:rango-semver"
+      ],
+      "tools": []
+    },
+    {
+      "id": "depuracion-con-devtools",
+      "title": "Depurar con DevTools",
+      "summary": "Elements, Console, Network, Sources con breakpoints y la pestaña de rendimiento: un método para encontrar el fallo en vez de adivinar.",
+      "order": 16,
+      "requires": [],
+      "section": "oficio",
+      "status": "done",
+      "words": 816,
+      "headings": [
+        "Depurar con DevTools",
+        "El método",
+        "Leer errores",
+        "Console: más que console.log",
+        "Sources: breakpoints",
+        "Elements: HTML y CSS en vivo",
+        "Network: lo que pasa por la red",
+        "Application y Performance",
+        "Técnicas que funcionan",
+        "Pedir ayuda bien",
+        "Errores comunes",
+        "En resumen"
+      ],
+      "terms": [
+        "ambito",
+        "api",
+        "box-model",
+        "breakpoint",
+        "closure",
+        "commit",
+        "cookie",
+        "devtools",
+        "dom",
+        "git-bisect",
+        "hilo-principal",
+        "indexeddb",
+        "inp",
+        "lighthouse",
+        "nombre-accesible",
+        "pila-de-llamadas",
+        "pr",
+        "seo",
+        "source-map",
+        "stack-trace"
+      ],
+      "questions": 6,
+      "sims": [],
+      "tools": [
+        "checklist:depurar-paso-a-paso"
+      ]
+    },
+    {
+      "id": "git-y-colaboracion",
+      "title": "Git y colaboración",
+      "summary": "Commits pequeños con buenos mensajes, ramas, pull requests, rebase frente a merge, resolver conflictos y revisar código de otros.",
+      "order": 17,
+      "requires": [],
+      "section": "oficio",
+      "status": "done",
+      "words": 768,
+      "headings": [
+        "Git y colaboración",
+        "Las tres zonas",
+        "Buenos commits",
+        "Ramas",
+        "Merge frente a rebase",
+        "Pull requests",
+        "Conflictos",
+        "Deshacer sin miedo",
+        "Revisar y ser revisado",
+        "Errores comunes",
+        "En resumen"
+      ],
+      "terms": [
+        "ci",
+        "commit",
+        "conflicto",
+        "conventional-commits",
+        "eslint",
+        "git",
+        "merge",
+        "pr",
+        "rama",
+        "rebase",
+        "repositorio",
+        "staging"
+      ],
+      "questions": 8,
       "sims": [],
       "tools": [
         "checklist:checklist-junior-pr"
@@ -265,26 +717,40 @@
     {
       "id": "accesibilidad-basica",
       "title": "Accesibilidad básica (WCAG 2.2)",
-      "summary": "Teclado, foco visible, textos alternativos, contraste, formularios con label y probar con lector de pantalla: lo mínimo que todo junior debe cumplir.",
-      "order": 10,
+      "summary": "Teclado, foco visible, textos alternativos, contraste, formularios con label, tamaño de objetivos y probar con lector de pantalla: lo mínimo que todo junior debe cumplir.",
+      "order": 18,
       "requires": [],
       "section": "oficio",
       "status": "done",
-      "words": 285,
+      "words": 901,
       "headings": [
         "Accesibilidad básica (WCAG 2.2)",
+        "WCAG en una página",
         "Lo mínimo que un junior debe cumplir",
-        "Cómo probar",
-        "ARIA con cuidado"
+        "Novedades de WCAG 2.2 que conviene conocer",
+        "Cómo se usa la web con tecnologías de apoyo",
+        "Cómo probar (15 minutos que encuentran la mayoría de fallos)",
+        "ARIA con cuidado",
+        "Texto oculto solo visualmente",
+        "Enlace \"Saltar al contenido\"",
+        "Errores comunes",
+        "En resumen"
       ],
       "terms": [
+        "arbol-de-accesibilidad",
         "aria",
         "contraste",
+        "devtools",
+        "enlace-de-salto",
         "foco",
+        "landmark",
         "lector-de-pantalla",
+        "lighthouse",
+        "nombre-accesible",
+        "pour",
         "wcag"
       ],
-      "questions": 6,
+      "questions": 8,
       "sims": [
         "clasificar:criterio-wcag"
       ],
@@ -292,35 +758,158 @@
         "checklist:checklist-junior-pr",
         "calculadora:contraste"
       ]
+    },
+    {
+      "id": "react-primeros-pasos",
+      "title": "React: primeros pasos",
+      "summary": "Componentes, JSX, props, useState, eventos, listas con key y formularios controlados: lo justo para construir una pantalla con React.",
+      "order": 19,
+      "requires": [
+        "objetos-arrays-y-funciones",
+        "dom-y-eventos"
+      ],
+      "section": "primer-framework",
+      "status": "done",
+      "words": 843,
+      "headings": [
+        "React: primeros pasos",
+        "Componentes",
+        "JSX",
+        "Props: datos de padre a hijo",
+        "Estado con useState",
+        "Eventos",
+        "Renderizado condicional y listas",
+        "Formularios controlados",
+        "Elevar el estado",
+        "Cargar datos (primer contacto)",
+        "Errores comunes",
+        "En resumen"
+      ],
+      "terms": [
+        "componente",
+        "dom",
+        "elevar-el-estado",
+        "hook",
+        "jsx",
+        "props",
+        "re-render",
+        "react",
+        "usestate",
+        "xss"
+      ],
+      "questions": 6,
+      "sims": [
+        "clasificar:estado-prop-o-calculado"
+      ],
+      "tools": []
+    },
+    {
+      "id": "proyecto-integrador-junior",
+      "title": "Proyecto guiado: buscador de películas",
+      "summary": "Ejemplo resuelto de punta a punta: maquetar accesible, buscar con debounce y fetch cancelable, estados de carga y error, y revisarlo antes del PR.",
+      "order": 20,
+      "requires": [
+        "html-semantico",
+        "flexbox-y-grid",
+        "dom-y-eventos",
+        "http-y-fetch",
+        "accesibilidad-basica"
+      ],
+      "section": "primer-framework",
+      "status": "done",
+      "words": 929,
+      "headings": [
+        "Proyecto guiado: buscador de películas",
+        "1. Entender la tarea",
+        "2. Maquetar con HTML semántico",
+        "3. CSS: rejilla que se adapta sola",
+        "4. Pintar resultados sin XSS",
+        "5. Buscar mientras se escribe: debounce + cancelación",
+        "6. La búsqueda en la URL",
+        "7. Revisión antes del PR",
+        "8. Cómo lo contarías en el PR",
+        "Para practicar",
+        "En resumen"
+      ],
+      "terms": [
+        "abortcontroller",
+        "api",
+        "cls",
+        "commit",
+        "condicion-de-carrera",
+        "contraste",
+        "debounce",
+        "devtools",
+        "dom",
+        "foco",
+        "grid",
+        "html-semantico",
+        "http",
+        "landmark",
+        "lector-de-pantalla",
+        "media-query",
+        "pr",
+        "react",
+        "region-live",
+        "xss"
+      ],
+      "questions": 6,
+      "sims": [],
+      "tools": [
+        "checklist:checklist-junior-pr",
+        "checklist:depurar-paso-a-paso"
+      ]
     }
   ],
   "sections": [
     {
       "id": "web-base",
-      "title": "1 · HTML y CSS que aguantan",
+      "title": "1 · La web y HTML",
       "topics": [
+        "como-funciona-la-web",
         "html-semantico",
+        "formularios-html",
+        "imagenes-y-multimedia"
+      ]
+    },
+    {
+      "id": "css",
+      "title": "2 · CSS que aguanta",
+      "topics": [
         "cascada-y-especificidad",
         "flexbox-y-grid",
-        "responsive"
+        "responsive",
+        "css-moderno"
       ]
     },
     {
       "id": "javascript",
-      "title": "2 · JavaScript del navegador",
+      "title": "3 · JavaScript del navegador",
       "topics": [
         "javascript-esencial",
+        "objetos-arrays-y-funciones",
         "dom-y-eventos",
         "asincronia-y-event-loop",
-        "http-y-fetch"
+        "http-y-fetch",
+        "almacenamiento-del-navegador"
       ]
     },
     {
       "id": "oficio",
-      "title": "3 · El oficio en equipo",
+      "title": "4 · Herramientas y oficio",
       "topics": [
+        "entorno-y-npm",
+        "depuracion-con-devtools",
         "git-y-colaboracion",
         "accesibilidad-basica"
+      ]
+    },
+    {
+      "id": "primer-framework",
+      "title": "5 · Tu primer framework y un proyecto completo",
+      "topics": [
+        "react-primeros-pasos",
+        "proyecto-integrador-junior"
       ]
     }
   ],
@@ -330,46 +919,137 @@
     "arbol-de-accesibilidad",
     "aria",
     "async-await",
+    "avif",
+    "backoff",
     "box-model",
+    "breakpoint",
+    "cache-control",
+    "callback",
+    "capa-de-cascada",
     "cascada",
+    "clamp",
     "closure",
+    "cls",
     "codigo-de-estado",
+    "coercion-de-tipos",
     "commit",
+    "componente",
+    "condicion-de-carrera",
     "conflicto",
     "container-query",
     "contraste",
+    "conventional-commits",
+    "cookie",
     "cors",
+    "cssom",
+    "custom-property",
     "debounce",
+    "defer",
     "delegacion-de-eventos",
+    "desestructuracion",
+    "devtools",
+    "diseno-intrinseco",
+    "dns",
     "dom",
+    "elevar-el-estado",
+    "enlace-de-salto",
+    "eslint",
     "especificidad",
     "event-loop",
+    "falsy",
     "fetch",
+    "fetchpriority",
     "flexbox",
     "foco",
+    "focus-visible",
+    "font-display",
+    "formulario-controlado",
+    "funcion-de-orden-superior",
+    "funcion-pura",
     "git",
+    "git-bisect",
     "grid",
+    "has",
     "hilo-principal",
+    "hmr",
+    "hoisting",
+    "hook",
     "html-semantico",
+    "httponly",
+    "idempotente",
+    "indexeddb",
+    "inmutabilidad",
+    "inp",
+    "jsx",
+    "key",
     "landmark",
+    "layout-thrashing",
+    "lazy-loading",
+    "lcp",
     "lector-de-pantalla",
+    "lighthouse",
+    "localstorage",
+    "lockfile",
     "media-query",
+    "mejora-progresiva",
+    "merge",
     "microtarea",
+    "minmax",
     "mismo-origen",
     "mobile-first",
+    "modulos-es",
+    "node-js",
+    "nombre-accesible",
+    "npm",
+    "optional-chaining",
+    "package-json",
+    "paint",
+    "pila-de-llamadas",
+    "pour",
+    "prefers-reduced-motion",
+    "preflight",
+    "prettier",
     "promesa",
+    "propiedad-logica",
+    "props",
     "rama",
+    "re-render",
+    "react",
+    "rebase",
+    "reflog",
+    "region-live",
     "rem",
+    "ruta-critica-de-renderizado",
+    "samesite",
     "seo",
+    "sessionstorage",
+    "source-map",
+    "spread",
     "srcset",
+    "stack-trace",
+    "staging",
+    "subgrid",
+    "tamano-de-objetivo",
+    "tls",
+    "trampa-de-foco",
+    "ttfb",
+    "typosquatting",
+    "useeffect",
+    "usestate",
+    "variable-de-entorno",
+    "versionado-semantico",
     "viewport",
+    "vite",
     "wcag",
     "web-worker",
-    "xss"
+    "xss",
+    "zona-muerta-temporal"
   ],
   "tools": [
     "checklist:checklist-junior-pr",
     "calculadora:contraste",
+    "checklist:depurar-paso-a-paso",
+    "decision:donde-guardo-el-dato",
     "decision:flex-o-grid"
   ]
 }

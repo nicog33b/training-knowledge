@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: "`==` convierte tipos antes de comparar con reglas difíciles de recordar: `0 == ''` y `null == undefined` son true, `'1' == 1` también. Usa siempre `===`, que compara valor y tipo, y convierte explícitamente si lo necesitas."
     uses: []
+  - q: ¿Por qué 0.1 + 0.2 no da 0.3 y cómo manejas dinero en JavaScript?
+    kind: por-que
+    a: "Los `number` son coma flotante binaria de 64 bits: 0,1 y 0,2 no tienen representación exacta y la suma da `0.30000000000000004`. Para dinero, trabaja en **céntimos enteros** (`1999` en vez de `19.99`), formatea solo al mostrar con `Intl.NumberFormat`, o usa una librería decimal si hay cálculos complejos."
+    uses: []
+  - q: ¿Qué imprime for (var i = 0; i < 3; i++) setTimeout(() => console.log(i)) y por qué cambia con let?
+    kind: aplicar
+    a: "Con `var` imprime **3, 3, 3**: hay una sola variable `i` de ámbito de función, y cuando los callbacks se ejecutan el bucle ya terminó. Con `let` imprime **0, 1, 2**, porque `let` tiene ámbito de bloque y cada vuelta crea una `i` nueva que la closure recuerda."
+    uses: []
 sims: []

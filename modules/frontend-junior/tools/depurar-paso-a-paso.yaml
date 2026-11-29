@@ -1,0 +1,34 @@
+id: depurar-paso-a-paso
+title: Depurar paso a paso
+summary: El método para encontrar un fallo con DevTools en lugar de probar cosas
+  al azar.
+builder: checklist
+topics:
+  - depuracion-con-devtools
+  - proyecto-integrador-junior
+groups:
+  - title: Antes de tocar código
+    items:
+      - text: Puedo reproducir el fallo siempre con unos pasos apuntados.
+        why: Sin reproducción no sabrás si lo arreglaste.
+      - text: Leí el mensaje de error completo y la primera línea de mi código en la
+          pila.
+        why: Dice qué falló y dónde empezar.
+      - text: Escribí una hipótesis concreta de la causa.
+        why: Convierte la búsqueda en una comprobación.
+  - title: Observar
+    items:
+      - text: Miré en Network la petición implicada (URL, payload, estado y respuesta).
+        why: Separa fallos del frontend y del backend.
+      - text: Puse un breakpoint donde el valor deja de ser el esperado.
+        why: Ves todas las variables y la pila en ese momento.
+      - text: Comprobé en Elements qué reglas CSS aplican y cuáles están tachadas.
+        why: Para fallos visuales.
+  - title: Arreglar bien
+    items:
+      - text: Arreglé la causa y no tapé el síntoma (por ejemplo con ?. o un try vacío).
+        why: El síntoma volverá en otro sitio.
+      - text: Añadí un test o un paso de prueba que lo habría detectado.
+        why: Evita que vuelva.
+      - text: Quité los console.log y el código de prueba.
+        why: Ruido en el PR.

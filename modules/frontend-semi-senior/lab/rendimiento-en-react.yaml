@@ -1,0 +1,77 @@
+questions:
+  - q: ¿Qué probarías antes que envolver componentes en memo?
+    kind: aplicar
+    a: "**Mover el estado** más abajo, al componente que lo usa, para que sus cambios no re-rendericen media página; pasar contenido como **children**, que no se re-renderiza cuando el padre cambia su estado; y **dividir contextos** que cambian a menudo. Son cambios estructurales que suelen resolver el problema sin la fragilidad de memorizar a mano."
+    uses: []
+  - q: "¿Por qué memo no sirve si pasas style={{ color: 'red' }} como prop?"
+    kind: por-que
+    a: "`memo` compara las props **por referencia**, y `{{ color: 'red' }}` crea un **objeto nuevo en cada render**: para React es una prop distinta y el hijo se re-renderiza igual. Pasa a menudo con objetos, arrays y funciones en línea. Se resuelve sacando el valor fuera del componente, con `useMemo`/`useCallback`, o con React Compiler."
+    uses: []
+  - q: Compara useTransition con aplicar debounce a un filtro de 10.000 filas.
+    kind: comparar
+    a: "El **debounce** retrasa el trabajo hasta que la persona deja de escribir: menos renders, pero el resultado llega tarde. **useTransition** marca la actualización como **interrumpible**: el input responde al instante y, si llega otra tecla, React abandona el render a medias. Se pueden combinar; para peticiones de red, debounce sigue siendo útil."
+    uses: []
+  - q: ¿Qué pasa si virtualizas una lista y luego alguien usa Ctrl+F para buscar una fila?
+    kind: que-pasa-si
+    a: La búsqueda del navegador **no encuentra** las filas que no están renderizadas, y el lector de pantalla tampoco las ve ni sabe cuántas hay. Mitígalo con un buscador propio, `aria-rowcount`/`aria-setsize` con el total y la posición, o valora paginación o "cargar más". Virtualiza solo cuando el tamaño lo justifique.
+    uses: []
+  - q: ¿Qué hace React Compiler y qué exige de tu código?
+    kind: por-que
+    a: "Analiza los componentes **al compilar** y añade la memorización automáticamente, con más precisión que `memo`, `useMemo` y `useCallback` a mano. Exige que el código siga las **reglas de React**: renders puros, sin mutar props ni estado, hooks en el nivel superior. El plugin de ESLint avisa de lo que impide optimizar un componente."
+    uses: []
+  - q: "Error común: medir el rendimiento con la app en modo desarrollo."
+    kind: error-comun
+    a: "El build de desarrollo es **mucho más lento** a propósito: validaciones extra, avisos y sin minificar. Optimizarías problemas que en producción no existen y no verías los reales. Mide con el **build de producción** (`build` + `preview`), en el Profiler de producción si hace falta, y con la CPU ralentizada para simular un móvil."
+    uses: []
+sims:
+  - id: se-rerenderiza-el-hijo
+    title: ¿Se re-renderiza el hijo?
+    type: predecir-observar
+    context: Un componente padre cambia un estado propio que el hijo no usa. El hijo recibe una prop onClick. Ajusta si el hijo está envuelto en memo, si la función onClick es estable entre renders (useCallback o React Compiler) y si el hijo se pasa como children ya creado por un componente de más arriba.
+    params:
+      - id: memo
+        label: ¿Hijo envuelto en memo? (0 = no, 1 = sí)
+        min: 0
+        max: 1
+        step: 1
+        default: 1
+      - id: estable
+        label: ¿onClick estable entre renders? (0 = no, 1 = sí)
+        min: 0
+        max: 1
+        step: 1
+        default: 0
+      - id: children
+        label: ¿El hijo llega como children creado arriba? (0 = no, 1 = sí)
+        min: 0
+        max: 1
+        step: 1
+        default: 0
+    predict:
+      question: Cuando el padre cambia su estado, ¿se vuelve a renderizar el hijo?
+      options:
+        - id: si
+          label: Sí, se re-renderiza
+        - id: no
+          label: No, React lo salta
+    outcomes:
+      - when: children == 1
+        answer: no
+        show: "El elemento hijo lo creó un componente de más arriba que no se re-renderizó: es el mismo elemento y React no vuelve a llamarlo."
+      - when: memo == 1 && estable == 1
+        answer: no
+        show: "memo compara las props por referencia y todas son iguales: React salta el render del hijo."
+      - when: memo == 1
+        answer: si
+        show: "memo compara referencias y onClick es una función nueva en cada render: las props cambian y el hijo se re-renderiza igual."
+      - when: "1"
+        answer: si
+        show: Sin memo, un componente se re-renderiza siempre que su padre lo hace.
+    explain:
+      prompt: Explica por qué y qué cambio estructural evitaría memorizar a mano.
+      rubric:
+        - Un componente se re-renderiza cuando lo hace su padre
+        - memo compara las props por referencia
+        - Una función u objeto creado en el render es una referencia nueva cada vez
+        - Pasar el hijo como children o bajar el estado evita el re-render sin memo
+        - React Compiler memoriza automáticamente

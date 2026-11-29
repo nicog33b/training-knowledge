@@ -1,11 +1,18 @@
 # Catálogo del curso Frontend Developer · Senior [frontend-senior]
-Criterio de senior: estrategias de renderizado, arquitectura frontend y design systems, observabilidad, rendimiento a escala, decisiones técnicas documentadas y liderazgo técnico.
+Criterio de senior: renderizado y Server Components, arquitectura, design systems, tiempo real y offline, rendimiento, observabilidad, calidad, entrega continua, seguridad, ADR, migraciones, liderazgo y system design.
 Subtemas (id: título — resumen). Pide uno con leer_subtema solo si la pregunta lo necesita.
 - estrategias-de-renderizado (1 · Arquitectura y renderizado): Estrategias de renderizado — CSR, SSR, SSG, ISR, streaming, hidratación, islas y Server Components: qué gana y qué cuesta cada una, y cómo elegir por página.
+- server-components-y-frameworks (1 · Arquitectura y renderizado): Server Components, Server Actions y meta-frameworks — Frontera servidor/cliente, qué se serializa, Server Actions, caché y revalidación, y cómo elegir entre Next.js, React Router, Astro y una SPA.
 - arquitectura-frontend (1 · Arquitectura y renderizado): Arquitectura frontend a escala — Organizar por dominio, límites entre módulos, monorepos, contratos y cuándo (casi nunca) compensan los microfrontends.
 - design-systems (1 · Arquitectura y renderizado): Design systems — Tokens, componentes accesibles, documentación, versionado y gobierno: el producto interno que hace consistente y rápido a todo el equipo.
+- tiempo-real-y-offline (1 · Arquitectura y renderizado): Tiempo real, offline y sincronización — Polling, SSE y WebSocket; service workers y PWA; offline first con cola de cambios, conflictos y cuándo pensar en CRDT.
 - rendimiento-a-escala (2 · Producción): Rendimiento a escala — Presupuestos de rendimiento, RUM, perfilado del hilo principal, caché y CDN, y una cultura que evita que la web se degrade con cada release.
 - observabilidad-frontend (2 · Producción): Observabilidad en el frontend — Errores con contexto y source maps, RUM, logs de eventos, feature flags y lanzamientos graduales para detectar y revertir problemas rápido.
+- estrategia-de-calidad (2 · Producción): Estrategia de calidad y testing a escala — Qué probar en cada capa, tests de contrato, regresión visual, tests inestables, cobertura con criterio y cómo hacer que la CI sea rápida y fiable.
+- entrega-continua (2 · Producción): Entrega continua y despliegue frontend — Pipelines, builds reproducibles, caché de monorepo, previews por PR, despliegue atómico en CDN y edge, versiones desfasadas y rollback en minutos.
+- seguridad-a-escala (2 · Producción): Seguridad a escala: autenticación y cadena de suministro — OAuth 2.0 y OIDC con PKCE, sesión frente a token, BFF, CSP estricta con nonces, Trusted Types, dependencias y SBOM.
 - decisiones-y-adr (3 · Criterio y liderazgo técnico): Decisiones técnicas y ADR — Cómo decidir con compromisos explícitos, documentar en Architecture Decision Records y revisar decisiones cuando cambia el contexto.
+- migraciones-y-deuda (3 · Criterio y liderazgo técnico): Migraciones incrementales y deuda técnica — Strangler fig, codemods, migrar JS a TS o un framework por partes, medir la deuda y negociar tiempo para pagarla.
 - liderazgo-tecnico (3 · Criterio y liderazgo técnico): Liderazgo técnico sin cargo — Revisiones de código que enseñan, mentoría, estimación con incertidumbre, deuda técnica negociada y hacer crecer al equipo.
 - system-design-frontend (3 · Criterio y liderazgo técnico): System design de frontend — Cómo abordar el diseño de un sistema frontend (feed, autocompletar, editor): requisitos, modelo de datos, API, estado, rendimiento, accesibilidad y fallos.
+- system-design-casos-resueltos (3 · Criterio y liderazgo técnico): System design: casos resueltos — Tres diseños completos paso a paso: autocompletar, feed infinito y editor colaborativo, con sus compromisos y lo que preguntaría un entrevistador.

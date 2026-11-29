@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: "Se convierte en **cuello de botella**: los equipos esperan meses y acaban creando componentes propios, fragmentando la interfaz. Un núcleo pequeño + contribuciones revisadas de los equipos de producto mantiene el sistema vivo y adoptado."
     uses: []
+  - q: ¿Qué ventaja tienen los tokens semánticos sobre usar directamente los primitivos?
+    kind: por-que
+    a: Los **primitivos** (`azul-600`) dicen qué valor es; los **semánticos** (`color-accion-fondo`) dicen **para qué** se usa. Si los componentes usan semánticos, cambiar de tema (oscuro, alto contraste) o de marca es cambiar un mapa de semánticos a primitivos, sin tocar ni un componente. Con primitivos sueltos, habría que revisar cada uso.
+    uses: []
+  - q: Hay que eliminar la prop variant="link" del Botón usada en 900 sitios. ¿Cómo lo haces?
+    kind: aplicar
+    a: "Como **deprecación** planificada: aviso en consola y en la documentación con la alternativa (`<EnlaceBoton>`), un **codemod** que migra automáticamente los usos, versión menor con el aviso y, tras un plazo comunicado, la eliminación en una **versión mayor** con guía de migración. Mide cuántos usos quedan antes de retirarla."
+    uses: []
 sims: []

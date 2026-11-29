@@ -2,7 +2,7 @@
 title: HTML semántico
 summary: "Elegir el elemento por su significado (header, nav, main, button,
   label…): accesibilidad, SEO y comportamiento gratis del navegador."
-order: 1
+order: 2
 section: web-base
 status: done
 requires: []
@@ -10,21 +10,65 @@ requires: []
 
 ## HTML semántico
 
-HTML no es solo "cajas para pintar": cada elemento dice **qué es** su contenido. Usar el elemento correcto da **accesibilidad**, **SEO** y **comportamiento** del navegador sin escribir JavaScript.
-
-### Estructura de la página
-- **Landmarks**: `header`, `nav`, `main` (uno por página), `aside`, `footer`. Los lectores de pantalla permiten saltar entre ellos.
-- **Encabezados** `h1`–`h6` en orden lógico (un `h1`, sin saltar niveles por estética): son el índice de la página.
-- `section` y `article` para agrupar contenido con sentido propio; `div` y `span` solo cuando ningún elemento describe el contenido.
-
-### Elementos interactivos de verdad
-- Un `button` se enfoca con Tab, se activa con Enter y Espacio y anuncia su rol. Un `div` con `onclick` **no hace nada de eso** si no lo programas a mano.
-- Un **enlace** (`a href`) navega a otra URL; un **botón** ejecuta una acción. No los mezcles.
-- Formularios: cada `input` con su **`label`** asociada (`for`/`id`), tipos adecuados (`email`, `number`, `date`) que dan teclado móvil y validación, y `fieldset`/`legend` para grupos.
-
-### Imágenes y medios
-- `alt` describe la **función** de la imagen ("Logo de Acme, ir al inicio"); si es decorativa, `alt=""` para que se ignore.
-- `figure` + `figcaption` para imágenes con pie.
+**HTML semántico** es elegir cada elemento por **lo que significa**, no por cómo se ve. El aspecto lo pone CSS; el significado le dice al navegador, a los buscadores y a las tecnologías de apoyo **qué es cada cosa**.
 
 ### Por qué importa
-El HTML semántico es la base del **árbol de accesibilidad** que usan lectores de pantalla y buscadores. Arreglar semántica después cuesta más que escribirla bien: empieza siempre por el elemento correcto y añade **ARIA** solo cuando HTML no alcanza.
+- **Accesibilidad**: un lector de pantalla anuncia "botón", "enlace", "navegación", "encabezado de nivel 2" porque lee el **árbol de accesibilidad**, que el navegador construye a partir de tus elementos. Un `<div>` no dice nada.
+- **Comportamiento gratis**: `<button>` recibe foco con Tab, se activa con Enter y Espacio y envía formularios. Un `<div onclick>` no hace nada de eso: tendrías que reimplementarlo (y casi siempre se olvida algo).
+- **SEO**: los buscadores entienden mejor títulos, artículos y enlaces reales.
+- **Mantenimiento**: `<nav>` se entiende al leer el código; `<div class="wrapper-3">` no.
+
+### La estructura de una página
+```html
+<body>
+  <header>
+    <a href="/" aria-label="Inicio">Logo</a>
+    <nav aria-label="Principal">
+      <ul><li><a href="/cursos">Cursos</a></li></ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Cursos de frontend</h1>
+    <article>
+      <h2>HTML semántico</h2>
+      <p>…</p>
+    </article>
+  </main>
+  <footer>…</footer>
+</body>
+```
+Los **landmarks** (`header`, `nav`, `main`, `aside`, `footer`, `form` con nombre, `section` con nombre) permiten saltar de región en región con el lector de pantalla. Debe haber **un solo `<main>`** por página.
+
+### Encabezados: el índice de la página
+- Un `<h1>` que describe la página y luego `h2`, `h3`… **sin saltar niveles** (de `h2` a `h4`).
+- Elige el nivel por la **jerarquía**, no por el tamaño: si quieres un `h2` pequeño, cámbialo con CSS.
+- Muchos usuarios de lector de pantalla navegan la página saltando de encabezado en encabezado: es su índice.
+
+### Enlace o botón
+| Usa | Cuando |
+|---|---|
+| `<a href>` | **Navega** a otra URL (otra página, otra sección, descarga). Se puede abrir en otra pestaña. |
+| `<button>` | **Hace algo** en la página: abrir un menú, enviar, borrar, mostrar más. |
+
+Un enlace sin `href` o con `href="#"` y un `onclick` es un botón mal hecho. En un formulario, `<button>` es `type="submit"` por defecto: pon `type="button"` si no debe enviar.
+
+### Elementos que conviene conocer
+- `article` (contenido que tiene sentido por sí solo: una entrada, una tarjeta de producto), `section` (agrupa contenido con su propio encabezado), `aside` (contenido relacionado, no esencial).
+- `figure` + `figcaption` para imágenes o código con pie.
+- `ul`/`ol` para listas: el lector anuncia "lista, 5 elementos".
+- `table` con `th` y `scope` para **datos tabulares**, nunca para maquetar.
+- `time datetime="2026-11-29"`, `abbr`, `strong` (importancia) frente a `b` (solo estilo), `em` (énfasis).
+- `details` + `summary`: un desplegable accesible sin JavaScript.
+- `dialog`: una ventana modal nativa con `showModal()`, que gestiona el foco y la tecla Escape.
+
+### ARIA: la primera regla es no usarlo
+**ARIA** añade semántica cuando HTML no alcanza (pestañas, combobox). Pero la regla número uno de ARIA es: **si existe un elemento nativo, úsalo**. `role="button"` en un `div` solo cambia lo que se anuncia; no añade foco ni teclado. Un ARIA mal puesto es peor que ninguno.
+
+### Errores comunes
+- "Div soup": todo `div` y `span`, con clics en elementos que no se pueden enfocar.
+- Usar encabezados para hacer texto grande, o `<br>` para separar bloques.
+- Imágenes que son enlaces sin texto alternativo: el lector dice solo "enlace".
+- Placeholder en lugar de `label`.
+
+### En resumen
+Pregúntate siempre **"¿qué es esto?"** antes de "¿cómo se ve?". Si es navegación, `nav`; si hace algo, `button`; si lleva a otro sitio, `a`. El navegador te regala accesibilidad, teclado y SEO a cambio de elegir bien.

@@ -1,0 +1,54 @@
+questions:
+  - q: ¿Qué ventaja tienen las custom properties sobre las variables de Sass para hacer un modo oscuro?
+    kind: comparar
+    a: "Las variables de Sass se **sustituyen al compilar**: en el navegador ya no existen y no puedes cambiarlas según una media query o una clase. Las **custom properties** viven en tiempo de ejecución y se **heredan**: redefines `--fondo` y `--texto` dentro de `@media (prefers-color-scheme: dark)` o de `[data-tema=oscuro]` y todo el árbol cambia sin duplicar reglas."
+    uses: []
+  - q: ¿Qué pasa si quitas el outline de los botones y no añades nada?
+    kind: que-pasa-si
+    a: "Quien navega con **teclado** deja de ver dónde está el foco: pulsa Tab y no sabe qué se activará con Enter. Es un fallo de WCAG (foco visible). Si el anillo molesta al usar ratón, usa **`:focus-visible`**, que lo muestra solo cuando el navegador detecta navegación por teclado, y dale un estilo con contraste suficiente."
+    uses: []
+  - q: Escribe un selector que marque una tarjeta que contiene un checkbox marcado.
+    kind: aplicar
+    a: '`.tarjeta:has(input[type="checkbox"]:checked) { outline: 2px solid var(--acento); }`. **`:has()`** selecciona el elemento si **dentro** cumple la condición: es el "selector padre" que antes exigía JavaScript para añadir una clase. Comprueba el soporte en tus navegadores objetivo y que la página siga funcionando sin el estilo.'
+    uses: []
+  - q: "¿Por qué no se recomienda transition: all?"
+    kind: error-comun
+    a: Anima **cualquier** propiedad que cambie, incluidas las que no querías (anchos, márgenes, colores de estados), lo que produce efectos raros y trabajo de layout innecesario. Además dificulta saber qué se anima. Declara solo las propiedades que quieres animar, idealmente `transform` y `opacity`, con duraciones cortas.
+    uses: []
+  - q: ¿Cómo respetas prefers-reduced-motion sin romper la interfaz?
+    kind: aplicar
+    a: "Añade el movimiento solo dentro de `@media (prefers-reduced-motion: no-preference)`, o reduce duraciones casi a cero en `@media (prefers-reduced-motion: reduce)`. Sustituye desplazamientos y zooms por **fundidos** o cambios instantáneos, y desactiva `scroll-behavior: smooth`. La información y los estados deben seguir viéndose; solo desaparece el **movimiento**."
+    uses: []
+  - q: ¿Por qué margin-inline es mejor que margin-left y margin-right?
+    kind: por-que
+    a: "Las **propiedades lógicas** se refieren al inicio y fin del texto, no a izquierda y derecha. En idiomas de **derecha a izquierda** (árabe, hebreo) se invierten solas sin escribir CSS extra. Además son más cortas: `margin-inline: auto` centra un bloque y `padding-block` define arriba y abajo de una vez."
+    uses: []
+sims:
+  - id: que-conviene-animar
+    title: ¿Barato o caro de animar?
+    type: clasificar
+    prompt: Clasifica cada animación según lo fluida que suele ser.
+    categories:
+      - id: barata
+        label: Barata (solo composición)
+      - id: cara
+        label: Cara (layout o paint en cada fotograma)
+    items:
+      - text: Desplazar un menú con transform translateX
+        category: barata
+        why: transform no cambia la geometría; la GPU mueve la capa.
+      - text: Hacer aparecer un aviso con opacity
+        category: barata
+        why: La opacidad se resuelve al componer.
+      - text: Desplegar un acordeón animando height
+        category: cara
+        why: La altura cambia el layout de todo lo que va debajo en cada fotograma.
+      - text: Mover un elemento animando top
+        category: cara
+        why: top recalcula posiciones (layout).
+      - text: Agrandar una tarjeta con transform scale
+        category: barata
+        why: scale escala la capa sin recalcular layout.
+      - text: Animar box-shadow en hover
+        category: cara
+        why: La sombra se repinta en cada fotograma.

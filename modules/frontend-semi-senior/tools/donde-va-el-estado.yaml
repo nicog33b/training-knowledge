@@ -6,6 +6,7 @@ builder: decision
 topics:
   - estado-y-datos-del-servidor
   - react-modelo-mental
+  - routing-y-navegacion
 start: origen
 nodes:
   - id: origen

@@ -1,0 +1,36 @@
+id: revision-pr-semi
+title: Revisión de PR de semi senior
+summary: Lo que una revisión humana debe mirar que la CI no ve.
+builder: checklist
+topics:
+  - calidad-de-codigo-y-ci
+  - testing-frontend
+  - formularios-en-react
+groups:
+  - title: Problema y diseño
+    items:
+      - text: El cambio resuelve el problema de la tarea y nada más.
+        why: PRs enfocados se revisan mejor.
+      - text: No había una pieza existente o una solución más simple.
+        why: Menos código que mantener.
+      - text: El estado vive donde corresponde (local, URL, caché del servidor).
+        why: Evita fuentes de verdad duplicadas.
+  - title: Bordes
+    items:
+      - text: Se tratan los estados de carga, vacío, error y sin permisos.
+        why: El camino feliz no basta.
+      - text: Aguanta textos largos, otro idioma y zoom al 200 %.
+        why: Diseño robusto.
+      - text: Los formularios conservan lo escrito si falla el envío y evitan el doble
+          envío.
+        why: Experiencia y datos.
+  - title: Calidad
+    items:
+      - text: Los tests prueban comportamiento consultando por rol y nombre.
+        why: Sobreviven a refactorizaciones.
+      - text: Teclado, foco y nombres accesibles correctos en lo interactivo.
+        why: Accesibilidad.
+      - text: No hay dependencias nuevas pesadas ni cascadas de peticiones.
+        why: Rendimiento.
+      - text: No hay HTML sin sanear, URLs de usuario sin validar ni secretos.
+        why: Seguridad.

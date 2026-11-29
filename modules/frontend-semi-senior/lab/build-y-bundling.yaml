@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: Una librería de fechas o iconos completa puede duplicar el bundle. Antes de añadirla, mira su peso y si hace tree shaking; usa un **analizador de bundle** y presupuestos de tamaño en CI para detectarlo pronto.
     uses: []
+  - q: ¿Por qué no debes poner una clave secreta en una variable VITE_ o NEXT_PUBLIC_?
+    kind: por-que
+    a: "Esas variables se **incrustan en el bundle** al compilar: cualquiera que abra DevTools o descargue el JavaScript puede leerlas. Son para configuración pública (URL de la API, id de analítica). Los secretos se quedan en el **servidor**, que hace las llamadas que los necesitan."
+    uses: []
+  - q: El analizador de bundle muestra que una librería de fechas ocupa el 30 %. ¿Qué opciones tienes?
+    kind: aplicar
+    a: Comprobar si solo la usas para **mostrar** fechas (sustitúyela por `Intl.DateTimeFormat`); importar solo las funciones que usas de una librería modular; quitar los idiomas que no necesitas; o cargarla con `import()` solo en la ruta que la usa. Después mide de nuevo y fija un **presupuesto** en CI para que no vuelva a crecer.
+    uses: []
 sims: []

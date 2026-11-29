@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: "Pagas todos los costos (bundles duplicados, consistencia, orquestación, rendimiento) sin el beneficio, que es **organizativo**. Empieza con un monolito modular con límites claros: si algún día hay muchos equipos, extraer un módulo bien delimitado es viable."
     uses: []
+  - q: ¿Por qué las reglas de dependencia deben comprobarlas herramientas y no un documento?
+    kind: por-que
+    a: Porque bajo presión de plazos alguien importará el interior de otra feature "solo esta vez", y en un mes habrá diez excepciones y ciclos de dependencias. Una regla de **lint** (no-restricted-imports, boundaries) o los límites del monorepo **rompen la CI** al primer intento. El documento explica el porqué; la herramienta lo garantiza.
+    uses: []
+  - q: Tres equipos trabajan en una app y proponen microfrontends. ¿Qué preguntas harías antes?
+    kind: aplicar
+    a: "¿Qué problema tenemos: **coordinación de despliegues** o código enredado? ¿Un monolito modular con límites comprobados y CODEOWNERS lo resolvería? ¿Asumimos dependencias duplicadas, consistencia visual, rendimiento y autenticación compartida? Con tres equipos, casi siempre empezaría por el monolito modular y, si hace falta, dividiría **por rutas**."
+    uses: []
 sims: []

@@ -3,16 +3,23 @@ sections:
     title: 1 · Arquitectura y renderizado
     topics:
       - {id: estrategias-de-renderizado, title: "Estrategias de renderizado", summary: "CSR, SSR, SSG, ISR, streaming, hidratación, islas y Server Components: qué gana y qué cuesta cada una, y cómo elegir por página."}
+      - {id: server-components-y-frameworks, title: "Server Components, Server Actions y meta-frameworks", summary: "Frontera servidor/cliente, qué se serializa, Server Actions, caché y revalidación, y cómo elegir entre Next.js, React Router, Astro y una SPA."}
       - {id: arquitectura-frontend, title: "Arquitectura frontend a escala", summary: "Organizar por dominio, límites entre módulos, monorepos, contratos y cuándo (casi nunca) compensan los microfrontends."}
       - {id: design-systems, title: "Design systems", summary: "Tokens, componentes accesibles, documentación, versionado y gobierno: el producto interno que hace consistente y rápido a todo el equipo."}
+      - {id: tiempo-real-y-offline, title: "Tiempo real, offline y sincronización", summary: "Polling, SSE y WebSocket; service workers y PWA; offline first con cola de cambios, conflictos y cuándo pensar en CRDT."}
   - id: produccion
     title: 2 · Producción
     topics:
       - {id: rendimiento-a-escala, title: "Rendimiento a escala", summary: "Presupuestos de rendimiento, RUM, perfilado del hilo principal, caché y CDN, y una cultura que evita que la web se degrade con cada release."}
       - {id: observabilidad-frontend, title: "Observabilidad en el frontend", summary: "Errores con contexto y source maps, RUM, logs de eventos, feature flags y lanzamientos graduales para detectar y revertir problemas rápido."}
+      - {id: estrategia-de-calidad, title: "Estrategia de calidad y testing a escala", summary: "Qué probar en cada capa, tests de contrato, regresión visual, tests inestables, cobertura con criterio y cómo hacer que la CI sea rápida y fiable."}
+      - {id: entrega-continua, title: "Entrega continua y despliegue frontend", summary: "Pipelines, builds reproducibles, caché de monorepo, previews por PR, despliegue atómico en CDN y edge, versiones desfasadas y rollback en minutos."}
+      - {id: seguridad-a-escala, title: "Seguridad a escala: autenticación y cadena de suministro", summary: "OAuth 2.0 y OIDC con PKCE, sesión frente a token, BFF, CSP estricta con nonces, Trusted Types, dependencias y SBOM."}
   - id: liderazgo
     title: 3 · Criterio y liderazgo técnico
     topics:
       - {id: decisiones-y-adr, title: "Decisiones técnicas y ADR", summary: "Cómo decidir con compromisos explícitos, documentar en Architecture Decision Records y revisar decisiones cuando cambia el contexto."}
+      - {id: migraciones-y-deuda, title: "Migraciones incrementales y deuda técnica", summary: "Strangler fig, codemods, migrar JS a TS o un framework por partes, medir la deuda y negociar tiempo para pagarla."}
       - {id: liderazgo-tecnico, title: "Liderazgo técnico sin cargo", summary: "Revisiones de código que enseñan, mentoría, estimación con incertidumbre, deuda técnica negociada y hacer crecer al equipo."}
       - {id: system-design-frontend, title: "System design de frontend", summary: "Cómo abordar el diseño de un sistema frontend (feed, autocompletar, editor): requisitos, modelo de datos, API, estado, rendimiento, accesibilidad y fallos."}
+      - {id: system-design-casos-resueltos, title: "System design: casos resueltos", summary: "Tres diseños completos paso a paso: autocompletar, feed infinito y editor colaborativo, con sus compromisos y lo que preguntaría un entrevistador."}

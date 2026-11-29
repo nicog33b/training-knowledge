@@ -1,0 +1,65 @@
+questions:
+  - q: ¿Por qué no conviene guardar el token de sesión en localStorage?
+    kind: por-que
+    a: "Porque **cualquier script** que corra en tu página puede leer `localStorage`: si hay un XSS (o una dependencia comprometida), el atacante roba el token y suplanta al usuario desde otro sitio. Una cookie **HttpOnly**, **Secure** y **SameSite** no es accesible desde JavaScript, así que un XSS no puede llevársela."
+    uses: []
+  - q: ¿Dónde guardarías los filtros de una tabla de pedidos y por qué?
+    kind: aplicar
+    a: En la **URL** (`?estado=pendiente&orden=fecha`), con `URLSearchParams` y `history.replaceState`. Así el usuario puede **compartir el enlace**, recargar sin perder los filtros y usar el botón atrás. En memoria se perderían al recargar, y en `localStorage` aparecerían en otra pestaña donde quizás no los espera.
+    uses: []
+  - q: Compara localStorage y sessionStorage.
+    kind: comparar
+    a: Ambos guardan strings por origen (~5 MB) y son **síncronos**. `localStorage` **persiste** hasta que se borra y se comparte entre pestañas del mismo origen. `sessionStorage` vive solo mientras dura **esa pestaña** y no se comparte con otras. Usa el primero para preferencias y el segundo para estado temporal de un flujo.
+    uses: []
+  - q: ¿Qué pasa si tu app hace JSON.parse(localStorage.getItem('carrito')) sin protección?
+    kind: que-pasa-si
+    a: Si no hay nada, `getItem` devuelve `null` y obtienes `null` en lugar de un array, así que el siguiente `.map` revienta. Si una versión anterior guardó otro formato o el dato se corrompió, `JSON.parse` **lanza** y la app puede no arrancar. Usa `try/catch`, un valor por defecto (`?? '[]'`) y valida o versiona la clave.
+    uses: []
+  - q: ¿Por qué una cookie grande puede hacer más lenta toda la web?
+    kind: por-que
+    a: Porque las cookies de un dominio se **envían en cada petición** a ese dominio, incluidas imágenes, CSS y JavaScript. Varios KB de cookies multiplicados por decenas de peticiones aumentan lo que sube el móvil, que suele tener poca subida. Por eso los estáticos se sirven a veces desde otro dominio sin cookies.
+    uses: []
+  - q: "Error común: guardar en el navegador la clave de la API de pagos para llamar desde el cliente."
+    kind: error-comun
+    a: "Todo lo que está en el navegador es **legible** por el usuario y por cualquier script: la clave quedaría expuesta y cualquiera podría usarla. Las claves secretas viven en el **servidor**; el cliente usa claves **públicas** pensadas para ello (por ejemplo, tokenizar la tarjeta en el iframe del proveedor) y el cobro lo hace el backend."
+    uses: []
+sims:
+  - id: donde-lo-guardo
+    title: ¿Dónde lo guardo?
+    type: clasificar
+    prompt: Elige el mejor sitio para cada dato.
+    categories:
+      - id: cookie
+        label: Cookie HttpOnly del servidor
+      - id: local
+        label: localStorage
+      - id: session
+        label: sessionStorage
+      - id: idb
+        label: IndexedDB
+      - id: url
+        label: URL
+      - id: nada
+        label: En ningún sitio del cliente
+    items:
+      - text: La sesión del usuario
+        category: cookie
+        why: HttpOnly evita que un XSS la robe y el navegador la envía sola.
+      - text: El tema claro u oscuro elegido
+        category: local
+        why: Preferencia pequeña que debe durar entre visitas.
+      - text: El paso actual de un asistente en esta pestaña
+        category: session
+        why: Temporal y propio de esa pestaña.
+      - text: 2.000 notas para usar sin conexión
+        category: idb
+        why: Mucho volumen y acceso asíncrono.
+      - text: La búsqueda y el orden de un listado
+        category: url
+        why: Se comparte con el enlace y sobrevive a recargas.
+      - text: La contraseña para "recordarla"
+        category: nada
+        why: Las contraseñas nunca se guardan en el cliente; para eso están los gestores.
+      - text: La clave secreta de una API de terceros
+        category: nada
+        why: Todo lo del cliente es público; los secretos viven en el servidor.

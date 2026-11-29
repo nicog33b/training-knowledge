@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: Puedes subir archivos generados, configuraciones locales, cambios no relacionados o incluso **secretos** (.env). Revisa con `git status` y `git diff` y añade solo lo que pertenece al cambio; mantén un `.gitignore` adecuado.
     uses: []
+  - q: Compara git merge main y git rebase main en tu rama.
+    kind: comparar
+    a: "**merge** une las historias con un commit de unión y conserva todo tal como ocurrió; es seguro en ramas compartidas. **rebase** reaplica tus commits encima del `main` actual y deja una historia **lineal**, pero cambia los hashes: si otros ya usan tu rama, les obligas a reconciliar. Rebase en ramas solo tuyas; sigue la convención del equipo."
+    uses: []
+  - q: Subiste por error un .env con una clave al repositorio. ¿Qué haces?
+    kind: aplicar
+    a: "Primero **rota la clave** (revócala y genera otra): aunque borres el archivo, sigue en la **historia** y en los clones. Luego quita el archivo del repo, añádelo a `.gitignore` y avisa al equipo. Reescribir la historia puede ayudar, pero no sustituye a rotar: debes asumir que la clave ya se filtró."
+    uses: []
 sims: []

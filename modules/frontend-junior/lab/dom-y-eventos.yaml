@@ -23,4 +23,12 @@ questions:
     kind: error-comun
     a: Deja fuera a quien usa teclado o lector de pantalla. Parte de elementos nativos (`button` con `aria-expanded`, `details/summary`, `dialog`) y asegúrate de que se abre y cierra con teclado, que el foco se gestiona y que Escape lo cierra.
     uses: []
+  - q: ¿Qué es layout thrashing y cómo lo evitas?
+    kind: por-que
+    a: "Es alternar **escrituras de estilo y lecturas de geometría** (`el.style.width = …` y luego `el.offsetHeight`) dentro de un bucle: cada lectura obliga al navegador a recalcular el layout al momento. Se evita **leyendo primero todas las medidas** y escribiendo después, o agrupando las escrituras en `requestAnimationFrame`."
+    uses: []
+  - q: ¿Para qué sirve IntersectionObserver frente a escuchar el evento scroll?
+    kind: comparar
+    a: Escuchar `scroll` ejecuta tu código decenas de veces por segundo en el hilo principal y te obliga a medir posiciones. **IntersectionObserver** deja que el navegador te avise solo cuando un elemento **entra o sale** de la vista, de forma eficiente. Es lo adecuado para cargar más resultados, lazy loading propio o animar al aparecer.
+    uses: []
 sims: []

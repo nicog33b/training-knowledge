@@ -1,0 +1,58 @@
+questions:
+  - q: ¿Por qué las grandes reescrituras desde cero suelen fracasar?
+    kind: por-que
+    a: Mientras se reescribe, el producto viejo **sigue cambiando** (nuevas features, arreglos), así que la versión nueva persigue un objetivo móvil; no entrega valor hasta el final; acumula riesgo en un único lanzamiento; y el negocio pierde la paciencia. El **strangler fig** reemplaza por partes, entrega en cada paso y se puede revertir.
+    uses: []
+  - q: ¿Cómo migrarías 300 archivos de JavaScript a TypeScript sin parar el equipo?
+    kind: aplicar
+    a: "`allowJs` para que convivan, `strict` en los archivos nuevos y convertidos, empezar por las **hojas** (utilidades) y los **bordes** (cliente de API con tipos generados), prohibir código nuevo en JS, permitir `any` explícito y temporal, y una comprobación en CI para que el número de archivos `.js` y de `any` **solo pueda bajar**. Con panel de progreso y responsable."
+    uses: []
+  - q: ¿Qué diferencia hay entre deuda técnica con interés alto y código feo que no importa?
+    kind: comparar
+    a: "El **interés** es cuánto frena hoy. Un módulo que se cambia cada semana, causa incidentes y tarda el triple en modificarse cobra mucho interés: pagarlo rinde. Código feo que **nadie toca** no cobra nada: refactorizarlo cuesta y no mejora la entrega. Por eso se priorizan los puntos calientes (cambios × complejidad × defectos)."
+    uses: []
+  - q: ¿Cómo pedirías dos semanas para mejorar el módulo de pagos?
+    kind: aplicar
+    a: 'En **lenguaje de negocio** y con datos: "el módulo de pagos causó el 40 % de los incidentes del trimestre y cada cambio tarda tres veces más que en otras zonas; con dos semanas reducimos ambos y el siguiente proyecto de pagos se entrega antes". Propón alcance acotado, métricas para comprobar el resultado y un plan de reversión.'
+    uses: []
+  - q: ¿Qué hace un adaptador en una migración de librería?
+    kind: por-que
+    a: Envuelve la librería vieja detrás de una **interfaz propia** (`useFecha`, `<Grafico>`), y el código de la app usa solo esa interfaz. Para migrar, cambias la implementación **detrás** del adaptador sin tocar cien pantallas, puedes hacerlo por partes o con un flag y comparar resultados. Además, la próxima migración será igual de barata.
+    uses: []
+  - q: "Error común: una migración que se queda al 60 % durante años."
+    kind: error-comun
+    a: "Conviven dos formas de hacer lo mismo: el equipo aprende ambas, los errores aparecen en las fronteras y nadie sabe cuál usar. Para evitarlo: **responsable** y panel de progreso, guardas en CI que impiden añadir código a lo viejo, codemods para el grueso, fecha objetivo para **retirar** lo antiguo y celebrarlo cuando ocurre."
+    uses: []
+sims:
+  - id: estrategia-de-migracion
+    title: ¿Cómo lo migrarías?
+    type: clasificar
+    prompt: Elige la técnica principal para cada situación.
+    categories:
+      - id: strangler
+        label: Strangler fig por rutas
+      - id: codemod
+        label: Codemod
+      - id: adaptador
+        label: Adaptador detrás de una interfaz propia
+      - id: guarda
+        label: Guarda en CI para que no crezca lo viejo
+    items:
+      - text: Pasar de una SPA antigua a un meta-framework nuevo
+        category: strangler
+        why: Ruta a ruta, con un enrutado delante que decide qué sirve cada sistema.
+      - text: Renombrar una prop del design system usada 2.000 veces
+        category: codemod
+        why: Una transformación mecánica y repetitiva del código.
+      - text: Sustituir una librería de gráficos usada en 40 pantallas
+        category: adaptador
+        why: Las pantallas usan tu componente y cambias la implementación detrás.
+      - text: Evitar que se añadan archivos JS nuevos durante la migración a TS
+        category: guarda
+        why: La CI falla si el número de archivos .js sube.
+      - text: Dejar de usar la librería de fechas antigua en código nuevo
+        category: guarda
+        why: Una regla de lint prohíbe importarla fuera del código existente.
+      - text: Cambiar todas las importaciones de un paquete renombrado
+        category: codemod
+        why: Reescritura automática de imports.
